@@ -1,0 +1,4 @@
+Compilation: PASS. ForestTerrainWater.cs and Editor/ForestTerrainPreview.cs compiled together against the installed Unity 6000.3.25f1 reference assemblies using Unity's bundled Roslyn compiler.
+Unity Editor also compiled and imported ForestTerrainWater.cs successfully.
+Visual verification: NOT COMPLETED. Window capture timed out twice. Isolated batch preview could not connect to Unity Licensing Client and was stopped.
+Use Tools > Terrain Water > Render Preview to generate a preview and run the generation/shader checks inside the licensed Unity Editor.
