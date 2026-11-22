@@ -57,9 +57,43 @@ public sealed class CameraMove : MonoBehaviour
 
         while (true)
         {
+            int width = Screen.width;
+            int height = Screen.height;
+
+            if (width <= 0 || height <= 0)
+            {
+                warpMaterial.SetFloat("_HistoryBlend", 0f);
+                yield return null;
+                continue;
+            }
+            if (!historyFrame.IsCreated() ||
+                historyFrame.width != width ||
+                historyFrame.height != height)
+            {
+                warpMaterial.SetFloat("_HistoryBlend", 0f);
+
+                historyFrame.Release();
+                historyFrame.width = width;
+                historyFrame.height = height;
+
+                if (!historyFrame.Create())
+                {
+                    Debug.LogError("无法创建 HistoryFrame。", this);
+                    yield break;
+                }
+            }
+
             yield return endOfFrame;
-            ScreenCapture.CaptureScreenshotIntoRenderTexture(historyFrame);
-            warpMaterial.SetFloat("_HistoryBlend", historyBlend);
+            if (Screen.width == width && Screen.height == height)
+            {
+                ScreenCapture.CaptureScreenshotIntoRenderTexture(historyFrame);
+                warpMaterial.SetFloat("_HistoryBlend", historyBlend);
+            }
+            else
+            {
+                warpMaterial.SetFloat("_HistoryBlend", 0f);
+            }
+            yield return null;
         }
     }
     private void OnDisable()

@@ -17,7 +17,7 @@ We plan to show a gust passing through a small forest beside a creek. The viewer
 
 ## Setup and Run
 
-The current checkout opens the Unity starter scene. Install **Unity Editor 6000.3.25f1** through Unity Hub. The project manifest requests **Universal Render Pipeline 17.3.0**, which Unity resolves on first open. [Editor version](ProjectSettings/ProjectVersion.txt) · [Package manifest](Packages/manifest.json)
+The camera prototype now includes a playable forest scene. Install **Unity Editor 6000.3.25f1** through Unity Hub. The project manifest requests **Universal Render Pipeline 17.3.0**, which Unity resolves on first open. [Editor version](ProjectSettings/ProjectVersion.txt) · [Package manifest](Packages/manifest.json)
 
 1. Clone the repository if you need a fresh copy.
 
@@ -32,11 +32,13 @@ The current checkout opens the Unity starter scene. Install **Unity Editor 6000.
    & "$env:ProgramFiles\Unity\Hub\Editor\6000.3.25f1\Editor\Unity.exe" -projectPath .
    ```
 
-3. In the Project window, open `Assets/Scenes/SampleScene.unity` and press **Play**. The forest and replay controls are planned for a later scene.
+3. In the Project window, open [DatamoshForest](Assets/Scenes/Datamosh/DatamoshForest.unity), press **Play**, and click the Game view. Use **WASD** to move, the **mouse** to look around, and **Left Shift** to sprint. Press **Esc** to release the cursor. Movement accelerates and slows down smoothly, with stronger datamoshing trails at higher speeds.
 
-   To try the camera trails, open `Assets/Scenes/CameraTest.unity` and press **Play**. Watch the leaf edges against the sky as the camera picks up speed. [Camera prototype](Assets/Datamoshing/README.md)
+   The original eight-second tree test is available in [CameraTest](Assets/Scenes/Datamosh/CameraTest.unity). [Camera prototype details](Assets/Datamoshing/README.md)
 
 ## Results
+
+**Current camera prototype.** The forest scene supports first-person exploration and speed-dependent trails using motion vectors and frame feedback. History resets when the effect starts and automatically matches the Game view resolution. Smooth sprint FOV changes are planned next.
 
 **Expected result.** We plan to record one fixed shot and one fly-through. In the fixed shot, the nearer crown should bend first and its shadow should move across the bank. For the replay check, we will pause each run at 2 and 4 seconds and inspect the marked branches and shadows through the same fixed camera. We will add the paired clips and describe what we actually observed once the forest runs.
 
@@ -55,4 +57,4 @@ Our team is Qiuyi Chen, Wenting Zhang, Zhehao Cai and Zhongbo Sun. Professor Car
 
 - Renaldas Zioma describes how a vertex shader can animate trees using a wind field. [GPU Gems 3, Chapter 6](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-6-gpu-generated-procedural-wind-animations-trees)
 - We are considering these visual references for the tree canopy and creek surface. [StylizedTrees by mozankatip](https://github.com/mozankatip/StylizedTrees) · [Uber Stylized Water by MatrixRex](https://github.com/MatrixRex/Uber-Stylized-Water)
-- Jam2go’s real-time datamoshing demo inspired the camera trails in `CameraTest`. [Unreal demo](https://www.youtube.com/watch?v=Uapad3pVxBY)
+- Jam2go’s real-time datamoshing demo inspired the camera trails in `CameraTest` and `DatamoshForest`. [Unreal demo](https://www.youtube.com/watch?v=Uapad3pVxBY)
