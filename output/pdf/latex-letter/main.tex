@@ -1,0 +1,65 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt]{caption}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\graphicspath{{images/}}
+
+\newcommand{\testfigure}[3]{%
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=\linewidth]{#1}
+    \captionof{figure}{\textbf{#2} #3}
+  \end{minipage}%
+}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Forest in Motion}\\[4pt]
+{\normalsize Intermediate Rendering Progress}\\[4pt]
+{\small USC CSCI 580 \qquad November 21, 2026}
+\end{center}
+
+\section*{1\quad Independent Tests}
+\noindent
+\testfigure{05-light-day.png}{Asset Test.}{Imported tree models, materials, shadows, and cloud particles.}
+\hfill
+\testfigure{06-light-night.png}{Night Lighting.}{Cool illumination and distance fog establish the night palette.}
+
+\vspace{6pt}
+\noindent
+\testfigure{07-terrain-water.png}{Terrain and Water.}{Seeded hills, a curved creek mesh, and bank-aware tree placement.}
+\hfill
+\testfigure{08-wind-test.png}{Wind Test.}{A $64\times64$ flow field drives CPU tree bending and leaf flutter.}
+
+\vspace{6pt}
+\noindent
+\testfigure{01-camera-prototype.png}{Camera Feedback Test.}{Single-tree test of camera movement and previous-frame blending.}
+\hfill
+\testfigure{09-forest-walk-prototype.png}{Forest Exploration.}{Stationary view of the walking, sprinting, and datamoshing prototype.}
+
+\newpage
+\section*{2\quad Integrated Forest}
+The individual modules are combined in \texttt{ForestDemo}. The images below show the environment, shared wind visualization, and feedback during movement.
+
+\begin{minipage}{\textwidth}
+\includegraphics[width=\linewidth]{02-night-forest.png}
+\captionof{figure}{\textbf{Integrated Forest.} Procedural terrain, creek geometry, and night lighting in one playable scene.}
+\end{minipage}
+
+\vspace{10pt}
+\noindent
+\testfigure{03-shared-wind.png}{Shared Wind.}{Trails and arrows follow the terrain and visualize the common wind field.}
+\hfill
+\testfigure{04-speed-datamoshing.png}{Speed-Dependent Datamoshing.}{Sprinting produces stronger frame feedback and visible tree ghosting.}
+
+\vspace{8pt}
+\textbf{Current progress.}
+All 81 trees sample one terrain-bound 2D wind field. Nearby trees receive priority for CPU mesh updates, while other trees update in rotation. In a same-view Unity Editor test with particle trails and wind arrows enabled, mean frame time decreased from approximately 107\,ms to 33\,ms. These are intermediate results.
+\end{document}
