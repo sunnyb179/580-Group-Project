@@ -100,7 +100,7 @@ public sealed partial class ForestWind
             localWind = transform.InverseTransformDirection(new Vector3(wind.x, 0f, wind.y));
         }
 
-        float strength = Mathf.Clamp01(localWind.magnitude / 8f) * leafFlutterDegrees;
+        float strength = Mathf.Clamp01(localWind.magnitude / 8f) * leafFlutterDegrees * leafFlutterDetail;
         float phaseTime = field == null ? 0f : field.Time * (2f * Mathf.PI);
         Vector3 direction = localWind.normalized;
         foreach (LeafMotion leaf in part.Leaves)

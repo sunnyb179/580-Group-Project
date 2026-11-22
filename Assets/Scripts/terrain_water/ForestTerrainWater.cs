@@ -13,6 +13,7 @@ public sealed class ForestTerrainWater : MonoBehaviour
     [Range(0, 600)] public int treeCount = 5;
     public GameObject[] treePrefabs;
     public Shader surfaceShader;
+    [SerializeField] private bool enableWind = false;
     [NonSerialized] private GameObject generated;
     private readonly List<UnityEngine.Object> resources = new();
 
@@ -117,6 +118,15 @@ public sealed class ForestTerrainWater : MonoBehaviour
             tree.transform.localPosition = new Vector3(x, Height(x, z) - .08f, z);
             tree.transform.localRotation = Quaternion.Euler(0, (float)random.NextDouble() * 360, 0);
             tree.transform.localScale *= .8f + (float)random.NextDouble() * .55f;
+
+            if (Application.isPlaying && enableWind)
+            {
+                if (!tree.TryGetComponent<ForestWind>(out _))
+                {
+                    tree.AddComponent<ForestWind>();
+                }
+            }
+
             positions.Add(position);
         }
     }

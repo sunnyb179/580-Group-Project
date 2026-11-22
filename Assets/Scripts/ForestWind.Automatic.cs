@@ -158,10 +158,12 @@ public sealed partial class ForestWind
 
     private void LateUpdate()
     {
+        if (field?.Owner != null) return;
+        leafFlutterDetail = 1f;
         ApplySway(true);
     }
 
-    private void ApplySway(bool visibleOnly)
+    private void ApplySway(bool visibleOnly, bool animateInvisible = false)
     {
         Quaternion bend = BendRotation(swayBend);
         foreach (SwayMesh part in swayMeshes)
@@ -169,7 +171,7 @@ public sealed partial class ForestWind
             if (part.Filter == null || part.Renderer == null || visibleOnly && !part.Renderer.isVisible)
                 continue;
 
-            UpdateLeafFlutter(part, visibleOnly, bend);
+            UpdateLeafFlutter(part, visibleOnly || animateInvisible, bend);
             Matrix4x4 normalToTree = part.ToMesh.transpose;
             Matrix4x4 normalToMesh = part.ToTree.transpose;
             for (int i = 0; i < part.Rest.Length; i++)

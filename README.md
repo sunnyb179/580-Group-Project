@@ -17,7 +17,7 @@ We plan to show a gust passing through a small forest beside a creek. The viewer
 
 ## Setup and Run
 
-The camera prototype now includes a playable forest scene. Install **Unity Editor 6000.3.25f1** through Unity Hub. The project manifest requests **Universal Render Pipeline 17.3.0**, which Unity resolves on first open. [Editor version](ProjectSettings/ProjectVersion.txt) · [Package manifest](Packages/manifest.json)
+The current demo combines forest exploration, datamoshing and a shared wind field. Install **Unity Editor 6000.3.25f1** through Unity Hub. The project manifest requests **Universal Render Pipeline 17.3.0**, which Unity resolves on first open. [Editor version](ProjectSettings/ProjectVersion.txt) · [Package manifest](Packages/manifest.json)
 
 1. Clone the repository if you need a fresh copy.
 
@@ -32,11 +32,15 @@ The camera prototype now includes a playable forest scene. Install **Unity Edito
    & "$env:ProgramFiles\Unity\Hub\Editor\6000.3.25f1\Editor\Unity.exe" -projectPath .
    ```
 
-3. In the Project window, open [DatamoshForest](Assets/Scenes/Datamosh/DatamoshForest.unity), press **Play**, and click the Game view. Use **WASD** to move, the **mouse** to look around, and **Left Shift** to sprint. Press **Esc** to release the cursor. Movement accelerates and slows down smoothly, with stronger datamoshing trails at higher speeds.
+3. In the Project window, open [ForestDemo](Assets/Scenes/ForestDemo.unity) and press **Play**. Right-click the Game view to control the camera. Use **WASD** to move, the **mouse** to look around, and **Left Shift** to sprint. Press **Esc** to release the cursor and show the wind visualization options; these hide while controlling the camera. Movement accelerates and slows down smoothly, with stronger datamoshing trails at higher speeds.
 
-   The original eight-second tree test is available in [CameraTest](Assets/Scenes/Datamosh/CameraTest.unity). [Camera prototype details](Assets/Datamoshing/README.md)
+   The earlier [DatamoshForest](Assets/Scenes/Datamosh/DatamoshForest.unity) and eight-second [CameraTest](Assets/Scenes/Datamosh/CameraTest.unity) scenes remain available. [Camera prototype details](Assets/Datamoshing/README.md)
 
 ## Results
+
+**Forest wind integration.** `ForestDemo` brings the night forest, creek, camera trails and wind together. All 81 trees share one 2D wind field whose origin and size follow the terrain. Particle trails, streamlines, streaklines, arrows and a speed heatmap visualize that same field along the terrain. The current tree animation uses CPU mesh deformation; the HLSL approach above remains planned.
+
+**Performance progress.** Nearby trees receive priority, while other trees take turns updating their geometry. All trees continue simulating wind response, with less leaf flutter at a distance and lighter wind-trail meshes. In the same Editor view with 81 trees, particle trails and wind arrows enabled, average frame time improved from about **107 ms to 33 ms** (roughly **9 to 30 FPS**). The original wind test scene remains compatible.
 
 **Current camera prototype.** The forest scene supports first-person exploration and speed-dependent trails using motion vectors and frame feedback. History resets when the effect starts and automatically matches the Game view resolution. Smooth sprint FOV changes are planned next.
 

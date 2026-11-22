@@ -6,7 +6,6 @@ using UnityEngine;
 public sealed partial class ForestWind : MonoBehaviour
 {
     private const int GridSize = 64;
-    private const float CellWidth = 2f;
     private const int PressureIterations = 40;
 
     [Serializable]
@@ -58,9 +57,11 @@ public sealed partial class ForestWind : MonoBehaviour
     private BranchState[] branchStates;
     private static readonly Dictionary<int, SharedField> Fields = new();
 
-    private sealed class SharedField
+    internal sealed class SharedField
     {
         public readonly WindGrid Grid = new();
+        public readonly HashSet<ForestWind> Trees = new();
+        public ForestWindField Owner;
         public Vector2 Origin;
         public Vector2 Background;
         public Vector2 GustCenter;
@@ -69,7 +70,8 @@ public sealed partial class ForestWind : MonoBehaviour
         public float GustAcceleration;
         public float Time;
         public double LastStep = double.NegativeInfinity;
-        public int Users;
+        public int Users => Trees.Count;
+        public int Revision;
 
         public void Step(float dt)
         {
@@ -93,7 +95,11 @@ public sealed partial class ForestWind : MonoBehaviour
         public void Reset()
         {
             Time = 0f;
+            LastStep = double.NegativeInfinity;
             Grid.Reset(Background);
+            Revision++;
+            foreach (ForestWind tree in Trees)
+                if (tree != null) tree.ResetPose();
         }
     }
 
@@ -148,23 +154,7 @@ public sealed partial class ForestWind : MonoBehaviour
             return;
         }
 
-        fieldScene = gameObject.scene.handle;
-        if (!Fields.TryGetValue(fieldScene, out field))
-        {
-            field = new SharedField
-            {
-                Origin = XZ(transform.position) + fieldOffset,
-                Background = backgroundWind,
-                GustCenter = gustCenter,
-                GustWidth = gustWidth,
-                GustDuration = gustDuration,
-                GustAcceleration = gustAcceleration
-            };
-            field.Reset();
-            Fields.Add(fieldScene, field);
-        }
-
-        field.Users++;
+        JoinField();
         ResetPose();
     }
 
@@ -173,7 +163,6 @@ public sealed partial class ForestWind : MonoBehaviour
     {
         if (field == null) return;
         field.Reset();
-        ResetPose();
     }
 
     private void ResetPose()
@@ -204,7 +193,7 @@ public sealed partial class ForestWind : MonoBehaviour
     private void OnDestroy()
     {
         DestroyAutomaticSway();
-        if (field != null && --field.Users == 0) Fields.Remove(fieldScene);
+        LeaveField();
         if (animatedMesh == null) return;
         if (singleMesh != null && singleMesh.sharedMesh == animatedMesh)
             singleMesh.sharedMesh = originalMesh;
@@ -330,6 +319,7 @@ public sealed partial class ForestWind : MonoBehaviour
     private void FixedUpdate()
     {
         if (field == null) return;
+        if (field.Owner != null && !field.Owner.IsReady) return;
 
         float dt = Time.fixedDeltaTime;
         field.Step(dt);
@@ -397,8 +387,15 @@ public sealed partial class ForestWind : MonoBehaviour
 
     // Periodic MAC grid. U is stored on left faces, V on bottom faces,
     // and pressure potential at cell centres. Coordinates are relative to fieldOrigin.
-    private sealed class WindGrid
+    internal sealed class WindGrid
     {
+        public float CellWidth { get; private set; } = 2f;
+
+        public void SetCellWidth(float value)
+        {
+            CellWidth = Mathf.Max(0.01f, value);
+        }
+
         private readonly float[] u = new float[GridSize * GridSize];
         private readonly float[] v = new float[GridSize * GridSize];
         private readonly float[] uStar = new float[GridSize * GridSize];

@@ -1,4 +1,4 @@
-Shader "Forest Prototype/Terrain And Creek"
+Shader "Forest Prototype/Night Terrain And Creek"
 {
     Properties { _Water("Water", Float) = 0 }
     SubShader
@@ -53,7 +53,8 @@ Shader "Forest Prototype/Terrain And Creek"
                 }
                 Light light = GetMainLight(TransformWorldToShadowCoord(i.positionWS));
                 half diffuse = saturate(dot(normal, light.direction));
-                half3 lit = color * (half3(.33,.38,.30) + light.color * diffuse * light.shadowAttenuation * .85);
+                half3 ambient = SampleSH(normal);
+                half3 lit = color * (ambient + light.color * diffuse * light.shadowAttenuation * .85);
                 return half4(MixFog(lit, i.fog), 1);
             }
             ENDHLSL

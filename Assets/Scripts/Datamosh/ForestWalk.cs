@@ -43,7 +43,7 @@ public sealed class ForestWalk : MonoBehaviour
         // Click to control camera
         if (Cursor.lockState != CursorLockMode.Locked)
         {
-            if (mouse.leftButton.wasPressedThisFrame)
+            if (mouse.rightButton.wasPressedThisFrame)
             {
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
