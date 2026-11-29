@@ -815,7 +815,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e789c3b981533914e8435812656ba9fd, type: 2}
+  - {fileID: 2100000, guid: 278d6a2f5dd14d1ca472b54a2f703e40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1122,9 +1122,9 @@ ParticleSystem:
         m_NumAlphaKeys: 2
     startSize:
       serializedVersion: 2
-      minMaxState: 0
-      scalar: 15
-      minScalar: 1
+      minMaxState: 3
+      scalar: 20
+      minScalar: 10
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -1175,7 +1175,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -1228,7 +1228,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -1508,7 +1508,7 @@ ParticleSystem:
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
-    m_Scale: {x: 50, y: 2, z: 50}
+    m_Scale: {x: 100, y: 8, z: 100}
     placementMode: 0
     m_MeshMaterialIndex: 0
     m_MeshNormalOffset: 0
@@ -2204,14 +2204,14 @@ ParticleSystem:
         m_NumAlphaKeys: 2
   UVModule:
     serializedVersion: 2
-    enabled: 0
+    enabled: 1
     mode: 0
     timeMode: 0
     fps: 30
     frameOverTime:
       serializedVersion: 2
-      minMaxState: 1
-      scalar: 0.9999
+      minMaxState: 0
+      scalar: 0
       minScalar: 0.9999
       maxCurve:
         serializedVersion: 2
@@ -2263,8 +2263,8 @@ ParticleSystem:
         m_RotationOrder: 4
     startFrame:
       serializedVersion: 2
-      minMaxState: 0
-      scalar: 0
+      minMaxState: 3
+      scalar: 0.9975
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -2315,8 +2315,8 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     speedRange: {x: 0, y: 1}
-    tilesX: 1
-    tilesY: 1
+    tilesX: 2
+    tilesY: 2
     animationType: 0
     rowIndex: 0
     cycles: 1
@@ -5654,13 +5654,16 @@ MonoBehaviour:
   mainLight: {fileID: 1076086790}
   daySkybox: {fileID: 2100000, guid: fc205c734abe43842a5c80568637ca87, type: 2}
   dayClouds: {fileID: 1536799643}
-  feedbackMaterial: {fileID: 0}
+  feedbackMaterial: {fileID: 2100000, guid: d7d0b9ebd144e0d4b912d4500a95fe10, type: 2}
   dayLightColor: {r: 1, g: 0.95, b: 0.84, a: 1}
   dayLightIntensity: 0.8
   dayLightRotation: {x: 50, y: -30, z: 0}
   dayAmbientColor: {r: 0.39215687, g: 0.4509804, b: 0.5294118, a: 1}
   dayReflectionIntensity: 0.7
   showControls: 1
+  transitionSeconds: 3
+  nightFogEnabled: 1
+  nightFogStrength: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
