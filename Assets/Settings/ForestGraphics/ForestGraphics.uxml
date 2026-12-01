@@ -1,0 +1,57 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="ForestGraphics.uss"/>
+    <ui:VisualElement class="shade">
+        <ui:VisualElement class="card">
+            <ui:VisualElement class="heading">
+                <ui:Label text="Graphics settings" class="title"/>
+                <ui:Label text="ESC  Resume" class="shortcut"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="tabs"><ui:Button name="graphics-tab" text="Graphics"/><ui:Button name="wind-tab" text="Wind debug"/></ui:VisualElement>
+            <ui:ScrollView name="settings-scroll" mode="Vertical">
+            <ui:VisualElement name="graphics-page">
+            <ui:Label class="hint" text="Outside the menu: N switches daylight / night."/>
+            <ui:VisualElement class="row"><ui:Label text="Vegetation distance"/><ui:Label name="distance-value" class="value"/></ui:VisualElement>
+            <ui:SliderInt name="distance" low-value="2" high-value="8"/>
+            <ui:Label name="distance-hint" class="hint" text="Final uses GPU wind. Distance also limits trees, flowers and grass."/>
+            <ui:VisualElement class="row"><ui:Label text="Brightness"/><ui:Label name="brightness-value" class="value"/></ui:VisualElement>
+            <ui:SliderInt name="brightness" low-value="10" high-value="30"/>
+            <ui:VisualElement class="row"><ui:Label text="Vertical field of view"/><ui:Label name="fov-value" class="value"/></ui:VisualElement>
+            <ui:SliderInt name="fov" low-value="50" high-value="100"/>
+            <ui:VisualElement class="switches">
+                <ui:Toggle name="reflection" text="Water reflections"/>
+                <ui:Toggle name="motion" text="Movement filter"/>
+                <ui:Toggle name="fps" text="FPS counter"/>
+            </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="wind-page">
+                <ui:Label text="Wind simulation" class="subtitle"/>
+                <ui:Label name="wind-current" class="hint wrap"/>
+                <ui:Slider show-input-field="true" name="wind-speed" label="Base speed (m/s)" low-value="0" high-value="20"/>
+                <ui:Slider show-input-field="true" name="wind-direction" label="Direction (degrees)" low-value="0" high-value="360"/>
+                <ui:DropdownField name="wind-shape" label="Wind pattern"/>
+                <ui:Slider show-input-field="true" name="gust-width" label="Gust radius (m)" low-value="1" high-value="60"/>
+                <ui:Slider show-input-field="true" name="gust-force" label="Gust force (m/s²)" low-value="0" high-value="30"/>
+                <ui:Slider show-input-field="true" name="gust-duration" label="Gust duration (s)" low-value="0.2" high-value="8"/>
+                <ui:VisualElement class="row"><ui:Button name="gust-replay" text="Replay gust"/><ui:Button name="wind-reset" text="Reset wind"/></ui:VisualElement>
+                <ui:Label text="Wind visualization" class="subtitle"/>
+                <ui:Toggle name="wind-view-0" text="Particle trails"/>
+                <ui:Toggle name="wind-view-1" text="Streamlines"/>
+                <ui:Toggle name="wind-view-2" text="Streaklines"/>
+                <ui:Toggle name="wind-view-3" text="Wind arrows"/>
+                <ui:Toggle name="wind-view-4" text="Speed heatmap"/>
+                <ui:Slider show-input-field="true" name="wind-height" label="Display height (m)" low-value="1" high-value="20"/>
+                <ui:Slider show-input-field="true" name="wind-lines" label="Line width" low-value="0.25" high-value="3"/>
+                <ui:Slider show-input-field="true" name="wind-density" label="Display density" low-value="0.25" high-value="2"/>
+                <ui:Label name="wind-value" class="hint"/>
+                <ui:Label text="Display height moves the debug lines. Heatmap stays on the ground. This wind field is horizontal (2D). Final plants use a wind sample near the camera. Wind edits last for this play session." class="hint wrap"/>
+                <ui:Toggle name="wind-preview" text="Live preview (run wind while menu is open)"/>
+            </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:VisualElement class="footer">
+                <ui:Button name="defaults" text="Reset defaults"/>
+                <ui:Button name="resume" text="Resume" class="primary"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -19,10 +19,16 @@ public sealed partial class MoonlitValley : MonoBehaviour
     public Material treeLeafMaterial, treeBarkMaterial;
     [Range(0,360)] public int treeCount = 230;
     public ForestWindField windField;
+    public Transform windViewer;
     GameObject generated;
     Mesh distantMesh;
     readonly List<Object> owned = new List<Object>();
-    float nextWindSample;
+    private static readonly int WindId = Shader.PropertyToID("_MoonlitWind");
+    private static readonly int WindMotionId = Shader.PropertyToID("_MoonlitWindMotion");
+    private float windPhase, windDistance;
+    private Vector2 windTravel;
+    public Vector2 RenderedWind { get; private set; }
+    public Vector4 WindMotion { get; private set; }
     public float CreekX(float z) => size*.5f + Mathf.Sin(z*.032f)*11f + Mathf.Sin(z*.081f)*3f;
     public float WaterHeight(float z) => 2.2f + z*.003f;
     public float HalfWidth(float z) => creekWidth*.5f*(1f+.13f*Mathf.Sin(z*.061f));
@@ -85,13 +91,20 @@ public sealed partial class MoonlitValley : MonoBehaviour
         return 1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.68f,1.18f,shape));
     }
     void OnEnable(){Rebuild();}
-    void OnDisable(){Clear();}
+    void OnDisable(){Clear();Shader.SetGlobalVector(WindId,Vector4.zero);Shader.SetGlobalVector(WindMotionId,Vector4.zero);}
     void Update()
     {
-        if(Time.unscaledTime<nextWindSample && Application.isPlaying)return;
-        nextWindSample=Time.unscaledTime+.1f;
-        Vector2 wind=windField&&windField.IsReady?windField.SampleWind(new Vector2(size*.5f,70)):new Vector2(3.5f,.6f);
-        Shader.SetGlobalVector("_MoonlitWind",new Vector4(wind.x,wind.y,0,0));
+        Vector2 sample = windViewer ? new Vector2(windViewer.position.x, windViewer.position.z) : new Vector2(size*.5f,70);
+        RenderedWind = windField && windField.IsReady ? windField.SampleWind(sample) : new Vector2(3.5f,.6f);
+        float dt = Application.isPlaying ? Time.deltaTime : 0f;
+        float speed = RenderedWind.magnitude;
+        // Integrated phase/travel are continuous when speed or direction changes. No Time * new-frequency jumps.
+        windPhase += dt * (1.10f + speed * .045f);
+        windTravel += RenderedWind * dt;
+        windDistance += speed * dt;
+        WindMotion = new Vector4(windPhase,windTravel.x,windTravel.y,windDistance);
+        Shader.SetGlobalVector(WindId,new Vector4(RenderedWind.x,RenderedWind.y,0,0));
+        Shader.SetGlobalVector(WindMotionId,WindMotion);
     }
     [ContextMenu("Rebuild Moonlit Valley")]
     public void Rebuild()

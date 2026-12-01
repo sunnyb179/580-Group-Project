@@ -1,0 +1,13 @@
+scene=Assets/Scenes/ForestDemo.unity
+playing=False
+dirty=False
+trees=161
+referencesValid=True
+missingScripts=0
+cloudMaterial=Assets/Settings/ForestGraphics/VolumetricClouds.mat
+cloudBounds=Center: (120.00, 65.00, 110.00), Extents: (160.00, 15.00, 160.00)
+noiseTexture=Assets/Settings/ForestGraphics/CloudNoise.asset
+shaderErrors=
+graphicsPreferences={"treeDistance":96,"brightness":100,"fieldOfView":73,"reflections":true,"speedFilter":true,"frameCounter":true}
+device=Apple M5 Pro
+roots=Moon Light,Forest Terrain and Creek,Player,Windtree,Wind Visualization,LightEnvironment,DayClouds,Forest Gust Demonstration,Volumetric Clouds

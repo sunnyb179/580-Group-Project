@@ -29,7 +29,7 @@ Shader "Moonlit Bloom/Close Wisps"
  UNITY_INSTANCING_BUFFER_START(MistPerInstance)
   UNITY_DEFINE_INSTANCED_PROP(float4,_MistLayerData)
  UNITY_INSTANCING_BUFFER_END(MistPerInstance)
- float4 _MoonlitWind;
+ #include "MoonlitWind.hlsl"
  struct A {float4 positionOS:POSITION;UNITY_VERTEX_INPUT_INSTANCE_ID};
  struct V {float4 positionCS:SV_POSITION;float3 positionWS:TEXCOORD0;float phase:TEXCOORD1;UNITY_VERTEX_INPUT_INSTANCE_ID};
  float Hash(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}
@@ -60,19 +60,21 @@ Shader "Moonlit Bloom/Close Wisps"
   float farFade=1-smoothstep(min(_FarStart,farEnd-.1),farEnd,distanceToCamera);
   float waterMask=1-smoothstep(0,.35,CreekMargin(world));
   float waterFade=lerp(1,smoothstep(0,.14,dot(_WaterPlane,float4(world,1))),waterMask);
-  float2 wind=_MoonlitWind.xy;wind=dot(wind,wind)>.001?normalize(wind):float2(.94,.34);
+  float2 wind=MoonlitWindDirection();
   float travel=.055*(1+layer.z*.32+.1*sin(phase));
-  float2 p=world.xz*.35+float2(world.y*.28,-world.y*.19)-wind*_Time.y*travel;
+  float2 p=world.xz*.35+float2(world.y*.28,-world.y*.19)-_MoonlitWindMotion.yz*(travel/8);
   // Neighbouring volumes share the broad clearings between banks of mist.
   // The small curls keep their own phase as the three heights drift past each other.
-  float2 lanes=float2(dot(world.xz,float2(-.34,.94))*.17+world.y*.055,
-                      dot(world.xz,float2(.94,.34))*.085-_Time.y*.012);
+  float2 advected=world.xz-_MoonlitWindMotion.yz*.015;
+  float2 lanes=float2(dot(advected,float2(-.34,.94))*.17+world.y*.055,
+                      dot(advected,float2(.94,.34))*.085);
   float large=Noise(lanes+float2(5.4,17.8));
-  float fine=Noise(p*1.75+float2(-_Time.y*.018,_Time.y*.013)+phase);
+  float fine=Noise(p*1.75+float2(-_MoonlitWindMotion.y*.00225,_MoonlitWindMotion.z*.001625)+phase);
   float body=smoothstep(.27,.76,large*.79+fine*.21);
   float openings=lerp(_Continuity*(layer.z>1.5?.5:.75),1,body*body);
   return radial*openings*nearFade*farFade*waterFade*heightFade*layerWeight;
  }
+ float _MoonlitDaylight;
  half4 Frag(V i):SV_Target {
   UNITY_SETUP_INSTANCE_ID(i);
   float4 layer=UNITY_ACCESS_INSTANCED_PROP(MistPerInstance,_MistLayerData);
@@ -110,6 +112,8 @@ Shader "Moonlit Bloom/Close Wisps"
   float integral=span*(d0*(5.0/18.0)+d1*(8.0/18.0)+d2*(5.0/18.0));
   half opacity=1-exp(-integral*_Opacity*.85);
   half3 tint=_Tint.rgb*lerp(half3(.95,.97,1.02),half3(1.04,1.00,1.02),.5+.5*sin(i.phase));
+  tint = lerp(tint, half3(.64,.70,.75), saturate(_MoonlitDaylight));
+  opacity *= lerp(1,.15,saturate(_MoonlitDaylight));
   return half4(tint*opacity,opacity);
  }
  ENDHLSL

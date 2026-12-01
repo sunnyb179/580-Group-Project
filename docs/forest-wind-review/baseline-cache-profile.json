@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Assembly-CSharp.dll!::ForestFinalGraphics.LateUpdate() [Invoke]",
+    "category": "Scripts",
+    "framesPresent": 299,
+    "calls": 299,
+    "selfPercent": 2.243,
+    "selfMs": {
+      "sum": 47.023,
+      "mean": 0.157,
+      "median": 0,
+      "min": 0,
+      "max": 3.769,
+      "perAnalyzedFrame": 0.157
+    },
+    "totalMs": {
+      "sum": 47.026,
+      "mean": 0.157,
+      "median": 0,
+      "min": 0,
+      "max": 3.77,
+      "maxFrame": 232,
+      "perAnalyzedFrame": 0.157
+    },
+    "gcAllocBytes": {
+      "sum": 5376,
+      "mean": 18,
+      "max": 336
+    },
+    "heaviest": {
+      "frame": 232,
+      "thread": "Main Thread",
+      "sampleId": 400,
+      "selfMs": 3.769
+    },
+    "heaviestGc": {
+      "frame": 16,
+      "thread": "Main Thread",
+      "sampleId": 412,
+      "gcAllocBytes": 336
+    }
+  }
+]

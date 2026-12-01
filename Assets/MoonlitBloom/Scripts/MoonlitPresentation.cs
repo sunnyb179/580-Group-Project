@@ -190,6 +190,7 @@ public sealed class MoonlitPresentation : MonoBehaviour
 
     void Update()
     {
+        if (ForestGraphicsSettings.InputCaptured) { pendingUiAction = null; return; }
         Action action = pendingUiAction; pendingUiAction = null; action?.Invoke();
         if (environmentPanelOpen && lab && lab.IsPanelVisible) environmentPanelOpen = false;
         var k = Keyboard.current;
@@ -370,7 +371,7 @@ public sealed class MoonlitPresentation : MonoBehaviour
 
     bool PointerOverHud()
     {
-        if (!showHelp || Cursor.lockState == CursorLockMode.Locked || Mouse.current == null) return false;
+        if (ForestGraphicsSettings.InputCaptured || !showHelp || Cursor.lockState == CursorLockMode.Locked || Mouse.current == null) return false;
         Vector2 pointer = Mouse.current.position.ReadValue(); pointer.y = Screen.height - pointer.y;
         return HudRect.Contains(pointer) || (EnvironmentPanelVisible && EnvironmentPanelRect.Contains(pointer));
     }
@@ -386,7 +387,7 @@ public sealed class MoonlitPresentation : MonoBehaviour
 
     void OnGUI()
     {
-        if (!showHelp || Cursor.lockState == CursorLockMode.Locked || Screen.width < 260 || Screen.height < 220) return;
+        if (ForestGraphicsSettings.InputCaptured || !showHelp || Cursor.lockState == CursorLockMode.Locked || Screen.width < 260 || Screen.height < 220) return;
         EnsureStyles();
         Rect panel = HudRect;
         Color color = GUI.color;

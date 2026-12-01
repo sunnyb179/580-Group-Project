@@ -1,0 +1,101 @@
+marker,count,inclusive_ms
+Main Thread,1,832.356
+UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke],4,799.790
+PlayerLoop,4,551.663
+RenderPlayModeViewCameras,2,500.183
+Mono.JIT,3448,487.993
+Inl_UniversalRenderTotal,2,332.676
+Inl_RenderCameraStack,2,330.815
+Inl_RenderPipeline.BeginCameraRendering,4,317.236
+Creek.RenderReflection,2,315.830
+Camera.CustomRender,2,300.048
+EditorLoop,5,247.966
+Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Creek Mirror Camera,2,231.150
+Inl_RecordRenderGraph,4,119.589
+Inl_CompileRenderGraph,4,57.925
+UpdateScene,1,51.478
+Inl_UniversalRenderPipeline.CreateCameraData,4,32.002
+Unaccounted time between: Profiler.SessionMetadata and PlayerLoop,1,31.718
+Inl_UniversalRenderPipeline.InitializeAdditionalCameraData,4,31.538
+Inl_ExecuteRenderGraph,4,30.096
+Inl_On Record Render Graph,4,24.663
+PreLateUpdate.ScriptRunBehaviourLateUpdate,1,21.888
+LateBehaviourUpdate,1,21.888
+VolumeManager.Initialize,1,20.934
+Assembly-CSharp.dll!::ForestWindField.LateUpdate() [Invoke],1,20.654
+FixedUpdate.ScriptRunBehaviourFixedUpdate,1,20.129
+FixedBehaviourUpdate,1,20.129
+VolumeManager.EvaluateVolumeDefaultState,1,19.717
+Inl_Setup Forward Lights,4,19.450
+Inl_Setup Light Constants,4,18.930
+Inl_NRPRGComp_SetupContextData,2,17.733
+Unity.RenderPipelines.Core.Runtime.dll!::SharedObjectPool`1..cctor(),35,17.001
+Unity.RenderPipelines.Core.Runtime.dll!UnityEngine.Rendering::DebugDisplaySettings`1..cctor(),1,15.547
+Assembly-CSharp.dll!::WindVisualization.FixedUpdate() [Invoke],1,14.370
+UnityEngine.CoreModule.dll!::TypeFlagsCache`1..cctor(),31,12.563
+Unity.Collections.dll!::ChildAllocators..cctor(),1,12.352
+Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera,2,7.267
+Inl_ScriptableRenderContext.Submit,4,4.792
+Inl_Forward+ Setup,4,4.209
+ExecuteRenderGraph,4,4.116
+UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera,2,3.112
+Assembly-CSharp.dll!::ForestWind.FixedUpdate() [Invoke],161,3.095
+Update.ScriptRunBehaviourUpdate,1,3.010
+BehaviourUpdate,1,3.008
+Inl_ComputeHashRenderGraph,4,2.319
+Inl_NRPRGComp_TryMergeNativePasses,2,2.250
+Assembly-CSharp.dll!::ForestWindField.FixedUpdate() [Invoke],1,2.246
+RenderLoop.ScheduleDraw,36,2.227
+DrawScreenSpaceUI,4,1.940
+GUI.Repaint,2,1.925
+Inl_UpdateVolumeFramework,2,1.889
+Inl_UniversalRenderPipeline.CreateRenderingData,4,1.714
+PreUpdate.SendMouseEvents,1,1.665
+Monobehaviour.OnMouse_,1,1.665
+UnityEngine.InputLegacyModule.dll!UnityEngine::SendMouseEvents.DoSendMouseEvents() [Invoke],1,1.663
+VolumeManager.Update,2,1.584
+CullScriptable,4,1.578
+Update.ScriptRunDelayedTasks,1,1.429
+UnityEngine.CoreModule.dll!UnityEngine::UnitySynchronizationContext.ExecuteTasks() [Invoke],1,1.427
+Inl_NRPRGComp_ExecuteInitializeResources,70,1.402
+Inl_UniversalRenderPipeline.ComputeShadowCasterCullingInfos,4,1.310
+Inl_NRPRGComp_ExecuteDestroyResources,70,1.288
+EndRenderQueueExtraction,8,1.285
+Unity.RenderPipelines.Core.Runtime.dll!UnityEngine.Rendering::TProfilingSampler`1..cctor(),3,1.256
+WaitForJobGroupID,40,1.244
+Inl_Draw Main Light Shadowmap,4,1.190
+UniversalRenderPipeline.RenderSingleCameraInternal: Creek Mirror Camera,2,1.171
+UnityEngine.CoreModule.dll!::ExtractCompilerFlags.Invoke() [Invoke],7,1.127
+Inl_NRPRGComp_BuildGraph,2,1.099
+CullResults.CreateSharedRendererScene,4,1.095
+Burst.Compiler.IL.dll!Burst.Compiler.IL.Jit::JitCompilerService.CompileInternal() [Invoke],6,1.084
+Inl_NRPRGComp_ExecuteBeginRenderpassCommand,22,1.084
+PreUpdate.NewInputUpdate,1,1.065
+Assembly-CSharp.dll!::ForestGraphicsSettings.Update() [Invoke],1,1.010
+UnityEngine.InputModule.dll!UnityEngineInternal.Input::NativeInputSystem.NotifyBeforeUpdate() [Invoke],1,1.002
+InputSystem.onBeforeUpdate,1,0.986
+Inl_MainLightShadow,4,0.966
+RenderLoop.DrawSRPBatcher,44,0.901
+Profiler.FlushCounters,1,0.889
+Profiler.FlushMemoryCounters,1,0.874
+Draw Main Light Shadowmap,4,0.869
+MainLightShadow,4,0.867
+Shadows.ExecuteDrawShadows,16,0.862
+Inl_Setup Camera Properties,12,0.843
+VolumeManager.ReplaceData,2,0.839
+Shadows.ScheduleRenderJobs,16,0.838
+SRPBatcher.Flush,144,0.801
+QueuePrepareIntegrateMainThreadObjects,8,0.795
+Unity.RenderPipelines.Core.Runtime.dll!UnityEngine.Rendering::DebugUpdater.Update() [Invoke],1,0.790
+Inl_SSAO,4,0.786
+Inl_ScriptableRenderer.AddRenderPasses,4,0.667
+Mesh.CreateMesh,287,0.664
+UnsafeUtility.Malloc,1855,0.661
+Assembly-CSharp.dll!::RiverbankGrass.LateUpdate() [Invoke],2,0.650
+GC.Alloc,34378,0.648
+DrawOpaqueObjects,4,0.622
+TextGenerator.GenerateText,31,0.598
+Assembly-CSharp.dll!::WindVisualization.OnGUI() [Invoke],4,0.591
+Shadows.DrawSRPBatcher,32,0.583
+Assembly-CSharp.dll!::ForestWalk.Update() [Invoke],1,0.567
+InitialActionStateCheck,3,0.549

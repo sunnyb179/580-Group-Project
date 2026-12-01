@@ -1,0 +1,30 @@
+[
+  {
+    "path": "Assets/MoonlitBloom/Shaders/MoonlitSky.shader",
+    "messages": []
+  },
+  {
+    "path": "Assets/MoonlitBloom/Shaders/MoonlitCanopy.shader",
+    "messages": []
+  },
+  {
+    "path": "Assets/MoonlitBloom/Shaders/MoonlitCloseMist.shader",
+    "messages": []
+  },
+  {
+    "path": "Assets/MoonlitBloom/Shaders/MoonlitMoonshaft.shader",
+    "messages": []
+  },
+  {
+    "path": "Assets/MoonlitBloom/Shaders/MoonlitGlow.shader",
+    "messages": []
+  },
+  {
+    "path": "Assets/Scripts/light/ForestCloud.shader",
+    "messages": []
+  },
+  {
+    "path": "Assets/Scripts/light/ForestSunShafts.shader",
+    "messages": []
+  }
+]

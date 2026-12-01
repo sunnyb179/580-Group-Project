@@ -1,0 +1,441 @@
+{
+  "total": 62,
+  "passed": 62,
+  "failed": [],
+  "tests": [
+    {
+      "fullName": "DatamoshCadenceTests.ALongStallDropsMissedSlotsWithoutABurstOrPhaseDrift",
+      "status": "Passed",
+      "duration": 0.0082194,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.ChangingCadenceSeedsANewSequenceAtTheChangeTime",
+      "status": "Passed",
+      "duration": 0.0004239,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.ChangingTheFixedRateStartsANewPeriod",
+      "status": "Passed",
+      "duration": 0.0001778,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.ChangingTheFrameIntervalStartsANewSequence",
+      "status": "Passed",
+      "duration": 0.000166,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.EveryFrameUpdatesOncePerDistinctCameraFrame",
+      "status": "Passed",
+      "duration": 0.0002168,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.ExplicitResetSeedsEvenWhenTheFrameHasAlreadyBeenSeen",
+      "status": "Passed",
+      "duration": 0.0004345,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.FixedRateCannotEmitMoreUpdatesThanRenderedFrames",
+      "status": "Passed",
+      "duration": 0.0002304,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.FrameIntervalCountsObservedCameraFramesInsteadOfFrameNumberGaps",
+      "status": "Passed",
+      "duration": 0.0002094,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.RepaintingAnUpdateOrHoldKeepsItsDecisionWithoutAdvancingTheClock",
+      "status": "Passed",
+      "duration": 0.0002544,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.RepeatedHistoryCleanupReusesItsClockAndLeavesItReadyToSeed",
+      "status": "Passed",
+      "duration": 0.0019419,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.ResetClearsTheScheduleAndAllowsTheSameFrameToSeedAgain",
+      "status": "Passed",
+      "duration": 0.000394,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.SeparateCamerasDoNotShareTheirCadenceState",
+      "status": "Passed",
+      "duration": 0.000181,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.TimeMovingBackwardsReseedsInsteadOfWaitingForTheOldDeadline",
+      "status": "Passed",
+      "duration": 0.0001677,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.TwentyFourHzKeepsItsPhaseAtDifferentRenderRates(60)",
+      "status": "Passed",
+      "duration": 0.0031011,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshCadenceTests.TwentyFourHzKeepsItsPhaseAtDifferentRenderRates(144)",
+      "status": "Passed",
+      "duration": 0.0037641,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.EqualPixelRadiiMatchInsideTheSoftEdgeOnAWideTarget(False)",
+      "status": "Passed",
+      "duration": 0.0071435,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.EqualPixelRadiiMatchInsideTheSoftEdgeOnAWideTarget(True)",
+      "status": "Passed",
+      "duration": 0.0043627,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.FullCoverageIsWhiteEverywhere(False)",
+      "status": "Passed",
+      "duration": 0.0006875,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.FullCoverageIsWhiteEverywhere(True)",
+      "status": "Passed",
+      "duration": 0.0004829,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.GradientChangesDoNotMoveTheHalfCoverageContour(0.65f,False)",
+      "status": "Passed",
+      "duration": 0.000695,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.GradientChangesDoNotMoveTheHalfCoverageContour(0.35f,True)",
+      "status": "Passed",
+      "duration": 0.0005538,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.IncreasingCoverageNeverRemovesAnIncludedPixel(False)",
+      "status": "Passed",
+      "duration": 0.0035509,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.IncreasingCoverageNeverRemovesAnIncludedPixel(True)",
+      "status": "Passed",
+      "duration": 0.0016905,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.IncreasingGradientAddsPartiallyCoveredPixels",
+      "status": "Passed",
+      "duration": 0.0014156,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.InvertedCoverageIncludesTheCenterAndProtectsTheCorners",
+      "status": "Passed",
+      "duration": 0.0004193,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.MaximumGradientPreservesExplicitCoverageEndpoints",
+      "status": "Passed",
+      "duration": 0.0016883,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.NormalCoverageProtectsTheCenterAndIncludesTheCorners",
+      "status": "Passed",
+      "duration": 0.0003919,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.ZeroCoverageIsBlackEverywhere(False)",
+      "status": "Passed",
+      "duration": 0.000506,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.ZeroCoverageIsBlackEverywhere(True)",
+      "status": "Passed",
+      "duration": 0.0004918,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshFovTests.ZeroGradientProducesOnlyFullyIncludedOrExcludedPixels",
+      "status": "Passed",
+      "duration": 0.000661,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshHistoryControlTests.InspectorInvalidatesOnlyEffectChanges(\"debugView\",False)",
+      "status": "Passed",
+      "duration": 0.0007618,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshHistoryControlTests.InspectorInvalidatesOnlyEffectChanges(\"manualStrength\",False)",
+      "status": "Passed",
+      "duration": 0.0001011,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshHistoryControlTests.InspectorInvalidatesOnlyEffectChanges(\"historyWeight\",False)",
+      "status": "Passed",
+      "duration": 0.0000797,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshHistoryControlTests.InspectorInvalidatesOnlyEffectChanges(\"datamoshFieldOfView\",False)",
+      "status": "Passed",
+      "duration": 0.0000781,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshHistoryControlTests.InspectorInvalidatesOnlyEffectChanges(\"fieldOfViewGradient\",False)",
+      "status": "Passed",
+      "duration": 0.0000761,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshHistoryControlTests.InspectorInvalidatesOnlyEffectChanges(\"invertFieldOfView\",False)",
+      "status": "Passed",
+      "duration": 0.0000757,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshHistoryControlTests.InspectorInvalidatesOnlyEffectChanges(\"cadence\",True)",
+      "status": "Passed",
+      "duration": 0.0000754,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshHistoryControlTests.InspectorInvalidatesOnlyEffectChanges(\"control\",True)",
+      "status": "Passed",
+      "duration": 0.0000745,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshHistoryControlTests.InspectorInvalidatesOnlyEffectChanges(\"compensateRotation\",True)",
+      "status": "Passed",
+      "duration": 0.0000748,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshLabActionsTests.ClearHistoryKeepsPoseDemoAndSettings",
+      "status": "Passed",
+      "duration": 0.0012892,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshLabActionsTests.EmptyRecallDoesNothingAndStoredSlotsReplayTheCurrentDemo",
+      "status": "Passed",
+      "duration": 0.0006999,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshLabActionsTests.PresetReplacesStaleConfigurationAndChoosesItsDemo",
+      "status": "Passed",
+      "duration": 0.0004848,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshLabActionsTests.ResetLabRestoresManualViewAndEffectButPreservesStoredSettings",
+      "status": "Passed",
+      "duration": 0.0005021,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshMotionStateTests.AutomaticDemosRestoreControllerStatesFromTheirEntry(False,True)",
+      "status": "Passed",
+      "duration": 0.0015363,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshMotionStateTests.AutomaticDemosRestoreControllerStatesFromTheirEntry(True,False)",
+      "status": "Passed",
+      "duration": 0.0003792,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshMotionStateTests.DisablingManualMotionDoesNotTeleportOrChangeTheLens",
+      "status": "Passed",
+      "duration": 0.0003067,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshMotionStateTests.MotionDefaultsReturnToManualAndTheSavedBaseline",
+      "status": "Passed",
+      "duration": 0.0005203,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshMotionStateTests.ReEnablingAnAutomaticDemoReacquiresAndRestoresItsControls",
+      "status": "Passed",
+      "duration": 0.0004198,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshSettingsStateTests.ApplyingSettingsClampsRangesAndKeepsMotionThresholdsOrdered",
+      "status": "Passed",
+      "duration": 0.0007604,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshSettingsStateTests.RestoreDefaultsLeavesOffModeAndDiagnosticViews",
+      "status": "Passed",
+      "duration": 0.0001588,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshSettingsStateTests.SnapshotContainsConfigurationAndNoRuntimeState",
+      "status": "Passed",
+      "duration": 0.0008908,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DatamoshSettingsStateTests.SnapshotRoundTripRestoresEveryUserSetting",
+      "status": "Passed",
+      "duration": 0.0004605,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "ForestWalkResetTests.ReplayingAViewpointClearsMovementAndSynchronizesMousePitch",
+      "status": "Passed",
+      "duration": 0.0006281,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "RelativeDatamoshMathTests.CameraTranslationPreservesNearAndFarParallax",
+      "status": "Passed",
+      "duration": 0.0011045,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "RelativeDatamoshMathTests.EqualObjectAndCameraTranslationCancelRelativeMotion",
+      "status": "Passed",
+      "duration": 0.0001997,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "RelativeDatamoshMathTests.RetentionOverOneSecondMatchesAtThirtyAndSixtyFrames",
+      "status": "Passed",
+      "duration": 0.0003655,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "RelativeDatamoshMathTests.RotationAndFieldOfViewDoNotCreateRelativeMotion(15.0f,0.0f,60.0f,60.0f)",
+      "status": "Passed",
+      "duration": 0.0014182,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "RelativeDatamoshMathTests.RotationAndFieldOfViewDoNotCreateRelativeMotion(0.0f,-8.0f,60.0f,60.0f)",
+      "status": "Passed",
+      "duration": 0.0002004,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "RelativeDatamoshMathTests.RotationAndFieldOfViewDoNotCreateRelativeMotion(0.0f,0.0f,60.0f,82.0f)",
+      "status": "Passed",
+      "duration": 0.0000781,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "RelativeDatamoshMathTests.RotationAndFieldOfViewDoNotCreateRelativeMotion(12.0f,-5.0f,60.0f,75.0f)",
+      "status": "Passed",
+      "duration": 0.0000692,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "RelativeDatamoshMathTests.ScreenSpeedUsesTimeAndScreenHeightInsteadOfPixelCount",
+      "status": "Passed",
+      "duration": 0.0002768,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "RelativeDatamoshMathTests.UnitTransportRecoversTheTruePreviousCorrespondence",
+      "status": "Passed",
+      "duration": 0.0003451,
+      "message": null,
+      "stackTrace": null
+    }
+  ]
+}

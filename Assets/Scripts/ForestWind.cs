@@ -77,13 +77,23 @@ public sealed partial class ForestWind : MonoBehaviour
         {
             if (LastStep == UnityEngine.Time.fixedTimeAsDouble) return;
             LastStep = UnityEngine.Time.fixedTimeAsDouble;
-            Grid.Step(dt, Time, GustCenter, GustWidth, GustDuration, GustAcceleration);
+            Vector2 direction = Background.sqrMagnitude > .0001f ? Background.normalized : Vector2.right;
+            float force = Owner == null || Owner.Pattern == ForestWindField.WindPattern.Gusts ? GustAcceleration : 0f;
+            // Steady/noise samples bypass the fluid grid entirely; keep their clock, not an unused pressure solve.
+            if (Owner == null || (Owner.Pattern == ForestWindField.WindPattern.Gusts && !Owner.noiseComparison))
+                Grid.Step(dt, Time, GustCenter, GustWidth, GustDuration, force, direction);
             Time += dt;
         }
 
         public Vector2 Sample(Vector2 position)
         {
             Vector2 point = position - Origin;
+            if (Owner != null && Owner.Pattern == ForestWindField.WindPattern.Steady) return Background;
+            if (Owner != null && (Owner.noiseComparison || Owner.Pattern == ForestWindField.WindPattern.Noise))
+            {
+                float n = Mathf.PerlinNoise(point.x * .13f + Owner.noiseSeed, Time * .8f + point.y * .17f);
+                return Background + (Background.sqrMagnitude > .0001f ? Background.normalized : Vector2.right) * (n * GustAcceleration * GustDuration * .25f);
+            }
             // Two traveling, transverse gusts keep the canopy moving in steady wind.
             float primary = Mathf.Sin(0.16f * point.x + 0.11f * point.y - 1.35f * Time);
             float secondary = Mathf.Sin(0.09f * point.x - 0.21f * point.y - 2.1f * Time);
@@ -128,8 +138,23 @@ public sealed partial class ForestWind : MonoBehaviour
     private Vector3 meshBendRate;
     private Vector3 previousMeshLoadPosition;
 
+#if UNITY_EDITOR
+    public static double StartupInitializationMilliseconds { get; private set; }
+    public static int StartupInitializedTrees { get; private set; }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStartupMeasurement()
+    {
+        StartupInitializationMilliseconds=0;
+        StartupInitializedTrees=0;
+    }
+#endif
+
     private void Awake()
     {
+#if UNITY_EDITOR
+        long initializationStarted=System.Diagnostics.Stopwatch.GetTimestamp();
+#endif
+        using var initialization = new Unity.Profiling.ProfilerMarker("Forest.TreeAwake").Auto();
         var validBranches = new List<BranchState>();
         var assignedPivots = new HashSet<Transform>();
         foreach (Branch branch in branches)
@@ -156,6 +181,10 @@ public sealed partial class ForestWind : MonoBehaviour
 
         JoinField();
         ResetPose();
+#if UNITY_EDITOR
+        StartupInitializationMilliseconds+=(System.Diagnostics.Stopwatch.GetTimestamp()-initializationStarted)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+        StartupInitializedTrees++;
+#endif
     }
 
     [ContextMenu("Replay Gust")]
@@ -187,6 +216,7 @@ public sealed partial class ForestWind : MonoBehaviour
 
     private void OnDisable()
     {
+        ReleaseDistanceRendering();
         if (field != null) ResetPose();
     }
 
@@ -421,7 +451,7 @@ public sealed partial class ForestWind : MonoBehaviour
                 Sample(v, cell.x - 0.5f, cell.y));
         }
 
-        public void Step(float dt, float time, Vector2 center, float width, float duration, float strength)
+        public void Step(float dt, float time, Vector2 center, float width, float duration, float strength, Vector2 direction)
         {
             float pulse = time < duration ? Mathf.Sin(Mathf.PI * time / duration) : 0f;
             float gustImpulse = dt * strength * pulse * pulse;
@@ -441,8 +471,12 @@ public sealed partial class ForestWind : MonoBehaviour
                 offset.x -= domainWidth * Mathf.Round(offset.x / domainWidth);
                 offset.y -= domainWidth * Mathf.Round(offset.y / domainWidth);
                 uStar[index] = Sample(u, uBack.x, uBack.y - 0.5f)
-                    + gustImpulse * Mathf.Exp(-offset.sqrMagnitude * inverseWidthSquared);
-                vStar[index] = Sample(v, vBack.x - 0.5f, vBack.y);
+                    + direction.x * gustImpulse * Mathf.Exp(-offset.sqrMagnitude * inverseWidthSquared);
+                offset = vFace - center;
+                offset.x -= domainWidth * Mathf.Round(offset.x / domainWidth);
+                offset.y -= domainWidth * Mathf.Round(offset.y / domainWidth);
+                vStar[index] = Sample(v, vBack.x - 0.5f, vBack.y)
+                    + direction.y * gustImpulse * Mathf.Exp(-offset.sqrMagnitude * inverseWidthSquared);
             }
 
             Project();

@@ -1,0 +1,15 @@
+{
+  "scene": "Assets/Scenes/ForestFinal.unity",
+  "playing": false,
+  "changing": false,
+  "dirty": false,
+  "runInBackground": false,
+  "autoTick": false,
+  "pending": "",
+  "queuedPass": -1,
+  "evalCallbacks": 0,
+  "timeScale": 1.0,
+  "inputBackground": "ResetAndDisableNonBackgroundDevices",
+  "inputFocus": "PointersAndKeyboardsRespectGameViewFocus",
+  "missingScripts": 0
+}

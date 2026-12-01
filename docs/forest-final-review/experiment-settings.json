@@ -1,0 +1,14 @@
+{
+  "treeA": "(135.5708, 3.6955, 25.0000)",
+  "treeB": "(150.3049, 6.0961, 35.9034)",
+  "probeA": "(135.7307, 12.1191, 24.6704)",
+  "probeB": "(150.3498, 14.0760, 35.5592)",
+  "inlet": "(129.5708, 30.0000)",
+  "transportSpeed": 3.0,
+  "gustAcceleration": 12,
+  "gustWidth": 6.0,
+  "gustDuration": 1.0,
+  "fixedStep": 0.0199999921,
+  "vsync": 0,
+  "targetFps": -1
+}

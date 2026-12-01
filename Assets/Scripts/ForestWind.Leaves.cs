@@ -81,10 +81,25 @@ public sealed partial class ForestWind
         return maxRadius * 30f * Mathf.Deg2Rad;
     }
 
-    private void UpdateLeafFlutter(SwayMesh part, bool animate, Quaternion bend)
+    private bool UpdateLeafFlutter(SwayMesh part, bool animate, Quaternion bend)
     {
-        if (part.Leaves == null || part.Leaves.Length == 0) return;
+        if (leafFlutterDetail <= 0f || part.Leaves == null || part.Leaves.Length == 0) return false;
 
+        Vector3 localWind = SampleLeafWind(part, animate, bend);
+        float strength = Mathf.Clamp01(localWind.magnitude / 8f) * leafFlutterDegrees * leafFlutterDetail;
+        float phaseTime = field == null ? 0f : field.Time * (2f * Mathf.PI);
+        Vector3 direction = localWind.normalized;
+        foreach (LeafMotion leaf in part.Leaves)
+        {
+            float exposure = Mathf.Abs(Vector3.Dot(leaf.Normal, direction));
+            float phase = phaseTime * leaf.Frequency + leaf.Phase;
+            float angle = strength * (0.35f + 0.65f * exposure) * Mathf.Sin(phase);
+            leaf.Rotation = Quaternion.AngleAxis(angle, leaf.Axis);
+        }
+        return true;
+    }
+    private Vector3 SampleLeafWind(SwayMesh part, bool animate, Quaternion bend)
+    {
         Vector3 localWind = Vector3.zero;
         if (animate && field != null && leafFlutterDegrees > 0f)
         {
@@ -100,15 +115,6 @@ public sealed partial class ForestWind
             localWind = transform.InverseTransformDirection(new Vector3(wind.x, 0f, wind.y));
         }
 
-        float strength = Mathf.Clamp01(localWind.magnitude / 8f) * leafFlutterDegrees * leafFlutterDetail;
-        float phaseTime = field == null ? 0f : field.Time * (2f * Mathf.PI);
-        Vector3 direction = localWind.normalized;
-        foreach (LeafMotion leaf in part.Leaves)
-        {
-            float exposure = Mathf.Abs(Vector3.Dot(leaf.Normal, direction));
-            float phase = phaseTime * leaf.Frequency + leaf.Phase;
-            float angle = strength * (0.35f + 0.65f * exposure) * Mathf.Sin(phase);
-            leaf.Rotation = Quaternion.AngleAxis(angle, leaf.Axis);
-        }
+        return localWind;
     }
 }

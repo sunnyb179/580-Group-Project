@@ -1,0 +1,17 @@
+{
+  "verifiedAtUtc": "2026-12-01T21:16:52.1027390Z",
+  "playing": false,
+  "willPlay": false,
+  "automaticTick": false,
+  "runInBackground": false,
+  "pendingTask": "",
+  "route": -1,
+  "scene": "Assets/Scenes/ForestDemo.unity",
+  "dirty": false,
+  "references": true,
+  "missingScripts": 0,
+  "shaderErrors": 0,
+  "trees": 161,
+  "daylightVolumeEditWeight": 0,
+  "preferences": {"treeDistance":96,"brightness":100,"fieldOfView":73,"reflections":true,"speedFilter":true,"frameCounter":true}
+}

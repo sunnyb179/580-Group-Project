@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
@@ -10,6 +10,9 @@ public sealed class LightEnvironmentController : MonoBehaviour
     [Header("References")]
     [SerializeField] private Light mainLight;
     [SerializeField] private Material daySkybox;
+    [Tooltip("Disable when a scene-specific sky shader blends its own day/night sky.")]
+    [SerializeField] private bool manageSkybox = true;
+    [System.NonSerialized] public bool InputBlocked;
     [Tooltip("Optional: the scene's cloud object, not a prefab asset.")]
     [SerializeField] private GameObject dayClouds;
     [Tooltip("Optional: the same Warp Material used by SpeedDatamosh. Clears old frame blending on a switch.")]
@@ -20,6 +23,12 @@ public sealed class LightEnvironmentController : MonoBehaviour
     [SerializeField, Min(0f)] private float dayLightIntensity = 1.2f;
     [SerializeField] private Vector3 dayLightRotation = new Vector3(50f, -30f, 0f);
     [SerializeField] private Color dayAmbientColor = new Color(0.55f, 0.60f, 0.68f);
+    [Tooltip("Fill from the horizon and ground, separate from the blue sky above.")]
+    [SerializeField] private Color dayHorizonColor = new Color(0.27f, 0.30f, 0.32f);
+    [SerializeField] private Color dayGroundColor = new Color(0.13f, 0.115f, 0.09f);
+    [SerializeField, Range(0f, 1f)] private float dayShadowStrength = 0.88f;
+    [Tooltip("Saved global volume for daylight tone mapping. Fades out at night.")]
+    [SerializeField] private Volume daylightGrading;
     [SerializeField, Range(0f, 1f)] private float dayReflectionIntensity = 0.7f;
     [SerializeField] private bool showControls = true;
 
@@ -40,8 +49,10 @@ public sealed class LightEnvironmentController : MonoBehaviour
     public bool IsTransitioning => night != null && dayAmount != (IsDay ? 1f : 0f);
 
     public bool IsDay { get; private set; }
+    public float DayAmount => Mathf.SmoothStep(0f, 1f, dayAmount);
     private EnvironmentState night;
     private bool originalCloudActive;
+    private float originalGradingWeight;
 
     private void OnEnable()
     {
@@ -55,6 +66,8 @@ public sealed class LightEnvironmentController : MonoBehaviour
 
         // Capture before changing anything; do not modify shared skybox materials.
         night = new EnvironmentState(mainLight);
+        originalGradingWeight = daylightGrading != null ? daylightGrading.weight : 0f;
+        if (daylightGrading != null) daylightGrading.weight = 0f;
         originalCloudActive = dayClouds != null && dayClouds.activeSelf;
         IsDay = false;
         dayAmount = 0f;
@@ -75,6 +88,7 @@ public sealed class LightEnvironmentController : MonoBehaviour
 
     private void Update()
     {
+        if (ForestGraphicsSettings.MenuOpen || InputBlocked) return;
         if (Keyboard.current != null && Keyboard.current.nKey.wasPressedThisFrame)
             ToggleDayNight();
         if (!IsTransitioning)
@@ -110,8 +124,8 @@ public sealed class LightEnvironmentController : MonoBehaviour
     public void SetDay()
     {
         if (night == null || mainLight == null || IsDay) return;
-        if (daySkybox == null || daySkybox.shader == null ||
-            !daySkybox.shader.name.StartsWith("Skybox/"))
+        if (manageSkybox && (daySkybox == null || daySkybox.shader == null ||
+            !daySkybox.shader.name.StartsWith("Skybox/")))
         {
             Debug.LogWarning("Assign light_daysky with Shader Skybox/Procedural to Day Skybox first.", this);
             return;
@@ -136,7 +150,8 @@ public sealed class LightEnvironmentController : MonoBehaviour
         if (mainLight == null) return;
         if (t <= 0f)
         {
-            night.Restore(mainLight);
+            if (daylightGrading != null) daylightGrading.weight = 0f;
+            night.Restore(mainLight, manageSkybox);
             ApplyFog(0f);
             SetCloudOpacity(0f);
             if (dayClouds != null) dayClouds.SetActive(false);
@@ -144,14 +159,33 @@ public sealed class LightEnvironmentController : MonoBehaviour
         }
         mainLight.color = Color.Lerp(night.lightColor, dayLightColor, t);
         mainLight.intensity = Mathf.Lerp(night.lightIntensity, dayLightIntensity, t);
+        mainLight.shadowStrength = Mathf.Lerp(night.shadowStrength, dayShadowStrength, t);
         mainLight.transform.rotation = Quaternion.Slerp(night.lightRotation, Quaternion.Euler(dayLightRotation), t);
         RenderSettings.sun = mainLight;
-        RenderSettings.ambientMode = AmbientMode.Flat;
-        RenderSettings.ambientLight = Color.Lerp(night.ambientSky, dayAmbientColor, t);
+        RenderSettings.ambientMode = AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = Color.Lerp(night.ambientSky, dayAmbientColor, t);
+        RenderSettings.ambientEquatorColor = Color.Lerp(night.ambientFill, dayHorizonColor, t);
+        RenderSettings.ambientGroundColor = Color.Lerp(night.ambientBounce, dayGroundColor, t);
+        if (night.ambientMode == AmbientMode.Custom)
+        {
+            // Final's night fill is authored SH, not the tri-light colors stored in RenderSettings.
+            var daylight = new SphericalHarmonicsL2();
+            daylight.AddAmbientLight(dayHorizonColor * .65f);
+            daylight.AddDirectionalLight(Vector3.up, dayAmbientColor, .65f);
+            daylight.AddDirectionalLight(Vector3.down, dayGroundColor, .3f);
+            var blended = new SphericalHarmonicsL2();
+            for (int rgb = 0; rgb < 3; rgb++)
+            for (int coefficient = 0; coefficient < 9; coefficient++)
+                blended[rgb, coefficient] = Mathf.Lerp(night.ambientProbe[rgb, coefficient], daylight[rgb, coefficient], t);
+            RenderSettings.ambientMode = AmbientMode.Custom;
+            RenderSettings.ambientProbe = blended;
+        }
         RenderSettings.ambientIntensity = Mathf.Lerp(night.ambientIntensity, 1f, t);
         RenderSettings.reflectionIntensity = Mathf.Lerp(night.reflectionIntensity, dayReflectionIntensity, t);
+        if (daylightGrading != null) daylightGrading.weight = t;
 
-        if (t >= 1f) RenderSettings.skybox = daySkybox;
+        if (!manageSkybox) { }
+        else if (t >= 1f) RenderSettings.skybox = daySkybox;
         else if (blendedSky != null)
         {
             blendedSky.Lerp(night.skybox, daySkybox, t);
@@ -202,7 +236,7 @@ public sealed class LightEnvironmentController : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!showControls || night == null) return;
+        if (!showControls || night == null || ForestGraphicsSettings.MenuOpen) return;
         GUILayout.BeginArea(new Rect(Mathf.Max(0f, Screen.width - 224f), 16f, 208f, 205f), GUI.skin.box);
         GUILayout.Label(IsTransitioning ? (IsDay ? "Transition: TO DAY" : "Transition: TO NIGHT") : (IsDay ? "Environment: DAY" : "Environment: NIGHT"));
         GUILayout.Label("N: switch day / night");
@@ -233,7 +267,8 @@ public sealed class LightEnvironmentController : MonoBehaviour
     private void OnDisable()
     {
         if (night == null) return;
-        night.Restore(mainLight);
+        night.Restore(mainLight, manageSkybox);
+        if (daylightGrading != null) daylightGrading.weight = originalGradingWeight;
         if (cloudFades != null)
             foreach (var fade in cloudFades) fade.Restore();
         cloudFades = null;
@@ -288,10 +323,13 @@ public sealed class LightEnvironmentController : MonoBehaviour
     {
         public readonly Material skybox = RenderSettings.skybox;
         private readonly Light sun = RenderSettings.sun;
-        private readonly AmbientMode ambientMode = RenderSettings.ambientMode;
+        public readonly SphericalHarmonicsL2 ambientProbe = RenderSettings.ambientProbe;
+        public readonly AmbientMode ambientMode = RenderSettings.ambientMode;
         public readonly Color ambientSky = RenderSettings.ambientSkyColor;
         private readonly Color ambientEquator = RenderSettings.ambientEquatorColor;
         private readonly Color ambientGround = RenderSettings.ambientGroundColor;
+        public Color ambientFill => ambientMode == AmbientMode.Flat ? ambientSky : ambientEquator;
+        public Color ambientBounce => ambientMode == AmbientMode.Flat ? ambientSky : ambientGround;
         public readonly float ambientIntensity = RenderSettings.ambientIntensity;
         public readonly float reflectionIntensity = RenderSettings.reflectionIntensity;
         public readonly bool fog = RenderSettings.fog;
@@ -302,20 +340,23 @@ public sealed class LightEnvironmentController : MonoBehaviour
         public readonly float fogDensity = RenderSettings.fogDensity;
         public readonly Color lightColor;
         public readonly float lightIntensity;
+        public readonly float shadowStrength;
         public readonly Quaternion lightRotation;
 
         public EnvironmentState(Light light)
         {
             lightColor = light.color;
             lightIntensity = light.intensity;
+            shadowStrength = light.shadowStrength;
             lightRotation = light.transform.rotation;
         }
 
-        public void Restore(Light light)
+        public void Restore(Light light, bool restoreSky)
         {
-            RenderSettings.skybox = skybox;
+            if (restoreSky) RenderSettings.skybox = skybox;
             RenderSettings.sun = sun;
             RenderSettings.ambientMode = ambientMode;
+            if (ambientMode == AmbientMode.Custom) RenderSettings.ambientProbe = ambientProbe;
             RenderSettings.ambientSkyColor = ambientSky;
             RenderSettings.ambientEquatorColor = ambientEquator;
             RenderSettings.ambientGroundColor = ambientGround;
@@ -330,6 +371,7 @@ public sealed class LightEnvironmentController : MonoBehaviour
             if (light == null) return;
             light.color = lightColor;
             light.intensity = lightIntensity;
+            light.shadowStrength = shadowStrength;
             light.transform.rotation = lightRotation;
         }
     }

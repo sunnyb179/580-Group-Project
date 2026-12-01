@@ -15,7 +15,7 @@ Shader "Moonlit Bloom/Drifting Petals"
         CBUFFER_START(UnityPerMaterial)
             float _MotionSpeed, _DriftDistance;
         CBUFFER_END
-        float4 _MoonlitWind;
+        #include "MoonlitWind.hlsl"
         struct Attributes
         {
             float4 positionOS : POSITION;
@@ -46,13 +46,13 @@ Shader "Moonlit Bloom/Drifting Petals"
         {
             Varyings output;
             float phase = input.offset.w;
-            float time = _Time.y * _MotionSpeed * input.motion.x;
+            float time = _MoonlitWindMotion.x * _MotionSpeed * input.motion.x;
             float2 wind = _MoonlitWind.xy;
-            float2 windDirection = length(wind) > .001 ? normalize(wind) : float2(.94, .34);
+            float2 windDirection = MoonlitWindDirection();
             float2 across = float2(-windDirection.y, windDirection.x);
             float3 center = TransformObjectToWorld(input.positionOS.xyz);
             center.xz += (windDirection * sin(time * .23 + phase)
-                + across * cos(time * .31 + phase * 1.7) * .4) * (_DriftDistance * input.motion.y);
+                + across * cos(time * .31 + phase * 1.7) * .4) * (_DriftDistance * input.motion.y * MoonlitWindStrength());
             center.y += sin(time * .39 + phase * 2.1) * input.motion.z + sin(time * .73 + phase) * .08;
             float3 angles = float3(time * .34 + phase, time * .19 + input.motion.w,
                 phase + sin(time * .47 + phase) * .7);

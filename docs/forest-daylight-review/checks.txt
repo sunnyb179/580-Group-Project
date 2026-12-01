@@ -1,0 +1,6 @@
+dayAmbient=Trilight; gradingWeight=1; dayFade=1
+nightAmbient=Flat; gradingWeight=0; shaftDayFade=0
+dayReturn=1; gradingWeight=1; sky=light_daysky
+walkDisplacement=3.272848
+escOpened=True; timeScale=0
+escClosed=True; timeScale=1

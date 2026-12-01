@@ -26,7 +26,16 @@ public sealed partial class ForestWindField
     private float nextCameraSearch;
     private int visibleCursor;
     private int offscreenCursor;
-    private int borrowCursor;
+
+    private float selectedTreeDistance;
+
+    internal void SetTreeDistance(float metres)
+    {
+        selectedTreeDistance = Mathf.Max(0, metres);
+        if (selectedTreeDistance > 0 || simulation == null) return;
+        foreach (ForestWind tree in simulation.Trees)
+            if (tree) tree.ReleaseDistanceRendering();
+    }
 
     public int GeometryUpdatesLastFrame { get; private set; }
 
@@ -35,6 +44,22 @@ public sealed partial class ForestWindField
         GeometryUpdatesLastFrame = 0;
         if (!IsReady) return;
         Camera camera = ResolveViewCamera();
+        if (camera && selectedTreeDistance > 0)
+        {
+            Vector3 eyePosition = camera.transform.position;
+            float radiusSquared = selectedTreeDistance * selectedTreeDistance;
+            float projectionScale = QualitySettings.lodBias / (2f * (camera.orthographic ?
+                camera.orthographicSize : Mathf.Tan(camera.fieldOfView * .5f * Mathf.Deg2Rad)));
+            foreach (ForestWind tree in simulation.Trees)
+            {
+                if (!tree || !tree.CanRenderGeometry) continue;
+                Vector3 offset = tree.transform.position - eyePosition;
+                bool inside = offset.x * offset.x + offset.z * offset.z <= radiusSquared;
+                if (tree.RenderAtDistance(inside, eyePosition, projectionScale, camera.orthographic))
+                    GeometryUpdatesLastFrame++;
+            }
+            return;
+        }
         bool hasCamera = camera != null;
         Vector3 eye = hasCamera ? camera.transform.position : Vector3.zero;
         if (hasCamera) GeometryUtility.CalculateFrustumPlanes(camera, viewPlanes);
@@ -72,14 +97,12 @@ public sealed partial class ForestWindField
         foreach (int index in nearestIndices)
             if (index >= 0 && RenderCandidate(index)) GeometryUpdatesLastFrame++;
 
-        int remaining = budget - GeometryUpdatesLastFrame;
-        int offscreenBudget = Mathf.Min(2, remaining);
-        GeometryUpdatesLastFrame += RenderRotation(ref visibleCursor, 1, remaining - offscreenBudget);
-        GeometryUpdatesLastFrame += RenderRotation(ref offscreenCursor, 0, offscreenBudget);
-        GeometryUpdatesLastFrame += RenderRotation(ref borrowCursor, -1, budget - GeometryUpdatesLastFrame);
+        // Keep offscreen shadow casters moving while reserving the other slots for the view.
+        GeometryUpdatesLastFrame += RenderRotation(ref offscreenCursor, false, hasCamera ? 1 : budget);
+        GeometryUpdatesLastFrame += RenderRotation(ref visibleCursor, true, budget - GeometryUpdatesLastFrame);
     }
 
-    private int RenderRotation(ref int cursor, int visibility, int budget)
+    private int RenderRotation(ref int cursor, bool inView, int budget)
     {
         int count = geometryCandidates.Count;
         if (count == 0 || budget <= 0) return 0;
@@ -90,7 +113,7 @@ public sealed partial class ForestWindField
             int index = cursor;
             cursor = (cursor + 1) % count;
             GeometryCandidate candidate = geometryCandidates[index];
-            if (visibility >= 0 && candidate.InView != (visibility == 1)) continue;
+            if (candidate.InView != inView) continue;
             if (RenderCandidate(index)) rendered++;
         }
         return rendered;

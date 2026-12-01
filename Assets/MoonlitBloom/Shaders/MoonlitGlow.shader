@@ -57,13 +57,14 @@ Shader "Moonlit Bloom/Firefly Glow"
                 output.intensity = (.17 + .83 * pulse * pulse) * distanceFade;
                 return output;
             }
+            float _MoonlitDaylight;
             half4 Frag(Varyings input) : SV_Target
             {
                 float r2 = dot(input.uv, input.uv);
                 float halo = exp(-r2 * 9) * .075;
                 float core = exp(-r2 * 110) * 3.5;
                 float edge = 1 - smoothstep(.5, 1, r2);
-                return half4(input.color * (halo + core) * edge * input.intensity * _Brightness, 0);
+                return half4(input.color * (halo + core) * edge * input.intensity * _Brightness * pow(1-saturate(_MoonlitDaylight),2), 0);
             }
             ENDHLSL
         }

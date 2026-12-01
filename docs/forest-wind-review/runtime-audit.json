@@ -1,0 +1,950 @@
+{
+  "complete": true,
+  "checks": [
+    {
+      "name": "Esc opens menu",
+      "passed": true
+    },
+    {
+      "name": "wind page opens",
+      "passed": true
+    },
+    {
+      "name": "wind-speed value/text synchronized",
+      "passed": true
+    },
+    {
+      "name": "wind-speed numeric text fits",
+      "passed": true
+    },
+    {
+      "name": "wind-speed numeric height fits",
+      "passed": true
+    },
+    {
+      "name": "wind-direction value/text synchronized",
+      "passed": true
+    },
+    {
+      "name": "wind-direction numeric text fits",
+      "passed": true
+    },
+    {
+      "name": "wind-direction numeric height fits",
+      "passed": true
+    },
+    {
+      "name": "wind-direction value/text synchronized",
+      "passed": true
+    },
+    {
+      "name": "wind-direction numeric text fits",
+      "passed": true
+    },
+    {
+      "name": "wind-direction numeric height fits",
+      "passed": true
+    },
+    {
+      "name": "gust-width value/text synchronized",
+      "passed": true
+    },
+    {
+      "name": "gust-width numeric text fits",
+      "passed": true
+    },
+    {
+      "name": "gust-width numeric height fits",
+      "passed": true
+    },
+    {
+      "name": "gust-force value/text synchronized",
+      "passed": true
+    },
+    {
+      "name": "gust-force numeric text fits",
+      "passed": true
+    },
+    {
+      "name": "gust-force numeric height fits",
+      "passed": true
+    },
+    {
+      "name": "gust-duration value/text synchronized",
+      "passed": true
+    },
+    {
+      "name": "gust-duration numeric text fits",
+      "passed": true
+    },
+    {
+      "name": "gust-duration numeric height fits",
+      "passed": true
+    },
+    {
+      "name": "wind-height value/text synchronized",
+      "passed": true
+    },
+    {
+      "name": "wind-height numeric text fits",
+      "passed": true
+    },
+    {
+      "name": "wind-height numeric height fits",
+      "passed": true
+    },
+    {
+      "name": "wind-lines value/text synchronized",
+      "passed": true
+    },
+    {
+      "name": "wind-lines numeric text fits",
+      "passed": true
+    },
+    {
+      "name": "wind-lines numeric height fits",
+      "passed": true
+    },
+    {
+      "name": "wind-density value/text synchronized",
+      "passed": true
+    },
+    {
+      "name": "wind-density numeric text fits",
+      "passed": true
+    },
+    {
+      "name": "wind-density numeric height fits",
+      "passed": true
+    },
+    {
+      "name": "base panel number equals source",
+      "passed": true
+    },
+    {
+      "name": "actual wind readout shows 8.00",
+      "passed": true
+    },
+    {
+      "name": "wind publishes within one frame at 0",
+      "passed": true
+    },
+    {
+      "name": "phase continuous at 0",
+      "passed": true
+    },
+    {
+      "name": "GPU clock advances each frame at 0",
+      "passed": true
+    },
+    {
+      "name": "wind publishes within one frame at 4",
+      "passed": true
+    },
+    {
+      "name": "phase continuous at 4",
+      "passed": true
+    },
+    {
+      "name": "GPU clock advances each frame at 4",
+      "passed": true
+    },
+    {
+      "name": "wind publishes within one frame at 8",
+      "passed": true
+    },
+    {
+      "name": "phase continuous at 8",
+      "passed": true
+    },
+    {
+      "name": "GPU clock advances each frame at 8",
+      "passed": true
+    },
+    {
+      "name": "wind publishes within one frame at 12",
+      "passed": true
+    },
+    {
+      "name": "phase continuous at 12",
+      "passed": true
+    },
+    {
+      "name": "GPU clock advances each frame at 12",
+      "passed": true
+    },
+    {
+      "name": "wind publishes within one frame at 20",
+      "passed": true
+    },
+    {
+      "name": "phase continuous at 20",
+      "passed": true
+    },
+    {
+      "name": "GPU clock advances each frame at 20",
+      "passed": true
+    },
+    {
+      "name": "90-degree direction reaches shader",
+      "passed": true
+    },
+    {
+      "name": "integrated environment travel follows Z wind",
+      "passed": true
+    },
+    {
+      "name": "180-degree direction reaches shader",
+      "passed": true
+    },
+    {
+      "name": "noise has actual speed above base",
+      "passed": true
+    },
+    {
+      "name": "gust replay leaves live preview running",
+      "passed": true
+    },
+    {
+      "name": "ribbons carry wind-rotation anchors",
+      "passed": true
+    },
+    {
+      "name": "cached distance setting reaches flowers",
+      "passed": true
+    },
+    {
+      "name": "Final GPU trees are discovered",
+      "passed": true
+    },
+    {
+      "name": "real distant and nearby renderers obey distance",
+      "passed": true
+    },
+    {
+      "name": "GPU animation retains CPU mesh optimization",
+      "passed": true
+    },
+    {
+      "name": "cached distance updates allocate zero managed bytes",
+      "passed": true
+    },
+    {
+      "name": "menu closes and resumes",
+      "passed": true
+    }
+  ],
+  "numeric": [
+    {
+      "control": "wind-speed",
+      "input": 4.26,
+      "value": 4.3,
+      "fieldValue": "4.3",
+      "text": "4.3",
+      "available": 50.11111,
+      "measured": 22.7777767,
+      "availableHeight": 21.8666668,
+      "measuredHeight": 18.2222214
+    },
+    {
+      "control": "wind-direction",
+      "input": 360.0,
+      "value": 0.0,
+      "fieldValue": "0.0",
+      "text": "0.0",
+      "available": 50.11111,
+      "measured": 22.3222218,
+      "availableHeight": 22.3222179,
+      "measuredHeight": 18.2222214
+    },
+    {
+      "control": "wind-direction",
+      "input": 359.94,
+      "value": 359.9,
+      "fieldValue": "359.9",
+      "text": "359.9",
+      "available": 50.11111,
+      "measured": 41.455555,
+      "availableHeight": 22.3222179,
+      "measuredHeight": 18.2222214
+    },
+    {
+      "control": "gust-width",
+      "input": 25.17,
+      "value": 25.2,
+      "fieldValue": "25.2",
+      "text": "25.2",
+      "available": 50.11111,
+      "measured": 31.4333324,
+      "availableHeight": 22.3222179,
+      "measuredHeight": 18.2222214
+    },
+    {
+      "control": "gust-force",
+      "input": 18.44,
+      "value": 18.4,
+      "fieldValue": "18.4",
+      "text": "18.4",
+      "available": 50.11111,
+      "measured": 30.0666656,
+      "availableHeight": 22.3222179,
+      "measuredHeight": 18.2222214
+    },
+    {
+      "control": "gust-duration",
+      "input": 3.37,
+      "value": 3.4,
+      "fieldValue": "3.4",
+      "text": "3.4",
+      "available": 50.11111,
+      "measured": 23.2333336,
+      "availableHeight": 21.8666821,
+      "measuredHeight": 18.2222214
+    },
+    {
+      "control": "wind-height",
+      "input": 8.23,
+      "value": 8.2,
+      "fieldValue": "8.2",
+      "text": "8.2",
+      "available": 50.11111,
+      "measured": 22.3222218,
+      "availableHeight": 22.3222485,
+      "measuredHeight": 18.2222214
+    },
+    {
+      "control": "wind-lines",
+      "input": 1.63,
+      "value": 1.63,
+      "fieldValue": "1.63",
+      "text": "1.63",
+      "available": 50.11111,
+      "measured": 29.1555557,
+      "availableHeight": 22.3222485,
+      "measuredHeight": 18.2222214
+    },
+    {
+      "control": "wind-density",
+      "input": 1.27,
+      "value": 1.27,
+      "fieldValue": "1.27",
+      "text": "1.27",
+      "available": 50.11111,
+      "measured": 28.2444439,
+      "availableHeight": 21.866621,
+      "measuredHeight": 18.2222214
+    },
+    {
+      "test": "actual tree culling at 64m",
+      "cached": 350,
+      "hidden": 305,
+      "visible": 21
+    },
+    {
+      "test": "100 cached distance updates",
+      "allocatedBytes": 0
+    }
+  ],
+  "frames": [
+    {
+      "speed": 0.0,
+      "frame": 186,
+      "phase": 2.808775,
+      "deltaPhase": 0.0162255764,
+      "expected": 0.01622546,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 187,
+      "phase": 2.82202744,
+      "deltaPhase": 0.0132524967,
+      "expected": 0.0132525768,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 188,
+      "phase": 2.83186531,
+      "deltaPhase": 0.009837866,
+      "expected": 0.00983793847,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 189,
+      "phase": 2.83810163,
+      "deltaPhase": 0.006236315,
+      "expected": 0.00623640465,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 190,
+      "phase": 2.84390879,
+      "deltaPhase": 0.00580716133,
+      "expected": 0.00580713,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 191,
+      "phase": 2.85508013,
+      "deltaPhase": 0.0111713409,
+      "expected": 0.0111714145,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 192,
+      "phase": 2.870817,
+      "deltaPhase": 0.0157368183,
+      "expected": 0.0157367829,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 193,
+      "phase": 2.87830377,
+      "deltaPhase": 0.00748682,
+      "expected": 0.007486743,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 194,
+      "phase": 2.895553,
+      "deltaPhase": 0.0172493458,
+      "expected": 0.0172492359,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 195,
+      "phase": 2.90978861,
+      "deltaPhase": 0.0142354965,
+      "expected": 0.0142354211,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 196,
+      "phase": 2.91628551,
+      "deltaPhase": 0.00649690628,
+      "expected": 0.006496922,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 0.0,
+      "frame": 197,
+      "phase": 2.92243147,
+      "deltaPhase": 0.006145954,
+      "expected": 0.006146071,
+      "travelX": 14.5034456,
+      "travelZ": 0.009954884,
+      "distance": 14.5264826
+    },
+    {
+      "speed": 4.0,
+      "frame": 199,
+      "phase": 2.93899679,
+      "deltaPhase": 0.00757026672,
+      "expected": 0.007570295,
+      "travelX": 14.555212,
+      "travelZ": 0.009954884,
+      "distance": 14.578249
+    },
+    {
+      "speed": 4.0,
+      "frame": 200,
+      "phase": 2.960622,
+      "deltaPhase": 0.02162528,
+      "expected": 0.0216252264,
+      "travelX": 14.6227913,
+      "travelZ": 0.009954884,
+      "distance": 14.6458282
+    },
+    {
+      "speed": 4.0,
+      "frame": 201,
+      "phase": 2.973156,
+      "deltaPhase": 0.0125339031,
+      "expected": 0.0125338687,
+      "travelX": 14.66196,
+      "travelZ": 0.009954884,
+      "distance": 14.6849966
+    },
+    {
+      "speed": 4.0,
+      "frame": 202,
+      "phase": 2.98498321,
+      "deltaPhase": 0.01182723,
+      "expected": 0.0118273022,
+      "travelX": 14.69892,
+      "travelZ": 0.009954884,
+      "distance": 14.7219572
+    },
+    {
+      "speed": 4.0,
+      "frame": 203,
+      "phase": 2.99208188,
+      "deltaPhase": 0.007098675,
+      "expected": 0.00709866639,
+      "travelX": 14.7211037,
+      "travelZ": 0.009954884,
+      "distance": 14.7441406
+    },
+    {
+      "speed": 4.0,
+      "frame": 204,
+      "phase": 3.000653,
+      "deltaPhase": 0.008571148,
+      "expected": 0.008571148,
+      "travelX": 14.7478886,
+      "travelZ": 0.009954884,
+      "distance": 14.7709255
+    },
+    {
+      "speed": 4.0,
+      "frame": 205,
+      "phase": 3.01380372,
+      "deltaPhase": 0.013150692,
+      "expected": 0.0131506668,
+      "travelX": 14.7889843,
+      "travelZ": 0.009954884,
+      "distance": 14.8120213
+    },
+    {
+      "speed": 4.0,
+      "frame": 206,
+      "phase": 3.02137256,
+      "deltaPhase": 0.007568836,
+      "expected": 0.007568798,
+      "travelX": 14.8126364,
+      "travelZ": 0.009954884,
+      "distance": 14.8356733
+    },
+    {
+      "speed": 4.0,
+      "frame": 207,
+      "phase": 3.040141,
+      "deltaPhase": 0.018768549,
+      "expected": 0.018768644,
+      "travelX": 14.8712883,
+      "travelZ": 0.009954884,
+      "distance": 14.8943253
+    },
+    {
+      "speed": 4.0,
+      "frame": 208,
+      "phase": 3.05178428,
+      "deltaPhase": 0.0116431713,
+      "expected": 0.011643203,
+      "travelX": 14.9076729,
+      "travelZ": 0.009954884,
+      "distance": 14.93071
+    },
+    {
+      "speed": 4.0,
+      "frame": 209,
+      "phase": 3.06837416,
+      "deltaPhase": 0.01658988,
+      "expected": 0.0165898148,
+      "travelX": 14.9595165,
+      "travelZ": 0.009954884,
+      "distance": 14.9825535
+    },
+    {
+      "speed": 4.0,
+      "frame": 210,
+      "phase": 3.09307027,
+      "deltaPhase": 0.0246961117,
+      "expected": 0.0246961,
+      "travelX": 15.0366917,
+      "travelZ": 0.009954884,
+      "distance": 15.0597286
+    },
+    {
+      "speed": 8.0,
+      "frame": 212,
+      "phase": 3.11328864,
+      "deltaPhase": 0.008836269,
+      "expected": 0.00883628,
+      "travelX": 15.1474781,
+      "travelZ": 0.009954884,
+      "distance": 15.1705151
+    },
+    {
+      "speed": 8.0,
+      "frame": 213,
+      "phase": 3.13665271,
+      "deltaPhase": 0.0233640671,
+      "expected": 0.0233639646,
+      "travelX": 15.2754993,
+      "travelZ": 0.009954884,
+      "distance": 15.2985363
+    },
+    {
+      "speed": 8.0,
+      "frame": 214,
+      "phase": 3.15290451,
+      "deltaPhase": 0.0162518024,
+      "expected": 0.0162518,
+      "travelX": 15.3645506,
+      "travelZ": 0.009954884,
+      "distance": 15.3875875
+    },
+    {
+      "speed": 8.0,
+      "frame": 215,
+      "phase": 3.1614027,
+      "deltaPhase": 0.008498192,
+      "expected": 0.008498303,
+      "travelX": 15.4111166,
+      "travelZ": 0.009954884,
+      "distance": 15.4341536
+    },
+    {
+      "speed": 8.0,
+      "frame": 216,
+      "phase": 3.16943383,
+      "deltaPhase": 0.00803113,
+      "expected": 0.008031035,
+      "travelX": 15.455122,
+      "travelZ": 0.009954884,
+      "distance": 15.478159
+    },
+    {
+      "speed": 8.0,
+      "frame": 217,
+      "phase": 3.18205237,
+      "deltaPhase": 0.0126185417,
+      "expected": 0.0126186544,
+      "travelX": 15.5242653,
+      "travelZ": 0.009954884,
+      "distance": 15.5473022
+    },
+    {
+      "speed": 8.0,
+      "frame": 218,
+      "phase": 3.20013881,
+      "deltaPhase": 0.0180864334,
+      "expected": 0.0180864222,
+      "travelX": 15.6233692,
+      "travelZ": 0.009954884,
+      "distance": 15.6464062
+    },
+    {
+      "speed": 8.0,
+      "frame": 219,
+      "phase": 3.226497,
+      "deltaPhase": 0.0263581276,
+      "expected": 0.0263582245,
+      "travelX": 15.7677975,
+      "travelZ": 0.009954884,
+      "distance": 15.7908344
+    },
+    {
+      "speed": 8.0,
+      "frame": 220,
+      "phase": 3.23891115,
+      "deltaPhase": 0.012414217,
+      "expected": 0.0124142012,
+      "travelX": 15.83582,
+      "travelZ": 0.009954884,
+      "distance": 15.8588572
+    },
+    {
+      "speed": 8.0,
+      "frame": 221,
+      "phase": 3.25637221,
+      "deltaPhase": 0.0174610615,
+      "expected": 0.0174611118,
+      "travelX": 15.9314976,
+      "travelZ": 0.009954884,
+      "distance": 15.9545345
+    },
+    {
+      "speed": 8.0,
+      "frame": 222,
+      "phase": 3.27419972,
+      "deltaPhase": 0.01782751,
+      "expected": 0.0178274568,
+      "travelX": 16.0291824,
+      "travelZ": 0.009954884,
+      "distance": 16.05222
+    },
+    {
+      "speed": 8.0,
+      "frame": 223,
+      "phase": 3.28254318,
+      "deltaPhase": 0.008343458,
+      "expected": 0.00834353,
+      "travelX": 16.0749,
+      "travelZ": 0.009954884,
+      "distance": 16.0979366
+    },
+    {
+      "speed": 12.0,
+      "frame": 225,
+      "phase": 3.32318282,
+      "deltaPhase": 0.02883172,
+      "expected": 0.028831752,
+      "travelX": 16.372263,
+      "travelZ": 0.009954884,
+      "distance": 16.3953
+    },
+    {
+      "speed": 12.0,
+      "frame": 226,
+      "phase": 3.34312963,
+      "deltaPhase": 0.0199468136,
+      "expected": 0.0199469067,
+      "travelX": 16.5182152,
+      "travelZ": 0.009954884,
+      "distance": 16.5412521
+    },
+    {
+      "speed": 12.0,
+      "frame": 227,
+      "phase": 3.35331655,
+      "deltaPhase": 0.0101869106,
+      "expected": 0.010187001,
+      "travelX": 16.5927544,
+      "travelZ": 0.009954884,
+      "distance": 16.6157913
+    },
+    {
+      "speed": 12.0,
+      "frame": 228,
+      "phase": 3.36246228,
+      "deltaPhase": 0.009145737,
+      "expected": 0.009145801,
+      "travelX": 16.6596756,
+      "travelZ": 0.009954884,
+      "distance": 16.6827126
+    },
+    {
+      "speed": 12.0,
+      "frame": 229,
+      "phase": 3.37102842,
+      "deltaPhase": 0.008566141,
+      "expected": 0.0085662,
+      "travelX": 16.7223549,
+      "travelZ": 0.009954884,
+      "distance": 16.7453918
+    },
+    {
+      "speed": 12.0,
+      "frame": 230,
+      "phase": 3.39716172,
+      "deltaPhase": 0.0261332989,
+      "expected": 0.02613326,
+      "travelX": 16.9135742,
+      "travelZ": 0.009954884,
+      "distance": 16.9366112
+    },
+    {
+      "speed": 12.0,
+      "frame": 231,
+      "phase": 3.41110778,
+      "deltaPhase": 0.0139460564,
+      "expected": 0.01394602,
+      "travelX": 17.0156174,
+      "travelZ": 0.009954884,
+      "distance": 17.0386543
+    },
+    {
+      "speed": 12.0,
+      "frame": 232,
+      "phase": 3.42802,
+      "deltaPhase": 0.0169122219,
+      "expected": 0.0169121511,
+      "travelX": 17.1393642,
+      "travelZ": 0.009954884,
+      "distance": 17.1624012
+    },
+    {
+      "speed": 12.0,
+      "frame": 233,
+      "phase": 3.43812776,
+      "deltaPhase": 0.0101077557,
+      "expected": 0.0101078721,
+      "travelX": 17.2133236,
+      "travelZ": 0.009954884,
+      "distance": 17.23636
+    },
+    {
+      "speed": 12.0,
+      "frame": 234,
+      "phase": 3.4473474,
+      "deltaPhase": 0.009219646,
+      "expected": 0.009219736,
+      "travelX": 17.2807846,
+      "travelZ": 0.009954884,
+      "distance": 17.3038216
+    },
+    {
+      "speed": 12.0,
+      "frame": 235,
+      "phase": 3.46815562,
+      "deltaPhase": 0.02080822,
+      "expected": 0.0208083261,
+      "travelX": 17.43304,
+      "travelZ": 0.009954884,
+      "distance": 17.4560776
+    },
+    {
+      "speed": 12.0,
+      "frame": 236,
+      "phase": 3.49332142,
+      "deltaPhase": 0.0251657963,
+      "expected": 0.0251657963,
+      "travelX": 17.61718,
+      "travelZ": 0.009954884,
+      "distance": 17.6402168
+    },
+    {
+      "speed": 20.0,
+      "frame": 238,
+      "phase": 3.52044082,
+      "deltaPhase": 0.0112190247,
+      "expected": 0.0112189911,
+      "travelX": 17.8883743,
+      "travelZ": 0.009954884,
+      "distance": 17.9114113
+    },
+    {
+      "speed": 20.0,
+      "frame": 239,
+      "phase": 3.53125215,
+      "deltaPhase": 0.0108113289,
+      "expected": 0.010811423,
+      "travelX": 17.9964886,
+      "travelZ": 0.009954884,
+      "distance": 18.0195255
+    },
+    {
+      "speed": 20.0,
+      "frame": 240,
+      "phase": 3.55608654,
+      "deltaPhase": 0.0248343945,
+      "expected": 0.0248343255,
+      "travelX": 18.2448311,
+      "travelZ": 0.009954884,
+      "distance": 18.267868
+    },
+    {
+      "speed": 20.0,
+      "frame": 241,
+      "phase": 3.59892845,
+      "deltaPhase": 0.04284191,
+      "expected": 0.0428418368,
+      "travelX": 18.67325,
+      "travelZ": 0.009954884,
+      "distance": 18.6962872
+    },
+    {
+      "speed": 20.0,
+      "frame": 242,
+      "phase": 3.61098242,
+      "deltaPhase": 0.0120539665,
+      "expected": 0.0120539963,
+      "travelX": 18.79379,
+      "travelZ": 0.009954884,
+      "distance": 18.8168278
+    },
+    {
+      "speed": 20.0,
+      "frame": 243,
+      "phase": 3.62298965,
+      "deltaPhase": 0.0120072365,
+      "expected": 0.0120073417,
+      "travelX": 18.9138641,
+      "travelZ": 0.009954884,
+      "distance": 18.9369011
+    },
+    {
+      "speed": 20.0,
+      "frame": 244,
+      "phase": 3.65871549,
+      "deltaPhase": 0.035725832,
+      "expected": 0.0357258357,
+      "travelX": 19.271122,
+      "travelZ": 0.009954884,
+      "distance": 19.2941589
+    },
+    {
+      "speed": 20.0,
+      "frame": 245,
+      "phase": 3.68255663,
+      "deltaPhase": 0.0238411427,
+      "expected": 0.0238411557,
+      "travelX": 19.5095329,
+      "travelZ": 0.009954884,
+      "distance": 19.53257
+    },
+    {
+      "speed": 20.0,
+      "frame": 246,
+      "phase": 3.6948123,
+      "deltaPhase": 0.0122556686,
+      "expected": 0.0122555839,
+      "travelX": 19.63209,
+      "travelZ": 0.009954884,
+      "distance": 19.6551266
+    },
+    {
+      "speed": 20.0,
+      "frame": 247,
+      "phase": 3.706065,
+      "deltaPhase": 0.0112526417,
+      "expected": 0.01125275,
+      "travelX": 19.7446175,
+      "travelZ": 0.009954884,
+      "distance": 19.7676544
+    },
+    {
+      "speed": 20.0,
+      "frame": 248,
+      "phase": 3.716712,
+      "deltaPhase": 0.0106470585,
+      "expected": 0.0106471656,
+      "travelX": 19.85109,
+      "travelZ": 0.009954884,
+      "distance": 19.8741264
+    },
+    {
+      "speed": 20.0,
+      "frame": 249,
+      "phase": 3.74040484,
+      "deltaPhase": 0.0236928463,
+      "expected": 0.0236928426,
+      "travelX": 20.0880184,
+      "travelZ": 0.009954884,
+      "distance": 20.1110554
+    }
+  ]
+}

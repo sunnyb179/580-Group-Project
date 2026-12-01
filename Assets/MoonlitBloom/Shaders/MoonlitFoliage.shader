@@ -36,7 +36,7 @@ Shader "Moonlit Bloom/Foliage"
             float _GrassMode;
         CBUFFER_END
         // xy stores the common wind velocity in world X/Z; supplied by the valley.
-        float4 _MoonlitWind;
+        #include "MoonlitWind.hlsl"
         float3 _LightDirection;
         float3 _LightPosition;
 
@@ -67,11 +67,11 @@ Shader "Moonlit Bloom/Foliage"
             float weight = saturate((world.y - root.y) / height);
             float speed = length(_MoonlitWind.xy);
             float2 direction = _MoonlitWind.xy / max(0.001, speed);
-            float phase = dot(root.xz, float2(0.43, 0.31)) - _Time.y * (1.25 + speed * 0.045);
+            float phase = dot(root.xz, float2(0.43, 0.31)) - _MoonlitWindMotion.x * 1.10;
             float wave = sin(phase) * 0.72 + sin(phase * 1.73 + 1.4) * 0.28;
             float2 crosswind = float2(-direction.y, direction.x);
             world.xz += (direction * wave + crosswind * sin(phase * 0.83) * 0.22)
-                * (_SwayAmount * height * weight * weight * saturate(speed * 0.2));
+                * (_SwayAmount * height * weight * weight * MoonlitWindStrength());
             return world;
         }
         Varyings FoliageVertex(Attributes input)

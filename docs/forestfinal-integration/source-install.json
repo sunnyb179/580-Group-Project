@@ -1,0 +1,32 @@
+{
+  "files": [
+    "Assets/Scripts/ForestGraphicsSettings.Wind.cs.meta",
+    "Assets/Scripts/ForestGraphicsSettings.Wind.cs",
+    "Assets/Scripts/ForestWindField.cs",
+    "Assets/Scripts/ForestWind.cs",
+    "Assets/Scripts/ForestGraphicsSettings.Menu.cs",
+    "Assets/Scripts/ForestGraphicsSettings.cs",
+    "Assets/Scripts/WindVisualization.cs",
+    "Assets/Scripts/light/LightEnvironmentController.cs",
+    "Assets/Scripts/light/ForestVolumetricClouds.cs",
+    "Assets/Scripts/light/ForestSunShafts.cs",
+    "Assets/Scripts/Editor/ForestFinalIntegrationEditor.cs.meta",
+    "Assets/Scripts/Editor/ForestFinalIntegrationEditor.cs",
+    "Assets/Scripts/Datamosh/Relative/DatamoshTestBench.cs",
+    "Assets/MoonlitBloom/Scripts/ForestFinalDaylight.cs",
+    "Assets/MoonlitBloom/Scripts/MoonlitPresentation.cs",
+    "Assets/MoonlitBloom/Scripts/MoonlitValley.cs",
+    "Assets/MoonlitBloom/Scripts/ForestFinalGraphics.cs",
+    "Assets/MoonlitBloom/Scripts/ForestFinalGraphics.cs.meta",
+    "Assets/MoonlitBloom/Scripts/ForestFinalDaylight.cs.meta",
+    "Assets/MoonlitBloom/Shaders/MoonlitGlow.shader",
+    "Assets/MoonlitBloom/Shaders/MoonlitMoonshaft.shader",
+    "Assets/MoonlitBloom/Shaders/MoonlitCanopy.shader",
+    "Assets/MoonlitBloom/Shaders/MoonlitCloseMist.shader",
+    "Assets/MoonlitBloom/Shaders/MoonlitSky.shader",
+    "Assets/Settings/ForestGraphics/ForestGraphics.uss",
+    "Assets/Settings/ForestGraphics/ForestGraphics.uxml"
+  ],
+  "upstream": "44aa32d664bb3a39189ed55e36f54f8ed1f5e686",
+  "backup": "/tmp/forest-before-integration-source"
+}

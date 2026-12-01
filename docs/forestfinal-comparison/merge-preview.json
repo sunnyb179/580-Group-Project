@@ -1,0 +1,22 @@
+[
+  {
+    "path": "Assets/Scripts/Datamosh/ForestWalk.cs",
+    "clean": true,
+    "conflict_regions": 0
+  },
+  {
+    "path": "Assets/Scripts/terrain_water/ForestSurface.shader",
+    "clean": true,
+    "conflict_regions": 0
+  },
+  {
+    "path": "Assets/Settings/PC_RPAsset.asset",
+    "clean": true,
+    "conflict_regions": 0
+  },
+  {
+    "path": "README.md",
+    "clean": false,
+    "conflict_regions": 2
+  }
+]

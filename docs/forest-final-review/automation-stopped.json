@@ -1,0 +1,17 @@
+{
+  "checkedAtUtc": "2026-12-01T20:55:11.9556430Z",
+  "playing": false,
+  "willPlay": false,
+  "pendingTask": "",
+  "routeIndex": -1,
+  "fullSuite": false,
+  "automaticTick": false,
+  "runInBackground": false,
+  "scene": "Assets/Scenes/ForestDemo.unity",
+  "sceneDirty": false,
+  "referencesValid": true,
+  "missingScripts": 0,
+  "trees": 161,
+  "riverDetails": 384,
+  "graphicsPreferences": {"treeDistance":96,"brightness":100,"fieldOfView":73,"reflections":true,"speedFilter":true,"frameCounter":true}
+}

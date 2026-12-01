@@ -5,6 +5,9 @@ public sealed partial class ForestWind
 {
     private sealed class SwayMesh
     {
+        public DistanceMeshPose DistancePose;
+        public int Lod = -1;
+        public bool WasForcedOff;
         public MeshFilter Filter;
         public MeshRenderer Renderer;
         public Mesh Source;
@@ -171,7 +174,7 @@ public sealed partial class ForestWind
             if (part.Filter == null || part.Renderer == null || visibleOnly && !part.Renderer.isVisible)
                 continue;
 
-            UpdateLeafFlutter(part, visibleOnly || animateInvisible, bend);
+            bool applyFlutter = UpdateLeafFlutter(part, visibleOnly || animateInvisible, bend);
             Matrix4x4 normalToTree = part.ToMesh.transpose;
             Matrix4x4 normalToMesh = part.ToTree.transpose;
             for (int i = 0; i < part.Rest.Length; i++)
@@ -179,7 +182,7 @@ public sealed partial class ForestWind
                 Quaternion rotation = Quaternion.SlerpUnclamped(Quaternion.identity, bend, part.Weights[i]);
                 Vector3 rest = part.Rest[i];
                 Quaternion leafRotation = Quaternion.identity;
-                if (part.LeafIds != null && part.LeafIds[i] >= 0)
+                if (applyFlutter && part.LeafIds[i] >= 0)
                 {
                     LeafMotion leaf = part.Leaves[part.LeafIds[i]];
                     leafRotation = leaf.Rotation;
@@ -215,8 +218,10 @@ public sealed partial class ForestWind
 
     private void DestroyAutomaticSway()
     {
+        if (distanceBranches.IsCreated) distanceBranches.Dispose();
         foreach (SwayMesh part in swayMeshes)
         {
+            part.DistancePose?.Dispose();
             if (part.Filter != null && part.Filter.sharedMesh == part.Pose)
                 part.Filter.sharedMesh = part.Source;
             SwaySources.Remove(part.Pose);

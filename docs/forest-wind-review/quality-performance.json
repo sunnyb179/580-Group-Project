@@ -1,0 +1,44 @@
+{
+  "reports": [
+    {
+      "label": "night-default-gust",
+      "width": 1920,
+      "height": 1080,
+      "samples": 414,
+      "renderedFrames": 414,
+      "validRendering": true,
+      "fps": 103.27376912682203,
+      "medianMs": 8.0342898145318031,
+      "p95Ms": 17.134459689259529,
+      "maxMs": 25.023002177476883,
+      "over33ms": 0
+    },
+    {
+      "label": "day-default-gust",
+      "width": 1920,
+      "height": 1080,
+      "samples": 271,
+      "renderedFrames": 271,
+      "validRendering": true,
+      "fps": 67.525484802564364,
+      "medianMs": 15.031837858259678,
+      "p95Ms": 25.796620175242424,
+      "maxMs": 37.576537579298019,
+      "over33ms": 6
+    },
+    {
+      "label": "night-all-five-debug-views",
+      "width": 1920,
+      "height": 1080,
+      "samples": 397,
+      "renderedFrames": 397,
+      "validRendering": true,
+      "fps": 99.228271092423441,
+      "medianMs": 9.8492987453937531,
+      "p95Ms": 16.086244955658913,
+      "maxMs": 20.607290789484978,
+      "over33ms": 0
+    }
+  ],
+  "context": "1080p Unity Editor, fixed start view, 8 m/s gust mode, 4 seconds per sample after warmup; no parallel profiler file capture"
+}

@@ -1,0 +1,278 @@
+{
+  "results": [
+    {
+      "kind": "Canopy",
+      "speed": 0.0,
+      "centroidX": 512.0,
+      "centroidY": 512.0,
+      "pixels": 6724.0,
+      "displacementPixels": 0.0
+    },
+    {
+      "kind": "Canopy",
+      "speed": 4.0,
+      "centroidX": 614.5,
+      "centroidY": 512.0,
+      "pixels": 6806.0,
+      "displacementPixels": 102.5
+    },
+    {
+      "kind": "Canopy",
+      "speed": 8.0,
+      "centroidX": 648.3831,
+      "centroidY": 512.0821,
+      "pixels": 6829.0,
+      "displacementPixels": 136.383118
+    },
+    {
+      "kind": "Canopy",
+      "speed": 12.0,
+      "centroidX": 665.457153,
+      "centroidY": 512.0158,
+      "pixels": 6857.0,
+      "displacementPixels": 153.457153
+    },
+    {
+      "kind": "Canopy",
+      "speed": 20.0,
+      "centroidX": 682.5305,
+      "centroidY": 511.996735,
+      "pixels": 6879.0,
+      "displacementPixels": 170.530518
+    },
+    {
+      "kind": "Foliage",
+      "speed": 0.0,
+      "centroidX": 512.0,
+      "centroidY": 512.0,
+      "pixels": 6724.0,
+      "displacementPixels": 0.0
+    },
+    {
+      "kind": "Foliage",
+      "speed": 4.0,
+      "centroidX": 343.7991,
+      "centroidY": 512.003662,
+      "pixels": 6717.0,
+      "displacementPixels": -168.2009
+    },
+    {
+      "kind": "Foliage",
+      "speed": 8.0,
+      "centroidX": 287.670349,
+      "centroidY": 511.996429,
+      "pixels": 6716.0,
+      "displacementPixels": -224.329651
+    },
+    {
+      "kind": "Foliage",
+      "speed": 12.0,
+      "centroidX": 259.6722,
+      "centroidY": 512.0121,
+      "pixels": 6718.0,
+      "displacementPixels": -252.327789
+    },
+    {
+      "kind": "Foliage",
+      "speed": 20.0,
+      "centroidX": 231.61,
+      "centroidY": 512.0018,
+      "pixels": 6718.0,
+      "displacementPixels": -280.39
+    },
+    {
+      "kind": "Botanical",
+      "speed": 0.0,
+      "centroidX": 512.0,
+      "centroidY": 512.0,
+      "pixels": 6724.0,
+      "displacementPixels": 0.0
+    },
+    {
+      "kind": "Botanical",
+      "speed": 4.0,
+      "centroidX": 432.0,
+      "centroidY": 512.0,
+      "pixels": 6724.0,
+      "displacementPixels": -80.0
+    },
+    {
+      "kind": "Botanical",
+      "speed": 8.0,
+      "centroidX": 406.0,
+      "centroidY": 512.0,
+      "pixels": 6724.0,
+      "displacementPixels": -106.0
+    },
+    {
+      "kind": "Botanical",
+      "speed": 12.0,
+      "centroidX": 392.0,
+      "centroidY": 512.0,
+      "pixels": 6724.0,
+      "displacementPixels": -120.0
+    },
+    {
+      "kind": "Botanical",
+      "speed": 20.0,
+      "centroidX": 379.0,
+      "centroidY": 512.0,
+      "pixels": 6724.0,
+      "displacementPixels": -133.0
+    },
+    {
+      "kind": "Drifting Petals",
+      "speed": 0.0,
+      "centroidX": 512.0032,
+      "centroidY": 309.6698,
+      "pixels": 159.0,
+      "displacementPixels": 0.0
+    },
+    {
+      "kind": "Drifting Petals",
+      "speed": 4.0,
+      "centroidX": 692.8418,
+      "centroidY": 309.715179,
+      "pixels": 158.0,
+      "displacementPixels": 180.838623
+    },
+    {
+      "kind": "Drifting Petals",
+      "speed": 8.0,
+      "centroidX": 753.17926,
+      "centroidY": 309.701263,
+      "pixels": 159.0,
+      "displacementPixels": 241.176086
+    },
+    {
+      "kind": "Drifting Petals",
+      "speed": 12.0,
+      "centroidX": 783.2562,
+      "centroidY": 309.693756,
+      "pixels": 160.0,
+      "displacementPixels": 271.253052
+    },
+    {
+      "kind": "Drifting Petals",
+      "speed": 20.0,
+      "centroidX": 813.4182,
+      "centroidY": 309.65094,
+      "pixels": 159.0,
+      "displacementPixels": 301.415039
+    }
+  ],
+  "checks": [
+    {
+      "name": "Canopy stronger at 4 m/s",
+      "passed": true
+    },
+    {
+      "name": "Canopy stronger at 8 m/s",
+      "passed": true
+    },
+    {
+      "name": "Canopy stronger at 12 m/s",
+      "passed": true
+    },
+    {
+      "name": "Canopy stronger at 20 m/s",
+      "passed": true
+    },
+    {
+      "name": "Canopy reverses with wind",
+      "passed": true
+    },
+    {
+      "name": "Canopy calm air has no wind deformation",
+      "passed": true
+    },
+    {
+      "name": "Canopy root remains anchored",
+      "passed": true
+    },
+    {
+      "name": "Foliage stronger at 4 m/s",
+      "passed": true
+    },
+    {
+      "name": "Foliage stronger at 8 m/s",
+      "passed": true
+    },
+    {
+      "name": "Foliage stronger at 12 m/s",
+      "passed": true
+    },
+    {
+      "name": "Foliage stronger at 20 m/s",
+      "passed": true
+    },
+    {
+      "name": "Foliage reverses with wind",
+      "passed": true
+    },
+    {
+      "name": "Foliage calm air has no wind deformation",
+      "passed": true
+    },
+    {
+      "name": "Foliage root remains anchored",
+      "passed": true
+    },
+    {
+      "name": "Botanical stronger at 4 m/s",
+      "passed": true
+    },
+    {
+      "name": "Botanical stronger at 8 m/s",
+      "passed": true
+    },
+    {
+      "name": "Botanical stronger at 12 m/s",
+      "passed": true
+    },
+    {
+      "name": "Botanical stronger at 20 m/s",
+      "passed": true
+    },
+    {
+      "name": "Botanical reverses with wind",
+      "passed": true
+    },
+    {
+      "name": "Botanical calm air has no wind deformation",
+      "passed": true
+    },
+    {
+      "name": "Botanical root remains anchored",
+      "passed": true
+    },
+    {
+      "name": "Drifting Petals stronger at 4 m/s",
+      "passed": true
+    },
+    {
+      "name": "Drifting Petals stronger at 8 m/s",
+      "passed": true
+    },
+    {
+      "name": "Drifting Petals stronger at 12 m/s",
+      "passed": true
+    },
+    {
+      "name": "Drifting Petals stronger at 20 m/s",
+      "passed": true
+    },
+    {
+      "name": "Drifting Petals reverses with wind",
+      "passed": true
+    },
+    {
+      "name": "night sky clouds stay still without wind travel",
+      "passed": true
+    },
+    {
+      "name": "night sky clouds move with integrated wind",
+      "passed": true
+    }
+  ]
+}

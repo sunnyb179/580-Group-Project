@@ -1,0 +1,6 @@
+{
+  "mode": "editor",
+  "all_returned_results": "Passed",
+  "runner": "Unity Pipeline test_run (synchronous)",
+  "timeout_seconds": 60
+}

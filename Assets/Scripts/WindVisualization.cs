@@ -23,6 +23,23 @@ public sealed class WindVisualization : MonoBehaviour
     [SerializeField] private ForestWindField windField;
     [SerializeField] private ForestWind wind;
     [SerializeField] private ForestTerrainWater terrain;
+    [SerializeField] private MoonlitValley finalTerrain;
+    [SerializeField] private Transform followViewer;
+    [SerializeField] private bool controlsInGraphicsMenu;
+    [SerializeField, Range(.25f,3f)] private float lineScale = 1f;
+    [SerializeField, Range(.25f,2f)] private float density = 1f;
+    public float DisplayHeight => traceHeight;
+    public float LineScale => lineScale;
+    public float Density => density;
+    public void ConfigureDisplay(float height, float width, float count)
+    {
+        traceHeight = Mathf.Clamp(height, 1f, 20f);
+        lineScale = Mathf.Clamp(width, .25f, 3f);
+        bool reset = !Mathf.Approximately(density, count);
+        density = Mathf.Clamp(count, .25f, 2f);
+        if (reset) lastRevision = int.MinValue;
+        meshDirty = true;
+    }
     [SerializeField] private Material overlayMaterial;
     [SerializeField] private View visibleViews = View.Pathlines;
     [SerializeField] private Vector2 area = new(26f, 18f);
@@ -190,10 +207,10 @@ public sealed class WindVisualization : MonoBehaviour
         Vector2 velocity = SampleWind(Center);
         flowsAlongX = Mathf.Abs(velocity.x) >= Mathf.Abs(velocity.y);
         inletDirection = (flowsAlongX ? velocity.x : velocity.y) >= 0f ? 1f : -1f;
-        int tracerCount = Mathf.Clamp(Mathf.CeilToInt(domainSize.x * domainSize.y / 128f), 54, 192);
+        int tracerCount = Mathf.Clamp(Mathf.RoundToInt(Mathf.Clamp(Mathf.CeilToInt(domainSize.x * domainSize.y / 128f), 54, 192) * density), 16, 384);
         if (tracers.Length != tracerCount) tracers = new Tracer[tracerCount];
         streakColumns = LargeDomain ? Mathf.Clamp(Mathf.CeilToInt(FlowLength / 40f), 1, 4) : 1;
-        streakRows = LargeDomain ? Mathf.Clamp(Mathf.CeilToInt(CrossLength / 12f), 5, 12) : 5;
+        streakRows = Mathf.Clamp(Mathf.RoundToInt((LargeDomain ? Mathf.Clamp(Mathf.CeilToInt(CrossLength / 12f), 5, 12) : 5) * density), 2, 20);
         int streakCount = streakColumns * streakRows;
         if (streaks.Length != streakCount) streaks = new Streak[streakCount];
         traceAccumulator = 0f;
@@ -243,7 +260,17 @@ public sealed class WindVisualization : MonoBehaviour
                 size * Mathf.Abs(nextTerrain.transform.lossyScale.z));
         }
 
-        int signature = GetSurfaceSignature(nextTerrain);
+        if (finalTerrain)
+        {
+            nextTerrain = null;
+            nextSize = area;
+            Vector3 eye = followViewer ? followViewer.position : transform.position;
+            nextCenter = new Vector2(Mathf.Round(eye.x / 8f) * 8f, Mathf.Round(eye.z / 8f) * 8f);
+        }
+        int signature = finalTerrain
+            ? HashCode.Combine(finalTerrain.GetInstanceID(), finalTerrain.seed, finalTerrain.size,
+                finalTerrain.hillHeight, finalTerrain.creekWidth, nextCenter, nextSize, finalTerrain.transform.localToWorldMatrix)
+            : GetSurfaceSignature(nextTerrain);
         bool changed = nextCenter != domainCenter || nextSize != domainSize ||
             nextTerrain != surfaceTerrain || signature != surfaceSignature;
         domainCenter = nextCenter;
@@ -272,6 +299,32 @@ public sealed class WindVisualization : MonoBehaviour
         surfaceTriangles = null;
         heatmapColors = null;
         lastHeatmapTime = float.NegativeInfinity;
+        if (finalTerrain)
+        {
+            surfaceResolution = 48;
+            surfaceSize = Mathf.Max(domainSize.x, domainSize.y);
+            surfaceCellWidth = surfaceSize / surfaceResolution;
+            Vector2 origin = domainCenter - Vector2.one * surfaceSize * .5f;
+            worldToTerrain = Matrix4x4.Translate(new Vector3(-origin.x, 0f, -origin.y));
+            int length = (surfaceResolution + 1) * (surfaceResolution + 1);
+            surfaceHeights = new float[length]; surfaceVertices = new Vector3[length];
+            surfacePoints = new Vector2[length]; heatmapColors = new Color32[length];
+            for (int z = 0; z <= surfaceResolution; z++)
+            for (int x = 0; x <= surfaceResolution; x++)
+            {
+                Vector3 point = new Vector3(origin.x + x * surfaceCellWidth, 0f, origin.y + z * surfaceCellWidth);
+                Vector3 local = finalTerrain.transform.InverseTransformPoint(point);
+                float y = finalTerrain.Height(local.x, local.z);
+                if (Mathf.Abs(local.x - finalTerrain.CreekX(local.z)) < finalTerrain.HalfWidth(local.z) + surfaceCellWidth * 2f)
+                    y = Mathf.Max(y, finalTerrain.WaterHeight(local.z));
+                local.y = y;
+                point.y = finalTerrain.transform.TransformPoint(local).y;
+                int i = z * (surfaceResolution + 1) + x;
+                surfaceVertices[i] = point; surfaceHeights[i] = point.y; surfacePoints[i] = new Vector2(point.x, point.z);
+            }
+            BuildSurfaceTriangles();
+            return;
+        }
         if (surfaceTerrain == null) return;
 
         surfaceResolution = Mathf.Clamp(surfaceTerrain.resolution, 64, 240);
@@ -300,6 +353,11 @@ public sealed class WindVisualization : MonoBehaviour
             surfacePoints[index] = new Vector2(position.x, position.z);
         }
 
+        BuildSurfaceTriangles();
+    }
+
+    private void BuildSurfaceTriangles()
+    {
         surfaceTriangles = new int[surfaceResolution * surfaceResolution * 6];
         int triangle = 0;
         // Match the ground mesh diagonal instead of spanning over its ridges.
@@ -426,7 +484,7 @@ public sealed class WindVisualization : MonoBehaviour
 
     private void DrawPathlines()
     {
-        float halfWidth = LargeDomain ? 0.0325f : 0.019f;
+        float halfWidth = (LargeDomain ? 0.0325f : 0.019f) * lineScale;
         for (int i = 0; i < tracers.Length; i++)
         {
             Tracer tracer = tracers[i];
@@ -463,7 +521,7 @@ public sealed class WindVisualization : MonoBehaviour
     private void DrawStreamlines()
     {
         float height = traceHeight + 0.82f;
-        int lanes = LargeDomain ? Mathf.Clamp(Mathf.CeilToInt(CrossLength / 5f), 9, 32) : 9;
+        int lanes = Mathf.Clamp(Mathf.RoundToInt((LargeDomain ? Mathf.Clamp(Mathf.CeilToInt(CrossLength / 5f), 9, 32) : 9) * density), 3, 48);
         float stepLength = Mathf.Max(0.32f, FlowLength / 160f);
         int steps = Mathf.Clamp(Mathf.CeilToInt(FlowLength * 1.35f / stepLength), 96, 216);
         for (int lane = 0; lane < lanes; lane++)
@@ -499,8 +557,8 @@ public sealed class WindVisualization : MonoBehaviour
 
     private void DrawArrows()
     {
-        int columns = LargeDomain ? Mathf.Clamp(Mathf.CeilToInt(domainSize.x / 6f), 13, 32) : 13;
-        int rows = LargeDomain ? Mathf.Clamp(Mathf.CeilToInt(domainSize.y / 6f), 9, 32) : 9;
+        int columns = Mathf.Clamp(Mathf.RoundToInt((LargeDomain ? Mathf.Clamp(Mathf.CeilToInt(domainSize.x / 6f), 13, 32) : 13) * density), 5, 48);
+        int rows = Mathf.Clamp(Mathf.RoundToInt((LargeDomain ? Mathf.Clamp(Mathf.CeilToInt(domainSize.y / 6f), 9, 32) : 9) * density), 5, 48);
         for (int z = 0; z < rows; z++)
         for (int x = 0; x < columns; x++)
         {
@@ -511,7 +569,7 @@ public sealed class WindVisualization : MonoBehaviour
             Vector2 shaft = velocity.normalized * Mathf.Min(speed * 0.105f, 1.65f);
             Color32 color = SpeedColor(speed, 245);
             Vector2 tip = point + shaft * 0.5f;
-            float height = surfaceTerrain != null ? 0.3f : 0.16f;
+            float height = finalTerrain ? traceHeight : surfaceTerrain != null ? .3f : .16f;
             Segment(point - shaft * 0.5f, tip - shaft * 0.12f, height, LargeDomain ? 0.09f : 0.05f, color);
             Arrowhead(tip, shaft, height, Mathf.Min(shaft.magnitude * 0.45f, LargeDomain ? 0.45f : 0.33f), color);
         }
@@ -565,7 +623,7 @@ public sealed class WindVisualization : MonoBehaviour
     {
         Vector2 direction = b - a;
         if (direction.sqrMagnitude < 0.000001f) return;
-        Vector2 side = new Vector2(-direction.y, direction.x).normalized * (width * 0.5f);
+        Vector2 side = new Vector2(-direction.y, direction.x).normalized * (width * lineScale * 0.5f);
         int sections = surfaceHeights != null && height < 1f
             ? Mathf.Clamp(Mathf.CeilToInt(direction.magnitude / (surfaceCellWidth * 0.7f)), 1, 8)
             : 1;
@@ -579,7 +637,7 @@ public sealed class WindVisualization : MonoBehaviour
 
     private void Arrowhead(Vector2 tip, Vector2 direction, float height, float size, Color32 color)
     {
-        Vector2 axis = direction.normalized * size;
+        Vector2 axis = direction.normalized * size * lineScale;
         Vector2 side = new Vector2(-axis.y, axis.x) * 0.48f;
         int start = vertices.Count;
         AddVertex(tip, height, color);
@@ -638,13 +696,13 @@ public sealed class WindVisualization : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!Application.isPlaying || !isActiveAndEnabled) return;
+        if (!Application.isPlaying || !isActiveAndEnabled || controlsInGraphicsMenu) return;
         DrawControls(new Vector2(16f, 16f));
     }
 
     public void DrawControls(Vector2 position)
     {
-        if (Cursor.lockState == CursorLockMode.Locked) return;
+        if (ForestGraphicsSettings.MenuOpen || Cursor.lockState == CursorLockMode.Locked) return;
 
         bool showLegend = IsVisible(View.Heatmap) || IsVisible(View.Arrows);
         float height = showLegend ? 180f : 142f;

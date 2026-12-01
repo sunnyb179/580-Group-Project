@@ -4,6 +4,9 @@ Shader "Forest Prototype/Night Terrain And Creek"
     {
         _Water("Water", Float) = 0
         _FlowHighlightStrength("Flow Highlight Strength", Range(0, 1)) = 0
+        _ReflectionStrength("Creek Reflection Strength", Range(0,1)) = .92
+        _RippleDistortion("Reflection Ripple Distortion", Range(0,.02)) = .0028
+        [HideInInspector] _CreekMirrorMap("Creek Reflection", 2D) = "black" {}
         [HideInInspector] _FlowTime("Flow Time", Float) = 0
     }
     SubShader
@@ -21,10 +24,14 @@ Shader "Forest Prototype/Night Terrain And Creek"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             CBUFFER_START(UnityPerMaterial)
+                float _ReflectionStrength, _RippleDistortion, _CreekMirrorActive;
+                float4x4 _CreekMirrorVP;
                 float _Water;
                 float _FlowHighlightStrength;
                 float _FlowTime;
             CBUFFER_END
+            TEXTURE2D(_CreekMirrorMap);
+            SAMPLER(sampler_CreekMirrorMap);
             struct Attributes
             {
                 float4 positionOS : POSITION;
@@ -61,6 +68,8 @@ Shader "Forest Prototype/Night Terrain And Creek"
                 half3 normal = normalize(i.normalWS);
                 half3 color = i.color.rgb;
                 half flowHighlight = 0;
+                half reflectionWeight = 0;
+                half3 reflected = 0;
                 if (_Water > .5)
                 {
                     half3 view = GetWorldSpaceNormalizeViewDir(i.positionWS);
@@ -76,6 +85,15 @@ Shader "Forest Prototype/Night Terrain And Creek"
                     float breakup = sin(flow.y * 1.7 - flow.x * 3.2);
                     float banks = smoothstep(0.0, 0.13, min(across, 1.0 - across));
                     float detailFade = 1.0 - smoothstep(1.0, 2.7, fwidth(ripplePhase));
+                    if (_CreekMirrorActive > .5)
+                    {
+                        float4 projected = mul(_CreekMirrorVP, float4(i.positionWS,1));
+                        float2 uv = projected.xy / projected.w * .5 + .5;
+                        float2 distortion = float2(ripple, breakup) * _RippleDistortion * detailFade * banks;
+                        reflected = SAMPLE_TEXTURE2D(_CreekMirrorMap, sampler_CreekMirrorMap, saturate(uv + distortion)).rgb;
+                        half fresnel = pow(1 - saturate(dot(normal, view)), 2);
+                        reflectionWeight = _ReflectionStrength * lerp(.10, 1, fresnel);
+                    }
                     flowHighlight = smoothstep(0.64, 0.98, ripple + breakup * 0.26)
                         * banks * detailFade * (0.35 + grazing * 0.65) * _FlowHighlightStrength;
                 }
@@ -84,7 +102,7 @@ Shader "Forest Prototype/Night Terrain And Creek"
                 half3 ambient = SampleSH(normal);
                 half3 lit = color * (ambient + light.color * diffuse * light.shadowAttenuation * .85);
                 lit += half3(.65,.85,1) * light.color * light.shadowAttenuation * flowHighlight;
-                return half4(MixFog(lit, i.fog), 1);
+                return half4(lerp(MixFog(lit, i.fog), reflected, reflectionWeight), 1);
             }
             ENDHLSL
         }

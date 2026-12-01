@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Assembly-CSharp.dll!::ForestWindField.FixedUpdate() [Invoke]",
+    "category": "Scripts",
+    "framesPresent": 138,
+    "calls": 139,
+    "selfPercent": 0.048,
+    "selfMs": {
+      "sum": 0.939,
+      "mean": 0.007,
+      "median": 0.006,
+      "min": 0.005,
+      "max": 0.013,
+      "perAnalyzedFrame": 0.003
+    },
+    "totalMs": {
+      "sum": 0.939,
+      "mean": 0.007,
+      "median": 0.006,
+      "min": 0.005,
+      "max": 0.013,
+      "maxFrame": 53,
+      "perAnalyzedFrame": 0.003
+    },
+    "gcAllocBytes": {
+      "sum": 0,
+      "mean": 0,
+      "max": 0
+    },
+    "heaviest": {
+      "frame": 53,
+      "thread": "Main Thread",
+      "sampleId": 286,
+      "selfMs": 0.013
+    }
+  }
+]

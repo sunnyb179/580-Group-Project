@@ -1,0 +1,3 @@
+scene,tree_distance_m,fov_deg,reflections,hud_sample_fps,ms_per_frame_from_hud
+ForestDemo daylight riverbank,64,73,on,113,8.85
+ForestDemo daylight riverbank,64,73,off,123,8.13

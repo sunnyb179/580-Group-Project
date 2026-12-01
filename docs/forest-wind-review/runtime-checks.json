@@ -1,0 +1,234 @@
+[
+  {
+    "name": "Esc opens menu",
+    "passed": true
+  },
+  {
+    "name": "wind page opens",
+    "passed": true
+  },
+  {
+    "name": "wind-speed value/text synchronized",
+    "passed": true
+  },
+  {
+    "name": "wind-speed numeric text fits",
+    "passed": true
+  },
+  {
+    "name": "wind-speed numeric height fits",
+    "passed": true
+  },
+  {
+    "name": "wind-direction value/text synchronized",
+    "passed": true
+  },
+  {
+    "name": "wind-direction numeric text fits",
+    "passed": true
+  },
+  {
+    "name": "wind-direction numeric height fits",
+    "passed": true
+  },
+  {
+    "name": "wind-direction value/text synchronized",
+    "passed": true
+  },
+  {
+    "name": "wind-direction numeric text fits",
+    "passed": true
+  },
+  {
+    "name": "wind-direction numeric height fits",
+    "passed": true
+  },
+  {
+    "name": "gust-width value/text synchronized",
+    "passed": true
+  },
+  {
+    "name": "gust-width numeric text fits",
+    "passed": true
+  },
+  {
+    "name": "gust-width numeric height fits",
+    "passed": true
+  },
+  {
+    "name": "gust-force value/text synchronized",
+    "passed": true
+  },
+  {
+    "name": "gust-force numeric text fits",
+    "passed": true
+  },
+  {
+    "name": "gust-force numeric height fits",
+    "passed": true
+  },
+  {
+    "name": "gust-duration value/text synchronized",
+    "passed": true
+  },
+  {
+    "name": "gust-duration numeric text fits",
+    "passed": true
+  },
+  {
+    "name": "gust-duration numeric height fits",
+    "passed": true
+  },
+  {
+    "name": "wind-height value/text synchronized",
+    "passed": true
+  },
+  {
+    "name": "wind-height numeric text fits",
+    "passed": true
+  },
+  {
+    "name": "wind-height numeric height fits",
+    "passed": true
+  },
+  {
+    "name": "wind-lines value/text synchronized",
+    "passed": true
+  },
+  {
+    "name": "wind-lines numeric text fits",
+    "passed": true
+  },
+  {
+    "name": "wind-lines numeric height fits",
+    "passed": true
+  },
+  {
+    "name": "wind-density value/text synchronized",
+    "passed": true
+  },
+  {
+    "name": "wind-density numeric text fits",
+    "passed": true
+  },
+  {
+    "name": "wind-density numeric height fits",
+    "passed": true
+  },
+  {
+    "name": "base panel number equals source",
+    "passed": true
+  },
+  {
+    "name": "actual wind readout shows 8.00",
+    "passed": true
+  },
+  {
+    "name": "wind publishes within one frame at 0",
+    "passed": true
+  },
+  {
+    "name": "phase continuous at 0",
+    "passed": true
+  },
+  {
+    "name": "GPU clock advances each frame at 0",
+    "passed": true
+  },
+  {
+    "name": "wind publishes within one frame at 4",
+    "passed": true
+  },
+  {
+    "name": "phase continuous at 4",
+    "passed": true
+  },
+  {
+    "name": "GPU clock advances each frame at 4",
+    "passed": true
+  },
+  {
+    "name": "wind publishes within one frame at 8",
+    "passed": true
+  },
+  {
+    "name": "phase continuous at 8",
+    "passed": true
+  },
+  {
+    "name": "GPU clock advances each frame at 8",
+    "passed": true
+  },
+  {
+    "name": "wind publishes within one frame at 12",
+    "passed": true
+  },
+  {
+    "name": "phase continuous at 12",
+    "passed": true
+  },
+  {
+    "name": "GPU clock advances each frame at 12",
+    "passed": true
+  },
+  {
+    "name": "wind publishes within one frame at 20",
+    "passed": true
+  },
+  {
+    "name": "phase continuous at 20",
+    "passed": true
+  },
+  {
+    "name": "GPU clock advances each frame at 20",
+    "passed": true
+  },
+  {
+    "name": "90-degree direction reaches shader",
+    "passed": true
+  },
+  {
+    "name": "integrated environment travel follows Z wind",
+    "passed": true
+  },
+  {
+    "name": "180-degree direction reaches shader",
+    "passed": true
+  },
+  {
+    "name": "noise has actual speed above base",
+    "passed": true
+  },
+  {
+    "name": "gust replay leaves live preview running",
+    "passed": true
+  },
+  {
+    "name": "ribbons carry wind-rotation anchors",
+    "passed": true
+  },
+  {
+    "name": "cached distance setting reaches flowers",
+    "passed": true
+  },
+  {
+    "name": "Final GPU trees are discovered",
+    "passed": true
+  },
+  {
+    "name": "real distant and nearby renderers obey distance",
+    "passed": true
+  },
+  {
+    "name": "GPU animation retains CPU mesh optimization",
+    "passed": true
+  },
+  {
+    "name": "cached distance updates allocate zero managed bytes",
+    "passed": true
+  },
+  {
+    "name": "menu closes and resumes",
+    "passed": true
+  }
+]

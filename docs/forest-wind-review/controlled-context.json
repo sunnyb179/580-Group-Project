@@ -1,0 +1,9 @@
+{
+  "autoTick": false,
+  "background": true,
+  "nativeProfilerCapture": false,
+  "seed": 580,
+  "windSpeed": 8.0,
+  "distance": 128,
+  "day": false
+}

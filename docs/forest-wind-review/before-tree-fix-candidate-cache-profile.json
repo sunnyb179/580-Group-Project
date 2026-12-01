@@ -1,0 +1,183 @@
+[
+  {
+    "name": "Assembly-CSharp.dll!::ForestFinalGraphics.LateUpdate() [Invoke]",
+    "category": "Scripts",
+    "framesPresent": 299,
+    "calls": 299,
+    "selfPercent": 0.021,
+    "selfMs": {
+      "sum": 0.452,
+      "mean": 0.002,
+      "median": 0.001,
+      "min": 0.001,
+      "max": 0.005,
+      "perAnalyzedFrame": 0.002
+    },
+    "totalMs": {
+      "sum": 10.012,
+      "mean": 0.033,
+      "median": 0.002,
+      "min": 0.001,
+      "max": 3.086,
+      "maxFrame": 267,
+      "perAnalyzedFrame": 0.033
+    },
+    "gcAllocBytes": {
+      "sum": 0,
+      "mean": 0,
+      "max": 0
+    },
+    "heaviest": {
+      "frame": 201,
+      "thread": "Main Thread",
+      "sampleId": 580,
+      "selfMs": 0.005
+    }
+  },
+  {
+    "name": "ForestFinal.RefreshVegetation",
+    "category": "Scripts",
+    "framesPresent": 5,
+    "calls": 5,
+    "selfPercent": 0.433,
+    "selfMs": {
+      "sum": 9.415,
+      "mean": 1.883,
+      "median": 1.634,
+      "min": 1.393,
+      "max": 3.082,
+      "perAnalyzedFrame": 0.031
+    },
+    "totalMs": {
+      "sum": 9.416,
+      "mean": 1.883,
+      "median": 1.634,
+      "min": 1.393,
+      "max": 3.082,
+      "maxFrame": 267,
+      "perAnalyzedFrame": 0.031
+    },
+    "gcAllocBytes": {
+      "sum": 1080,
+      "mean": 216,
+      "max": 1080
+    },
+    "heaviest": {
+      "frame": 267,
+      "thread": "Main Thread",
+      "sampleId": 523,
+      "selfMs": 3.082
+    },
+    "heaviestGc": {
+      "frame": 201,
+      "thread": "Main Thread",
+      "sampleId": 581,
+      "gcAllocBytes": 1080
+    }
+  },
+  {
+    "name": "Assembly-CSharp.dll!::ForestFinalDaylight.LateUpdate() [Invoke]",
+    "category": "Scripts",
+    "framesPresent": 299,
+    "calls": 299,
+    "selfPercent": 0.039,
+    "selfMs": {
+      "sum": 0.852,
+      "mean": 0.003,
+      "median": 0.003,
+      "min": 0.002,
+      "max": 0.007,
+      "perAnalyzedFrame": 0.003
+    },
+    "totalMs": {
+      "sum": 0.852,
+      "mean": 0.003,
+      "median": 0.003,
+      "min": 0.002,
+      "max": 0.007,
+      "maxFrame": 5,
+      "perAnalyzedFrame": 0.003
+    },
+    "gcAllocBytes": {
+      "sum": 0,
+      "mean": 0,
+      "max": 0
+    },
+    "heaviest": {
+      "frame": 5,
+      "thread": "Main Thread",
+      "sampleId": 668,
+      "selfMs": 0.007
+    }
+  },
+  {
+    "name": "ForestFinal.VegetationDistance",
+    "category": "Scripts",
+    "framesPresent": 299,
+    "calls": 299,
+    "selfPercent": 0.007,
+    "selfMs": {
+      "sum": 0.144,
+      "mean": 0,
+      "median": 0,
+      "min": 0,
+      "max": 0.002,
+      "perAnalyzedFrame": 0
+    },
+    "totalMs": {
+      "sum": 0.144,
+      "mean": 0,
+      "median": 0,
+      "min": 0,
+      "max": 0.002,
+      "maxFrame": 201,
+      "perAnalyzedFrame": 0
+    },
+    "gcAllocBytes": {
+      "sum": 0,
+      "mean": 0,
+      "max": 0
+    },
+    "heaviest": {
+      "frame": 201,
+      "thread": "Main Thread",
+      "sampleId": 586,
+      "selfMs": 0.002
+    }
+  },
+  {
+    "name": "Assembly-CSharp.dll!::ForestFinalDaylight.Update() [Invoke]",
+    "category": "Scripts",
+    "framesPresent": 299,
+    "calls": 299,
+    "selfPercent": 0.005,
+    "selfMs": {
+      "sum": 0.099,
+      "mean": 0,
+      "median": 0,
+      "min": 0,
+      "max": 0.006,
+      "perAnalyzedFrame": 0
+    },
+    "totalMs": {
+      "sum": 0.099,
+      "mean": 0,
+      "median": 0,
+      "min": 0,
+      "max": 0.006,
+      "maxFrame": 192,
+      "perAnalyzedFrame": 0
+    },
+    "gcAllocBytes": {
+      "sum": 0,
+      "mean": 0,
+      "max": 0
+    },
+    "heaviest": {
+      "frame": 192,
+      "thread": "Main Thread",
+      "sampleId": 282,
+      "selfMs": 0.006
+    }
+  }
+]

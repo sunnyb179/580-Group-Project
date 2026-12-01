@@ -30,7 +30,7 @@ Shader "Moonlit Bloom/Botanical"
    float4 _RootOS,_TipOS,_SurfaceMap_TexelSize;
    float _SwayAmount,_VeinStrength,_Translucency,_AmbientLift,_DetailStrength,_NormalStrength;
   CBUFFER_END
-  float4 _MoonlitWind;
+  #include "MoonlitWind.hlsl"
   float3 _LightDirection,_LightPosition;
   struct Attributes {float4 positionOS:POSITION;float3 normalOS:NORMAL;float4 tangentOS:TANGENT;half4 color:COLOR;float2 uv:TEXCOORD0;float2 kind:TEXCOORD1;UNITY_VERTEX_INPUT_INSTANCE_ID};
   struct Varyings {float4 positionCS:SV_POSITION;float3 positionWS:TEXCOORD0;half3 normalWS:TEXCOORD1;float2 uv:TEXCOORD2;half4 color:TEXCOORD3;half kind:TEXCOORD4;half fog:TEXCOORD5;half4 tangentWS:TEXCOORD6;half3 vertexLight:TEXCOORD7;UNITY_VERTEX_INPUT_INSTANCE_ID UNITY_VERTEX_OUTPUT_STEREO};
@@ -39,9 +39,9 @@ Shader "Moonlit Bloom/Botanical"
    float3 root=TransformObjectToWorld(float3(0,0,0));
    o.positionWS=TransformObjectToWorld(input.positionOS.xyz);
    float speed=length(_MoonlitWind.xy);float2 direction=_MoonlitWind.xy/max(.001,speed);
-   float phase=dot(root.xz,float2(.39,.27))-_Time.y*(1.10+speed*.045);
+   float phase=dot(root.xz,float2(.39,.27))-_MoonlitWindMotion.x;
    float weight=input.kind.y*input.kind.y;
-   o.positionWS.xz+=(direction*sin(phase)+float2(-direction.y,direction.x)*sin(phase*1.43)*.22)*_SwayAmount*weight*saturate(speed*.25);
+   o.positionWS.xz+=(direction*sin(phase)+float2(-direction.y,direction.x)*sin(phase*1.43)*.22)*_SwayAmount*weight*MoonlitWindStrength();
    o.positionCS=TransformWorldToHClip(o.positionWS);o.normalWS=TransformObjectToWorldNormal(input.normalOS);
    float3 tangent=TransformObjectToWorldDir(input.tangentOS.xyz,false);
    // Old procedural meshes have no tangent stream: preserve their geometric normal.

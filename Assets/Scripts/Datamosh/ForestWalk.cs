@@ -54,7 +54,7 @@ public sealed class ForestWalk : MonoBehaviour
         if (mouse == null || viewCamera == null) return;
 
         // Esc, Free mouse cursor
-        if (keyboard.escapeKey.wasPressedThisFrame)
+        if (keyboard.escapeKey.wasPressedThisFrame && !TryGetComponent<ForestGraphicsSettings>(out _))
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;

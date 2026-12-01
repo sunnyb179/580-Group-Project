@@ -1,0 +1,13 @@
+click=distance picked=unity-tracker type=VisualElement pos=(349.89, 143.04) box=(x:49.88, y:130.97, width:306.13, height:24.14)
+click=brightness picked=unity-tracker type=VisualElement pos=(56.01, 237.69) box=(x:49.88, y:225.73, width:306.13, height:23.92)
+click=brightness picked=unity-tracker type=VisualElement pos=(349.89, 237.69) box=(x:49.88, y:225.73, width:306.13, height:23.92)
+click=fov picked=unity-tracker type=VisualElement pos=(294.79, 302.15) box=(x:49.88, y:290.19, width:306.13, height:23.92)
+click=reflection picked= type=VisualElement pos=(62.53, 345.65) box=(x:46.92, y:332.10, width:312.06, height:27.11)
+click=fps picked= type=VisualElement pos=(62.53, 399.64) box=(x:46.92, y:386.08, width:312.06, height:27.11)
+click=motion picked= type=VisualElement pos=(62.53, 372.64) box=(x:46.92, y:359.21, width:312.06, height:26.88)
+open=True liveFov=90 liveDistance=128 bright=150 water=False hud=False filterOption=False
+click=resume picked=resume type=Button pos=(280.96, 443.83) box=(x:207.05, y:427.31, width:147.83, height:33.03)
+resumeClosed=True walk=True persisted={"treeDistance":128,"brightness":150,"fieldOfView":90,"reflections":false,"speedFilter":false,"frameCounter":false}
+click=defaults picked=defaults type=Button pos=(124.94, 443.83) box=(x:51.02, y:427.31, width:147.83, height:33.03)
+defaultsDistance=64 brightness=100 fov=60 mirror=True hud=True
+escClosed=True filter=True

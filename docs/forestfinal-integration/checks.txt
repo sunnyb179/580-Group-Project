@@ -1,0 +1,25 @@
+PASS Final shared wind ready
+PASS CPU tree deformation disabled
+PASS starts at original night
+PASS N enters natural daylight
+PASS day sky and night grade follow daylight
+PASS cloud and shaft bounds follow moving view
+PASS Esc opens graphics and pauses tour
+PASS graphics document has both pages
+PASS wind tab navigates
+PASS wind sliders control actual field
+PASS five visualization modes enabled
+PASS debug mesh generated
+PASS height and shape controls applied
+PASS preview runs wind without moving camera
+PASS GPU vegetation follows same sampled wind
+PASS noise shape changes wind
+PASS gust parameters and replay apply
+PASS graphics controls bind Final reflection and FOV
+PASS distance affects Final flowers and grass
+PASS old SpeedDatamosh stays disabled
+PASS brightness applied
+PASS Esc resumes manual control
+PASS night SH restored exactly
+PASS night lighting and sky restored
+PASS night grading restored

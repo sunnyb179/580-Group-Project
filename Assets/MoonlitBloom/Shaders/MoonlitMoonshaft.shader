@@ -18,6 +18,7 @@ Shader "Moonlit Bloom/Local Moonshaft"
  CBUFFER_START(UnityPerMaterial)
  half4 _Tint;float4 _MoonDirection;float _Density,_OpacityLimit,_Reach;
  CBUFFER_END
+ float _MoonlitDaylight;
  struct A{float4 positionOS:POSITION;};
  struct V{float4 positionCS:SV_POSITION;float3 positionWS:TEXCOORD0;};
  V Vert(A i){V o;o.positionWS=TransformObjectToWorld(i.positionOS.xyz);o.positionCS=TransformWorldToHClip(o.positionWS);return o;}
@@ -60,6 +61,7 @@ Shader "Moonlit Bloom/Local Moonshaft"
   float cosine=dot(ray,normalize(_MoonDirection.xyz));float g=.32;
   float phase=(1-g*g)/pow(max(.1,1+g*g-2*g*cosine),1.5);
   half3 lightColor=_Tint.rgb*(.36+moon.color*phase*.70)*lerp(.34,1,shadow);
+  opacity *= 1 - saturate(_MoonlitDaylight);
   return half4(lightColor*opacity,opacity*.35);
  }
  ENDHLSL

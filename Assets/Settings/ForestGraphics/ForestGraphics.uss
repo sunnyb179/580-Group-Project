@@ -1,0 +1,45 @@
+.shade { position: absolute; top: 0; bottom: 0; left: 0; right: 0; justify-content: center; background-color: rgba(4,11,11,.2); color: rgb(235,243,236); font-size: 15px; }
+.card { width: 400px; max-height: 88%; max-width: 93%; margin-left: 24px; padding: 16px 20px 16px 20px; background-color: rgba(19,34,32,.96); border-left-width: 3px; border-left-color: rgb(124,198,155); }
+.heading, .row, .footer { flex-direction: row; align-items: center; justify-content: space-between; }
+.heading { padding-bottom: 9px; border-bottom-width: 1px; border-bottom-color: rgb(65,89,78); margin-bottom: 8px; }
+.title { font-size: 25px; -unity-font-style: bold; }
+.shortcut, .hint { font-size: 12px; color: rgb(184,204,191); }
+.value { color: rgb(158,225,179); -unity-font-style: bold; }
+.row { margin-top: 5px; }
+.unity-base-slider { height: 20px; margin: 1px 3px 2px 3px; }
+.unity-base-slider__tracker { background-color: rgb(89,116,102); }
+.unity-base-slider__dragger { background-color: rgb(169,226,187); border-radius: 5px; }
+.hint { margin-bottom: 3px; }
+.switches { margin-top: 8px; padding-top: 7px; border-top-width: 1px; border-top-color: rgb(65,89,78); }
+.unity-toggle { height: 27px; margin: 0; }
+.unity-toggle__text { margin-left: 8px; }
+.footer { margin-top: 12px; }
+.footer Button { flex-grow: 1; width: 45%; height: 33px; border-radius: 4px; border-width: 0; background-color: rgb(54,76,66); color: rgb(235,243,236); }
+.footer .primary { background-color: rgb(148,206,163); color: rgb(17,44,31); -unity-font-style: bold; }
+.footer Button:hover { background-color: rgb(91,125,104); }
+.footer .primary:hover { background-color: rgb(174,222,186); }
+
+.tabs { flex-direction: row; margin-bottom: 8px; }
+.tabs Button { flex-grow: 1; height: 29px; }
+.subtitle { -unity-font-style: bold; color: rgb(158,225,179); margin-top: 10px; margin-bottom: 5px; }
+.wrap { white-space: normal; }
+#settings-scroll { flex-shrink: 1; }
+#wind-page .unity-base-slider { height: 32px; min-height: 32px; align-items: center; }
+#wind-page .unity-base-field__label { min-width: 155px; }
+#wind-value { white-space: normal; margin-top: 8px; }
+
+.tabs Button, #gust-replay, #wind-reset { border-width: 0; background-color: rgb(54,76,66); color: rgb(235,243,236); border-radius: 4px; }
+.tabs Button:hover, #gust-replay:hover, #wind-reset:hover { background-color: rgb(91,125,104); }
+.tabs .selected-tab { background-color: rgb(148,206,163); color: rgb(17,44,31); -unity-font-style: bold; }
+.unity-scroller--vertical .unity-base-slider { height: auto; }
+
+#wind-page .unity-base-slider__text-field { width: 76px; min-width: 76px; flex-shrink: 0; height: 28px; min-height: 28px; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
+#wind-page .unity-base-text-field__input, #wind-page .unity-base-popup-field__input { background-color: rgb(40,60,51); color: rgb(235,243,236); border-color: rgb(89,116,102); }
+#wind-page .unity-base-popup-field__arrow { -unity-background-image-tint-color: rgb(235,243,236); }
+
+#wind-page .unity-base-popup-field__input { min-width: 140px; }
+#wind-current { color: rgb(158,225,179); margin-bottom: 7px; }
+
+/* Keep the embedded numeric editor tall enough for its glyphs at the panel's reference scale. */
+#wind-page .unity-base-slider__text-field .unity-text-field__input { height: 24px; min-height: 24px; padding-top: 0; padding-bottom: 0; -unity-text-align: middle-right; }
+#settings-scroll .unity-scroll-view__content-viewport { overflow: hidden; }

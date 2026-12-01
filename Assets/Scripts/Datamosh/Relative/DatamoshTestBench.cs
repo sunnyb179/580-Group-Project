@@ -83,6 +83,7 @@ public sealed class DatamoshTestBench : MonoBehaviour
 
     private void Update()
     {
+        if (ForestGraphicsSettings.InputCaptured) { SetInputBlocked(true); return; }
         keyboardCapturedThisFrame = IsTextInputActive;
         Keyboard keyboard = Keyboard.current;
         if (keyboard != null)
@@ -155,7 +156,7 @@ public sealed class DatamoshTestBench : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!IsPanelVisible || Screen.height < 360 || Screen.width < 260) return;
+        if (ForestGraphicsSettings.InputCaptured || !IsPanelVisible || Screen.height < 360 || Screen.width < 260) return;
         if (Event.current.type == EventType.Layout)
         {
             Action next = pendingAction;

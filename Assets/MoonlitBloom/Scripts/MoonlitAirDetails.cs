@@ -173,7 +173,7 @@ public sealed class MoonlitAirDetails : MonoBehaviour
         for (int zone = 0; zone < 3; zone++)
         {
             var v = new List<Vector3>(); var n = new List<Vector3>();
-            var uv = new List<Vector2>(); var motion = new List<Vector4>(); var tr = new List<int>();
+            var uv = new List<Vector2>(); var motion = new List<Vector4>(); var origins = new List<Vector3>(); var tr = new List<int>();
             int zoneCount = Mathf.Max(1, (count + 2 - zone) / 3);
             for (int index = zone; index < count; index += 3)
             {
@@ -197,7 +197,7 @@ public sealed class MoonlitAirDetails : MonoBehaviour
                     for (int side = -1; side <= 1; side += 2)
                     {
                         v.Add(p); n.Add(tangent); uv.Add(new Vector2(t, side));
-                        motion.Add(variation);
+                        motion.Add(variation); origins.Add(start);
                     }
                     if (step == 0) continue;
                     int a = first + (step - 1) * 2;
@@ -206,7 +206,7 @@ public sealed class MoonlitAirDetails : MonoBehaviour
             }
             if (v.Count == 0) continue;
             var mesh = NewMesh("Wind brush region " + zone, v, uv, tr);
-            mesh.SetNormals(n); mesh.SetUVs(1, motion); ExpandBounds(mesh, 1.5f);
+            mesh.SetNormals(n); mesh.SetUVs(1, motion); mesh.SetUVs(2, origins); ExpandBounds(mesh, 26f);
             var renderer = RendererObject(mesh.name, mesh, material).GetComponent<MeshRenderer>();
             windRenderers.Add(renderer); renderer.enabled = windStrokesVisible;
         }

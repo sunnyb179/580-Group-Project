@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [ExecuteAlways]
-public sealed class ForestTerrainWater : MonoBehaviour
+public sealed partial class ForestTerrainWater : MonoBehaviour
 {
     private static readonly int FlowTimeId = Shader.PropertyToID("_FlowTime");
 
@@ -18,6 +18,10 @@ public sealed class ForestTerrainWater : MonoBehaviour
     public GameObject[] treePrefabs;
     public Shader surfaceShader;
     [SerializeField] private bool enableWind = false;
+    [SerializeField, HideInInspector] private bool fittedBanks;
+    [SerializeField, HideInInspector] private Transform authoredLandscape;
+    [SerializeField, HideInInspector] private MeshFilter authoredCreek;
+    public MeshFilter CreekSurface => authoredCreek;
     [NonSerialized] private GameObject generated;
     private readonly List<UnityEngine.Object> resources = new();
     private ForestWindField creekWindField;
@@ -81,14 +85,41 @@ public sealed class ForestTerrainWater : MonoBehaviour
         float distance = Mathf.Abs(x - CreekX(z));
         // Blend the riverbed into the banks before adding the surrounding hills.
         float valley = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(HalfWidth(z), 23, distance));
-        float bank = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(HalfWidth(z) * .65f, HalfWidth(z) + 2.5f, distance));
-        return WaterHeight(z) - .95f + bank * 1.65f + valley * (2 + noise / weight * hillHeight);
+        if (!fittedBanks)
+        {
+            float originalBank = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(HalfWidth(z) * .65f, HalfWidth(z) + 2.5f, distance));
+            return WaterHeight(z) - .95f + originalBank * 1.65f + valley * (2 + noise / weight * hillHeight);
+        }
+        float bank = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(HalfWidth(z) - 2f, HalfWidth(z) + 2f, distance));
+        return WaterHeight(z) - .9f + bank * 1.8f + valley * (2 + noise / weight * hillHeight);
     }
 
-    [ContextMenu("Rebuild forest and creek")]
+
     public void Rebuild()
     {
         Clear();
+        if (authoredLandscape && authoredCreek)
+        {
+            if (Application.IsPlaying(gameObject))
+            {
+                // Animate private copies of the water UVs and material. The authored geometry stays intact.
+                savedWaterMesh = authoredCreek.sharedMesh;
+                savedWaterMaterial = authoredCreek.GetComponent<MeshRenderer>().sharedMaterial;
+                creekMesh = Instantiate(savedWaterMesh);
+                creekMaterial = Instantiate(authoredCreek.GetComponent<MeshRenderer>().sharedMaterial);
+                resources.Add(creekMesh);
+                resources.Add(creekMaterial);
+                authoredCreek.sharedMesh = creekMesh;
+                authoredCreek.GetComponent<MeshRenderer>().sharedMaterial = creekMaterial;
+                BindWaterWind(creekMesh.vertices, creekMesh.uv);
+            }
+            return;
+        }
+        BuildPreview();
+    }
+
+    private void BuildPreview(bool plantTrees = true)
+    {
         if (!surfaceShader || size < 40 || resolution < 2) return;
         // Recreate meshes on load instead of saving them in the scene.
         generated = new GameObject("Generated Terrain");
@@ -126,7 +157,7 @@ public sealed class ForestTerrainWater : MonoBehaviour
             var center = new Vector3(CreekX(z), WaterHeight(z), z);
             if (i > 0) distanceAlongCreek += Vector3.Distance(previousCenter, center);
             previousCenter = center;
-            float halfWidth = HalfWidth(z);
+            float halfWidth = HalfWidth(z) + (fittedBanks ? .65f : 0f); // Small skirt below the bank covers the triangulated shoreline.
             for (int side = 0; side < 2; side++)
             {
                 int index = i * 2 + side;
@@ -139,6 +170,13 @@ public sealed class ForestTerrainWater : MonoBehaviour
         var creek = MakeMesh("Creek", waterVertices, waterColors, GridTriangles(1, segments), waterMaterial);
         creekMesh = creek.GetComponent<MeshFilter>().sharedMesh;
         creekMesh.uv = waterUV;
+        BindWaterWind(waterVertices, waterUV);
+        if (plantTrees) PlantForest(generated.transform, false);
+    }
+
+    private void BindWaterWind(Vector3[] waterVertices, Vector2[] waterUV)
+    {
+        int segments = waterVertices.Length / 2 - 1;
         if (Application.isPlaying && enableWind && creekHighlightStrength > 0 &&
             TryGetComponent(out creekWindField))
         {
@@ -161,15 +199,15 @@ public sealed class ForestTerrainWater : MonoBehaviour
                 }
             }
         }
-        PlantForest();
+
     }
 
-    private void PlantForest()
+    private void PlantForest(Transform parent, bool authored)
     {
         if (treePrefabs == null || treePrefabs.Length == 0) return;
         var random = new System.Random(seed);
         var forest = new GameObject("Trees");
-        forest.transform.SetParent(generated.transform, false);
+        forest.transform.SetParent(parent, false);
         var positions = new List<Vector2>();
         for (int attempt = 0; attempt < treeCount * 30 && positions.Count < treeCount; attempt++)
         {
@@ -181,13 +219,18 @@ public sealed class ForestTerrainWater : MonoBehaviour
             if (positions.Exists(other => (other - position).sqrMagnitude < 25)) continue;
             var prefab = treePrefabs[random.Next(treePrefabs.Length)];
             if (!prefab) continue;
-            var tree = Instantiate(prefab, forest.transform);
+            GameObject tree;
+#if UNITY_EDITOR
+            if (authored) tree = (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab, forest.transform);
+            else
+#endif
+                tree = Instantiate(prefab, forest.transform);
             tree.name = prefab.name;
             tree.transform.localPosition = new Vector3(x, Height(x, z) - .08f, z);
             tree.transform.localRotation = Quaternion.Euler(0, (float)random.NextDouble() * 360, 0);
             tree.transform.localScale *= .8f + (float)random.NextDouble() * .55f;
 
-            if (Application.isPlaying && enableWind)
+            if ((authored || Application.isPlaying) && enableWind)
             {
                 if (!tree.TryGetComponent<ForestWind>(out _))
                 {
@@ -241,8 +284,17 @@ public sealed class ForestTerrainWater : MonoBehaviour
         return triangles;
     }
 
+    private Mesh savedWaterMesh;
+    private Material savedWaterMaterial;
     private void Clear()
     {
+        if (authoredCreek && savedWaterMesh)
+        {
+            authoredCreek.sharedMesh = savedWaterMesh;
+            authoredCreek.GetComponent<MeshRenderer>().sharedMaterial = savedWaterMaterial;
+        }
+        savedWaterMesh = null;
+        savedWaterMaterial = null;
         creekWindField = null;
         creekMaterial = null;
         creekMesh = null;

@@ -6,7 +6,13 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(ForestTerrainWater))]
 public sealed partial class ForestWindField : MonoBehaviour
 {
+    public enum WindPattern { Gusts, Steady, Noise }
     [SerializeField, Min(0f)] private float windSpeed = 8f;
+    [SerializeField, Range(0f, 360f)] private float windDirection;
+    [SerializeField] private WindPattern pattern;
+    public WindPattern Pattern => pattern;
+    public float Speed => windSpeed;
+    public float Direction => windDirection;
     [SerializeField] private Vector2 gustPosition01 = new(0.2f, 0.5f);
     [SerializeField, Min(0f)] private float gustAcceleration = 12f;
     [SerializeField, Min(0.1f)] private float gustWidth = 6f;
@@ -14,6 +20,9 @@ public sealed partial class ForestWindField : MonoBehaviour
 
     private ForestTerrainWater terrain;
     private ForestWind.SharedField simulation;
+    [Header("Wind comparison experiment")]
+    public bool noiseComparison;
+    public int noiseSeed = 580;
     private bool reportedInvalidConfiguration;
     private bool configurationValid;
 
@@ -22,7 +31,7 @@ public sealed partial class ForestWindField : MonoBehaviour
         ? new Vector2(Terrain.transform.position.x, Terrain.transform.position.z)
         : Vector2.zero;
     public float Size => Terrain != null ? Mathf.Max(0.64f, Terrain.size) : 128f;
-    public Vector2 BackgroundWind => new(Mathf.Max(0f, windSpeed), 0f);
+    public Vector2 BackgroundWind => new Vector2(Mathf.Cos(windDirection * Mathf.Deg2Rad), Mathf.Sin(windDirection * Mathf.Deg2Rad)) * Mathf.Max(0f, windSpeed);
     public Vector2 GustPosition01 => new(Mathf.Clamp01(gustPosition01.x), Mathf.Clamp01(gustPosition01.y));
     public float GustAcceleration => Mathf.Max(0f, gustAcceleration);
     public float GustWidth => Mathf.Max(0.1f, gustWidth);
@@ -89,6 +98,25 @@ public sealed partial class ForestWindField : MonoBehaviour
     {
         ForestWind.SharedField current = AcquireSimulation();
         current?.Reset();
+    }
+
+    public void ConfigureWind(float speed, Vector2 centerWorld, float width, float acceleration, float duration)
+    {
+        windSpeed = Mathf.Max(0, speed);
+        gustPosition01 = (centerWorld-Origin)/Size;
+        gustWidth = Mathf.Max(.1f, width);
+        gustAcceleration = Mathf.Max(0, acceleration);
+        gustDuration = Mathf.Max(.1f, duration);
+        AcquireSimulation();
+    }
+
+    public void SetWind(float speed, float direction, WindPattern shape, float width, float acceleration, float duration)
+    {
+        bool reset = pattern != shape;
+        pattern = shape;
+        windDirection = Mathf.Repeat(direction, 360f);
+        ConfigureWind(speed, Origin + GustPosition01 * Size, width, acceleration, duration);
+        if (reset) ReplayGust();
     }
 
     private void ReportInvalid(string message)

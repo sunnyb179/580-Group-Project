@@ -1,0 +1,4 @@
+run,play_mode_event_s,first_scene_visible_by_s,first_input_move_visible_by_s,notes
+first_after_scene_open,,,,no instrumented capture
+warm_1,,11.141,,external UI observation; first movement not confirmed
+warm_2,,11.541,22.558,external UI observation; includes time before pressing W

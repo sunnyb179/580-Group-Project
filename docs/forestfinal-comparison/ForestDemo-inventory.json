@@ -1,0 +1,333 @@
+{
+  "scene": "Assets/Scenes/ForestDemo.unity",
+  "serialized_game_objects": 779,
+  "prefab_instances": 318,
+  "roots": [
+    "Forest Gust Demonstration",
+    "Forest Sun Shafts",
+    "Wind Visualization",
+    "Forest Terrain and Creek",
+    "Player",
+    "Moon Light",
+    "DayClouds",
+    "Volumetric Clouds",
+    "LightEnvironment",
+    "Natural Daylight"
+  ],
+  "component_counts": {
+    "CreekReflection": 1,
+    "ForestFrameRate": 1,
+    "ForestGraphicsSettings": 1,
+    "ForestGustReplay": 1,
+    "ForestSunShafts": 1,
+    "ForestTerrainWater": 1,
+    "ForestVolumetricClouds": 1,
+    "ForestWalk": 1,
+    "ForestWind": 161,
+    "ForestWindField": 1,
+    "ForestWindProbe": 2,
+    "LightEnvironmentController": 1,
+    "RiverbankGrass": 2,
+    "SpeedDatamosh": 1,
+    "UnityEngine.Rendering.Universal.UniversalAdditionalCameraData": 2,
+    "UnityEngine.Rendering.Universal.UniversalAdditionalLightData": 1,
+    "UnityEngine.Rendering.Volume": 2,
+    "UnityEngine.UIElements.UIDocument": 1,
+    "WindVisualization": 1
+  },
+  "settings": {
+    "ForestGustReplay": [
+      {
+        "id": "13708005",
+        "enabled": 1,
+        "object": "Forest Gust Demonstration",
+        "script": "Assets/Scripts/ForestGustReplay.cs",
+        "settings": {
+          "field": {
+            "fileID": 580000004
+          },
+          "treeA": {
+            "fileID": 871131658
+          },
+          "treeB": {
+            "fileID": 1596787913
+          },
+          "player": {
+            "fileID": 587710583
+          },
+          "view": {
+            "fileID": 512815071
+          },
+          "start": {
+            "fileID": 1642330366
+          },
+          "control1": {
+            "fileID": 1760323855
+          },
+          "control2": {
+            "fileID": 523133029
+          },
+          "finish": {
+            "fileID": 1055916034
+          },
+          "gustInlet": {
+            "fileID": 1844314034
+          },
+          "windSpeed": 3,
+          "gustWidth": 6,
+          "gustAcceleration": 12,
+          "gustDuration": 1,
+          "duration": 8,
+          "fieldOfView": 60
+        }
+      }
+    ],
+    "ForestSunShafts": [
+      {
+        "id": "166752547",
+        "enabled": 1,
+        "object": "Forest Sun Shafts",
+        "script": "Assets/Scripts/light/ForestSunShafts.cs",
+        "settings": {
+          "environment": {
+            "fileID": 1766058076
+          },
+          "editorDaylight": 1
+        }
+      }
+    ],
+    "WindVisualization": [
+      {
+        "id": "291294368",
+        "enabled": 1,
+        "object": "Wind Visualization",
+        "script": "Assets/Scripts/WindVisualization.cs",
+        "settings": {
+          "windField": {
+            "fileID": 580000004
+          },
+          "wind": {
+            "fileID": 504262700
+          },
+          "terrain": {
+            "fileID": 580000003
+          },
+          "overlayMaterial": {
+            "fileID": 2100000,
+            "guid": "984feb3286a4446a8b65f4680bac9d43",
+            "type": 2
+          },
+          "visibleViews": 0,
+          "area": {
+            "x": 12,
+            "y": 10
+          },
+          "traceHeight": 1.6,
+          "maximumLegendSpeed": 16
+        }
+      }
+    ],
+    "ForestTerrainWater": [
+      {
+        "id": "580000003",
+        "enabled": 1,
+        "object": "Forest Terrain and Creek",
+        "script": "Assets/Scripts/terrain_water/ForestTerrainWater.cs",
+        "settings": {
+          "seed": 580,
+          "resolution": 240,
+          "size": 226.27417,
+          "hillHeight": 13,
+          "creekWidth": 7,
+          "creekSlope": 0.02,
+          "creekHighlightStrength": 0.65,
+          "treeCount": 160,
+          "treePrefabs": [
+            {
+              "fileID": 2665879370205729149,
+              "guid": "9626efbbda3fb504c8cd469b7118bb45",
+              "type": 3
+            },
+            {
+              "fileID": 3204261215407129168,
+              "guid": "f1376df236a93c5409da898b94c4fd84",
+              "type": 3
+            }
+          ],
+          "surfaceShader": {
+            "fileID": 4800000,
+            "guid": "fd580ed7c221487bb805bba993a60202",
+            "type": 3
+          },
+          "enableWind": 1,
+          "fittedBanks": 1,
+          "authoredLandscape": {
+            "fileID": 1170072378
+          },
+          "authoredCreek": {
+            "fileID": 1649565833
+          }
+        }
+      }
+    ],
+    "ForestWindField": [
+      {
+        "id": "580000004",
+        "enabled": 1,
+        "object": "Forest Terrain and Creek",
+        "script": "Assets/Scripts/ForestWindField.cs",
+        "settings": {
+          "viewCamera": {
+            "fileID": 512815071
+          },
+          "geometryUpdatesPerFrame": 8,
+          "nearbyDistance": 25,
+          "leafFlutterFadeDistances": {
+            "x": 20,
+            "y": 60
+          },
+          "windSpeed": 8,
+          "gustPosition01": {
+            "x": 0.2,
+            "y": 0.5
+          },
+          "gustAcceleration": 12,
+          "gustWidth": 6,
+          "gustDuration": 1,
+          "noiseComparison": 0,
+          "noiseSeed": 580
+        }
+      }
+    ],
+    "ForestWalk": [
+      {
+        "id": "587710583",
+        "enabled": 1,
+        "object": "Player",
+        "script": "Assets/Scripts/Datamosh/ForestWalk.cs",
+        "settings": {
+          "walkSpeed": 5,
+          "sprintSpeed": 16,
+          "acceleration": 12,
+          "braking": 18,
+          "viewCamera": {
+            "fileID": 512815072
+          },
+          "mouseSensitivity": 0.1
+        }
+      }
+    ],
+    "ForestGraphicsSettings": [
+      {
+        "id": "587710586",
+        "enabled": 1,
+        "object": "Player",
+        "script": "Assets/Scripts/ForestGraphicsSettings.cs",
+        "settings": {
+          "menuDocument": {
+            "fileID": 987095167
+          },
+          "view": {
+            "fileID": 512815071
+          },
+          "wind": {
+            "fileID": 580000004
+          },
+          "reflection": {
+            "fileID": 580000006
+          },
+          "brightnessVolume": {
+            "fileID": 587710587
+          },
+          "defaults": {
+            "treeDistance": 64,
+            "brightness": 100,
+            "fieldOfView": 60,
+            "reflections": 1,
+            "speedFilter": 1,
+            "frameCounter": 1
+          }
+        }
+      }
+    ],
+    "ForestVolumetricClouds": [
+      {
+        "id": "1620981836",
+        "enabled": 1,
+        "object": "Volumetric Clouds",
+        "script": "Assets/Scripts/light/ForestVolumetricClouds.cs",
+        "settings": {
+          "environment": {
+            "fileID": 1766058076
+          },
+          "editorDaylight": 1
+        }
+      }
+    ],
+    "LightEnvironmentController": [
+      {
+        "id": "1766058076",
+        "enabled": 1,
+        "object": "LightEnvironment",
+        "script": "Assets/Scripts/light/LightEnvironmentController.cs",
+        "settings": {
+          "mainLight": {
+            "fileID": 1076086790
+          },
+          "daySkybox": {
+            "fileID": 2100000,
+            "guid": "fc205c734abe43842a5c80568637ca87",
+            "type": 2
+          },
+          "dayClouds": {
+            "fileID": 0
+          },
+          "feedbackMaterial": {
+            "fileID": 2100000,
+            "guid": "d7d0b9ebd144e0d4b912d4500a95fe10",
+            "type": 2
+          },
+          "dayLightColor": {
+            "r": 1,
+            "g": 0.95,
+            "b": 0.86,
+            "a": 1
+          },
+          "dayLightIntensity": 1.25,
+          "dayLightRotation": {
+            "x": 34,
+            "y": 145,
+            "z": 0
+          },
+          "dayAmbientColor": {
+            "r": 0.44,
+            "g": 0.53,
+            "b": 0.65,
+            "a": 1
+          },
+          "dayHorizonColor": {
+            "r": 0.38,
+            "g": 0.42,
+            "b": 0.46,
+            "a": 1
+          },
+          "dayGroundColor": {
+            "r": 0.2,
+            "g": 0.175,
+            "b": 0.135,
+            "a": 1
+          },
+          "dayShadowStrength": 0.88,
+          "daylightGrading": {
+            "fileID": 1963513038
+          },
+          "dayReflectionIntensity": 0.7,
+          "showControls": 1,
+          "transitionSeconds": 3,
+          "nightFogEnabled": 1,
+          "nightFogStrength": 1
+        }
+      }
+    ]
+  }
+}

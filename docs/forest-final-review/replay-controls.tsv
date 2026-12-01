@@ -1,0 +1,21 @@
+check	passed	detail
+fixed_started	True	Inspector replay action
+fixed_returned	True	walk and collider enabled
+fixed_pose	True	horizontalError=0; localLookError=0
+fixed_settings	True	fov=73; wind=8; filter=True
+fixed_W	True	speed=4.999977
+fixed_sprint	True	walk=4.999977; sprint=13.52682
+fixed_braking	True	speed=0
+fixed_mouse	True	lookAngle=5.059433; cursor=Locked
+fixed_esc_open	True	menu=True; scale=0
+fixed_esc_close	True	menu=False; scale=1
+moving_started	True	Inspector replay action
+moving_returned	True	walk and collider enabled
+moving_pose	True	horizontalError=0; localLookError=0
+moving_settings	True	fov=73; wind=8; filter=True
+moving_W	True	speed=5.000069
+moving_sprint	True	walk=5.000069; sprint=13.51093
+moving_braking	True	speed=0
+moving_mouse	True	lookAngle=5.059278; cursor=Locked
+moving_esc_open	True	menu=True; scale=0
+moving_esc_close	True	menu=False; scale=1

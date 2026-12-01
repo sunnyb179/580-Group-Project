@@ -24,11 +24,13 @@ Shader "Moonlit Bloom/Night Sky"
             #pragma fragment Frag
             #pragma target 3.0
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "MoonlitWind.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _ZenithColor, _HorizonColor, _CloudColor;
                 float4 _MoonDirection;
                 float _MoonRadius, _CloudCoverage, _StarBrightness, _Exposure, _StarDensity, _MoonBrightness;
             CBUFFER_END
+            float _MoonlitDaylight; float4 _MoonlitSunDirection;
             struct Attributes { float4 positionOS : POSITION; };
             struct Varyings { float4 positionCS : SV_POSITION; float3 direction : TEXCOORD0; };
             Varyings Vert(Attributes input)
@@ -181,7 +183,7 @@ Shader "Moonlit Bloom/Night Sky"
 
                 // A shallow virtual cloud layer keeps clouds soft and scale-consistent across the horizon.
                 float2 cloudUV = direction.xz / max(direction.y + .24, .13);
-                cloudUV = cloudUV * float2(2.2, 3.9) + float2(_Time.y * .0027, _Time.y * .0008);
+                cloudUV = cloudUV * float2(2.2, 3.9) - _MoonlitWindMotion.yz * .00035;
                 cloudUV += float2(Noise(cloudUV*.65+19),Noise(cloudUV*.65+47))*.55;
                 float cloudBase = Noise(cloudUV * .7) * .52 + Noise(cloudUV * 1.7 + 11.3) * .30;
                 float cloudDetail = Noise(cloudUV * 4.3 + 27.5) * .13 + Noise(cloudUV * 10 + 41.2) * .05;
@@ -196,7 +198,13 @@ Shader "Moonlit Bloom/Night Sky"
                 half3 cloudColor = _CloudColor.rgb * (.26 + edgeLight * .42 + moonFacing * .14);
                 cloudColor += half3(.16, .19, .23) * silverRim * .36;
                 color = lerp(color, cloudColor, cloud * .83);
-                return half4(max(color, 0) * _Exposure, 1);
+                float3 sunDirection = normalize(_MoonlitSunDirection.xyz + float3(0, .00001, 0));
+                float sunAngle = sqrt(max(0, 2 * (1 - clamp(dot(direction, sunDirection), -1, 1))));
+                half3 daylight = lerp(half3(.66,.76,.85), half3(.22,.42,.68), pow(elevation, .45));
+                daylight = lerp(half3(.22,.25,.28), daylight, smoothstep(-.18,.04,direction.y));
+                daylight += half3(1,.88,.70) * exp(-sunAngle * sunAngle * 24) * .12;
+                daylight += half3(1,.95,.86) * (1 - smoothstep(.0042,.0065,sunAngle)) * 6;
+                return half4(lerp(max(color, 0) * _Exposure, daylight, saturate(_MoonlitDaylight)), 1);
             }
             ENDHLSL
         }

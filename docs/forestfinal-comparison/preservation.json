@@ -1,0 +1,13 @@
+{
+  "original_head": "ff6ff2e3c78fe43f88ce55f38757e80a23d219c5",
+  "upstream_head": "44aa32d664bb3a39189ed55e36f54f8ed1f5e686",
+  "local_snapshot_files": 277,
+  "original_files_unchanged": true,
+  "backup_directory": "/tmp/forest-before-pull-20261201T212741Z",
+  "review_checkout": "/tmp/forest-upstream-review",
+  "pull_completed_in_original_checkout": true,
+  "blocker": null,
+  "development_or_scene_migration_performed": true,
+  "comparison_phase_note": "Initial comparison preserved all files; subsequently superseded by approved A/B/D and wind integration.",
+  "integration_report": "../forestfinal-integration/REPORT.md"
+}

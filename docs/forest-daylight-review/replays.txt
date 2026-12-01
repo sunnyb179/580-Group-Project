@@ -1,0 +1,2 @@
+fixed: finished=True, walk=True, fovRestored=True, horizontalPositionError=0
+moving: finished=True, walk=True, fovRestored=True, horizontalPositionError=0

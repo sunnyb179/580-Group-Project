@@ -1,0 +1,6 @@
+radius=32 frames=48 minTrees=7 maxTrees=7 missedUpdates=0 cullErrors=0 leafMeshMovement=1.009
+radius=64 frames=48 minTrees=26 maxTrees=31 missedUpdates=0 cullErrors=0 leafMeshMovement=1.158
+radius=128 frames=48 minTrees=77 maxTrees=97 missedUpdates=0 cullErrors=0 leafMeshMovement=0.9144
+referenceMeshes=7 vertices=6213 positionError=0.0001682 normalError=2.15E-05 tangentError=2.006E-05
+escOpened=True stopped=True scale=0 cursor=None
+escClosed=True walking=True scale=1 fov=88 post=True mirror=False filter=False hud=False saved={"treeDistance":64,"brightness":150,"fieldOfView":88,"reflections":false,"speedFilter":false,"frameCounter":false}
