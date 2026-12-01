@@ -523,6 +523,8 @@ MonoBehaviour:
   size: 160
   hillHeight: 13
   creekWidth: 4
+  creekSlope: 0.02
+  creekHighlightStrength: 0.65
   treeCount: 80
   treePrefabs:
   - {fileID: 2665879370205729149, guid: 9626efbbda3fb504c8cd469b7118bb45, type: 3}

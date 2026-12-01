@@ -5,17 +5,27 @@ using UnityEngine;
 [ExecuteAlways]
 public sealed class ForestTerrainWater : MonoBehaviour
 {
+    private static readonly int FlowTimeId = Shader.PropertyToID("_FlowTime");
+
     public int seed = 580;
     [Range(64, 240)] public int resolution = 180;
     [Min(40)] public float size = 160;
     [Range(1, 24)] public float hillHeight = 13;
     [Range(2, 8)] public float creekWidth = 4;
+    [SerializeField, Min(0f)] private float creekSlope = .014f;
+    [SerializeField, Range(0f, 1f)] private float creekHighlightStrength;
     [Range(0, 600)] public int treeCount = 5;
     public GameObject[] treePrefabs;
     public Shader surfaceShader;
     [SerializeField] private bool enableWind = false;
     [NonSerialized] private GameObject generated;
     private readonly List<UnityEngine.Object> resources = new();
+    private ForestWindField creekWindField;
+    private Material creekMaterial;
+    private Mesh creekMesh;
+    private Vector3[] creekVertices;
+    private Vector3[] creekWindUvRates;
+    private Vector2[] creekWindDrift;
 
     private void OnEnable()
     {
@@ -27,9 +37,33 @@ public sealed class ForestTerrainWater : MonoBehaviour
         Clear();
     }
 
+    private void Update()
+    {
+        if (creekMaterial && creekHighlightStrength > 0f)
+            creekMaterial.SetFloat(FlowTimeId, Application.IsPlaying(gameObject) ? Time.timeSinceLevelLoad : 0f);
+    }
+
+    private void FixedUpdate()
+    {
+        if (!Application.isPlaying || !creekMesh || creekWindDrift == null ||
+            !creekWindField || !creekWindField.IsReady) return;
+
+        Matrix4x4 localToWorld = transform.localToWorldMatrix;
+        float driftStep = Time.fixedDeltaTime * 0.08f;
+        for (int i = 0; i < creekWindDrift.Length; i++)
+        {
+            Vector3 point = localToWorld.MultiplyPoint3x4(creekVertices[i]);
+            Vector2 wind = Vector2.ClampMagnitude(creekWindField.SampleWind(new Vector2(point.x, point.z)), 12f);
+            Vector3 rates = creekWindUvRates[i];
+            var creekWind = new Vector2((wind.x - rates.x * wind.y) * rates.y, rates.z * wind.y);
+            creekWindDrift[i] += creekWind * driftStep;
+        }
+        creekMesh.uv2 = creekWindDrift;
+    }
+
     public float CreekX(float z) => size * .5f + Mathf.Sin(z / size * 7.5f + .4f) * size * .105f
         + Mathf.Sin(z / size * 17f) * size * .025f;
-    public float WaterHeight(float z) => 2.2f + z * .014f;
+    public float WaterHeight(float z) => 2.2f + z * creekSlope;
     public float HalfWidth(float z) => creekWidth * .5f * (1 + .16f * Mathf.Sin(z * .13f));
 
     public float Height(float x, float z)
@@ -62,6 +96,7 @@ public sealed class ForestTerrainWater : MonoBehaviour
         generated.transform.SetParent(transform, false);
         var groundMaterial = MakeMaterial("Forest Ground", false);
         var waterMaterial = MakeMaterial("Creek Water", true);
+        creekMaterial = waterMaterial;
         int n = Mathf.Clamp(resolution, 64, 240);
         var vertices = new Vector3[(n + 1) * (n + 1)];
         var colors = new Color[vertices.Length];
@@ -82,17 +117,50 @@ public sealed class ForestTerrainWater : MonoBehaviour
         const int segments = 320;
         var waterVertices = new Vector3[(segments + 1) * 2];
         var waterColors = new Color[waterVertices.Length];
+        var waterUV = new Vector2[waterVertices.Length];
+        float distanceAlongCreek = 0f;
+        Vector3 previousCenter = default;
         for (int i = 0; i <= segments; i++)
         {
             float z = size * i / segments;
+            var center = new Vector3(CreekX(z), WaterHeight(z), z);
+            if (i > 0) distanceAlongCreek += Vector3.Distance(previousCenter, center);
+            previousCenter = center;
+            float halfWidth = HalfWidth(z);
             for (int side = 0; side < 2; side++)
             {
                 int index = i * 2 + side;
-                waterVertices[index] = new Vector3(CreekX(z) + (side * 2 - 1) * HalfWidth(z), WaterHeight(z), z);
+                waterVertices[index] = center + Vector3.right * ((side * 2 - 1) * halfWidth);
                 waterColors[index] = new Color(.12f, .39f, .41f, 1);
+                waterUV[index] = new Vector2(side, distanceAlongCreek);
             }
         }
-        MakeMesh("Creek", waterVertices, waterColors, GridTriangles(1, segments), waterMaterial);
+        waterMaterial.SetFloat("_FlowHighlightStrength", creekHighlightStrength);
+        var creek = MakeMesh("Creek", waterVertices, waterColors, GridTriangles(1, segments), waterMaterial);
+        creekMesh = creek.GetComponent<MeshFilter>().sharedMesh;
+        creekMesh.uv = waterUV;
+        if (Application.isPlaying && enableWind && creekHighlightStrength > 0 &&
+            TryGetComponent(out creekWindField))
+        {
+            creekVertices = waterVertices;
+            creekWindDrift = new Vector2[waterVertices.Length];
+            creekWindUvRates = new Vector3[waterVertices.Length];
+            for (int i = 0; i <= segments; i++)
+            {
+                int previous = 2 * Mathf.Max(0, i - 1);
+                int next = 2 * Mathf.Min(segments, i + 1);
+                int left = 2 * i;
+                float dz = waterVertices[next].z - waterVertices[previous].z;
+                float inverseWidth = 1f / (waterVertices[left + 1].x - waterVertices[left].x);
+                float arcRate = (waterUV[next].y - waterUV[previous].y) / dz;
+                // Subtract the bank's sideways slope so wind along the creek stays in its lane.
+                for (int side = 0; side < 2; side++)
+                {
+                    float bankSlope = (waterVertices[next + side].x - waterVertices[previous + side].x) / dz;
+                    creekWindUvRates[left + side] = new Vector3(bankSlope, inverseWidth, arcRate);
+                }
+            }
+        }
         PlantForest();
     }
 
@@ -175,6 +243,12 @@ public sealed class ForestTerrainWater : MonoBehaviour
 
     private void Clear()
     {
+        creekWindField = null;
+        creekMaterial = null;
+        creekMesh = null;
+        creekVertices = null;
+        creekWindUvRates = null;
+        creekWindDrift = null;
         if (generated) Dispose(generated);
         foreach (var resource in resources)
         {
