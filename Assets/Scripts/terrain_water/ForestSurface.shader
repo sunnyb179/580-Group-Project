@@ -11,6 +11,7 @@ Shader "Forest Prototype/Night Terrain And Creek"
         Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
         Pass
         {
+            Name "ForestSurfaceForward"
             Tags { "LightMode"="UniversalForward" }
             HLSLPROGRAM
             #pragma vertex Vert

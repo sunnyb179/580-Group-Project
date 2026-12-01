@@ -36,6 +36,8 @@ The current demo combines forest exploration, datamoshing and a shared wind fiel
 
    The earlier [DatamoshForest](Assets/Scenes/Datamosh/DatamoshForest.unity) and eight-second [CameraTest](Assets/Scenes/Datamosh/CameraTest.unity) scenes remain available. [Camera prototype details](Assets/Datamoshing/README.md)
 
+   For controlled comparisons, open [DatamoshLab](Assets/Scenes/Datamosh/DatamoshLab.unity). It compares **Classic Feedback** with **Relative Motion**, with independent feature switches, diagnostic views, and replayable camera/object paths. The panel includes **Reset Lab**, four presets, session-only A/B settings, and searchable English help. [English Lab manual](Assets/Datamoshing/DatamoshLabManual.md) · [Implementation and limitations](Assets/Datamoshing/README.md#comparison-lab)
+
 ## Results
 
 **Forest wind integration.** `ForestDemo` brings the night forest, creek, camera trails and wind together. All 81 trees share one 2D wind field whose origin and size follow the terrain. Particle trails, streamlines, streaklines, arrows and a speed heatmap visualize that same field along the terrain. The current tree animation uses CPU mesh deformation; the HLSL approach above remains planned.
@@ -43,6 +45,8 @@ The current demo combines forest exploration, datamoshing and a shared wind fiel
 **Performance progress.** Nearby trees receive priority, while other trees take turns updating their geometry. All trees continue simulating wind response, with less leaf flutter at a distance and lighter wind-trail meshes. In the same Editor view with 81 trees, particle trails and wind arrows enabled, average frame time improved from about **107 ms to 33 ms** (roughly **9 to 30 FPS**). The original wind test scene remains compatible.
 
 **Current camera prototype.** The forest scene supports first-person exploration and speed-dependent trails using motion vectors and frame feedback. History resets when the effect starts and automatically matches the Game view resolution. Smooth sprint FOV changes are planned next.
+
+**Relative-motion experiments.** A separate datamoshing lab separates camera rotation/FOV from local screen motion, adds controlled history lag and afterglow, and keeps feedback in camera-owned render buffers. It supports speed or live-slider control, adjustable history weight, circular coverage with an invert option, and feedback updates at a selected FPS or every N rendered frames. The original scenes retain Classic Feedback. Accurate CPU wind-deformation motion vectors remain future work.
 
 **Expected result.** We plan to record one fixed shot and one fly-through. In the fixed shot, the nearer crown should bend first and its shadow should move across the bank. For the replay check, we will pause each run at 2 and 4 seconds and inspect the marked branches and shadows through the same fixed camera. We will add the paired clips and describe what we actually observed once the forest runs.
 
