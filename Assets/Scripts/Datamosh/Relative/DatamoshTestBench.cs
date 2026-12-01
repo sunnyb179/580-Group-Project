@@ -4,11 +4,34 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [DisallowMultipleComponent]
+[DefaultExecutionOrder(-400)]
 public sealed class DatamoshTestBench : MonoBehaviour
 {
     public RelativeDatamosh effect;
     public DatamoshTestMotion motion;
+    public MoonlitPresentation presentation;
     public bool showControls = true;
+    public bool IsPanelVisible => isActiveAndEnabled && showControls && Cursor.lockState != CursorLockMode.Locked;
+    public bool IsTextInputActive => IsPanelVisible && tab == 3 && searchFocused;
+    public bool BlocksSceneShortcuts => IsTextInputActive || keyboardCapturedThisFrame;
+    public bool ConsumesReturnShortcut => presentation && IsPanelVisible;
+    public Rect PanelRect
+    {
+        get
+        {
+            float top = presentation && presentation.isActiveAndEnabled ? Mathf.Max(14, presentation.HudBottom + 12) : 14;
+            return new Rect(14, top, Mathf.Min(420, Screen.width - 28), Mathf.Min(860, Screen.height - top - 14));
+        }
+    }
+    public bool PointerOverPanel
+    {
+        get
+        {
+            if (!IsPanelVisible || Mouse.current == null) return false;
+            Vector2 point = Mouse.current.position.ReadValue(); point.y = Screen.height - point.y;
+            return PanelRect.Contains(point);
+        }
+    }
 
     private static GUIContent[] Contents(params string[] ids) => Array.ConvertAll(ids, DatamoshLabHelp.For);
     private static readonly GUIContent[] Tabs = Contents("tabEffect", "tabDemos", "tabInspect", "tabHelp");
@@ -33,6 +56,7 @@ public sealed class DatamoshTestBench : MonoBehaviour
     private string appliedSearch;
     private bool searchFocused;
     private bool clearFocus;
+    private bool keyboardCapturedThisFrame;
     private GUIStyle panelStyle;
     private GUIStyle titleStyle;
     private GUIStyle headingStyle;
@@ -59,37 +83,47 @@ public sealed class DatamoshTestBench : MonoBehaviour
 
     private void Update()
     {
+        keyboardCapturedThisFrame = IsTextInputActive;
         Keyboard keyboard = Keyboard.current;
         if (keyboard != null)
         {
             if (keyboard.f1Key.wasPressedThisFrame)
-            {
-                showControls = !showControls;
-                if (!showControls)
-                {
-                    searchFocused = false;
-                    clearFocus = true;
-                }
-            }
-            if (searchFocused && keyboard.escapeKey.wasPressedThisFrame)
+                SetPanelVisible(presentation ? !IsPanelVisible : !showControls);
+            if (IsTextInputActive && keyboard.escapeKey.wasPressedThisFrame)
             {
                 searchFocused = false;
                 clearFocus = true;
             }
-            if (!searchFocused && effect != null)
+            if (!BlocksSceneShortcuts && effect != null)
             {
                 if (keyboard.digit1Key.wasPressedThisFrame) effect.SetMode(DatamoshMode.Off);
                 if (keyboard.digit2Key.wasPressedThisFrame) effect.SetMode(DatamoshMode.ClassicFeedback);
                 if (keyboard.digit3Key.wasPressedThisFrame) effect.SetMode(DatamoshMode.RelativeMotion);
+                if (ConsumesReturnShortcut && keyboard.rKey.wasPressedThisFrame) Actions?.Replay();
             }
         }
-        SetInputBlocked(showControls && tab == 3 && searchFocused && Cursor.lockState != CursorLockMode.Locked);
+        SetInputBlocked(IsTextInputActive || (presentation && (PointerOverPanel || presentation.PointerOverControls)));
+    }
+
+    public void SetPanelVisible(bool visible)
+    {
+        showControls = visible;
+        searchFocused = false;
+        clearFocus = true;
+        if (!visible) pendingAction = null;
+        if (visible && presentation)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            if (presentation) presentation.showHelp = true;
+        }
+        SetInputBlocked(false);
     }
 
     public void ResetLab()
     {
         Actions?.ResetLab();
-        showControls = true;
+        SetPanelVisible(true);
         tab = 0;
         Array.Clear(scrollPositions, 0, scrollPositions.Length);
         search = "";
@@ -121,12 +155,13 @@ public sealed class DatamoshTestBench : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!showControls || Cursor.lockState == CursorLockMode.Locked || Screen.height < 220 || Screen.width < 220) return;
+        if (!IsPanelVisible || Screen.height < 360 || Screen.width < 260) return;
         if (Event.current.type == EventType.Layout)
         {
             Action next = pendingAction;
             pendingAction = null;
             next?.Invoke();
+            if (!IsPanelVisible) return;
             if (clearFocus || next != null)
             {
                 GUI.FocusControl(null);
@@ -137,10 +172,14 @@ public sealed class DatamoshTestBench : MonoBehaviour
             RefreshHelp();
         }
         EnsureStyles();
-        float width = Mathf.Min(420f, Screen.width - 28f);
-        float height = Mathf.Min(860f, Screen.height - 28f);
-        GUILayout.BeginArea(new Rect(14f, 14f, width, height), panelStyle);
+        Rect area = PanelRect;
+        float width = area.width, height = area.height;
+        GUILayout.BeginArea(area, panelStyle);
+        GUILayout.BeginHorizontal();
         GUILayout.Label("DATAMOSH LAB", titleStyle);
+        if (GUILayout.Button(new GUIContent("×", "Close Lab (F1)"), buttonStyle, GUILayout.Width(30), GUILayout.Height(27)))
+            pendingAction = () => SetPanelVisible(false);
+        GUILayout.EndHorizontal();
         if (Actions == null)
         {
             Note("Assign the camera effect and test motion references.");
@@ -171,8 +210,8 @@ public sealed class DatamoshTestBench : MonoBehaviour
         GUILayout.EndScrollView();
         GUILayout.Space(8f);
         string hint = string.IsNullOrEmpty(GUI.tooltip) ? Actions.Status : GUI.tooltip;
-        GUILayout.Label(hint, labelStyle, GUILayout.Height(128f));
-        Note("F1: panel  |  Right click: look  |  Esc: release");
+        GUILayout.Label(hint, labelStyle, GUILayout.Height(Mathf.Clamp(height * .16f, 38, 104)));
+        if (height > 370) Note(presentation ? "F1: panel  ·  R: replay  ·  1 / 2 / 3: modes" : "F1: panel  |  Right click: look  |  Esc: release");
         GUILayout.EndArea();
     }
 
@@ -320,7 +359,7 @@ public sealed class DatamoshTestBench : MonoBehaviour
         GUI.SetNextControlName("DatamoshHelpSearch");
         search = GUILayout.TextField(search, fieldStyle);
         searchFocused = GUI.GetNameOfFocusedControl() == "DatamoshHelpSearch";
-        SetInputBlocked(searchFocused);
+        SetInputBlocked(searchFocused || (presentation && (PointerOverPanel || presentation.PointerOverControls)));
         Note($"{filteredHelp.Count} controls");
         string group = null;
         foreach (DatamoshLabHelp.Entry entry in filteredHelp)

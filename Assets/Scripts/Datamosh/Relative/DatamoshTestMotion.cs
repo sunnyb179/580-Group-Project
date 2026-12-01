@@ -28,6 +28,11 @@ public sealed class DatamoshTestMotion : MonoBehaviour
     public CharacterController collisionController;
     public Transform movingObject;
     public ForestWindField windField;
+    [Tooltip("Optional forest scene coordinator. The original Lab works without it.")]
+    public MoonlitPresentation presentation;
+    [Tooltip("Optional camera world pose for the automatic demos; Manual still returns to the saved opening.")]
+    public Transform demoViewpoint;
+    public MoonlitValley valley;
     [Min(0f)] public float warmupSeconds = DefaultWarmupSeconds;
     [Min(1f)] public float motionSeconds = DefaultMotionSeconds;
     [Min(0f)] public float holdSeconds = DefaultHoldSeconds;
@@ -48,6 +53,11 @@ public sealed class DatamoshTestMotion : MonoBehaviour
     private float cameraFov;
     private Vector3 objectPosition;
     private Quaternion objectRotation;
+    private Vector3 runPlayerPosition;
+    private Quaternion runPlayerRotation;
+    private Quaternion runCameraLocalRotation;
+    private float runGroundClearance;
+    private float objectGroundClearance;
 
     public DatamoshDemo CurrentDemo => demo;
     public float Elapsed { get; private set; }
@@ -99,8 +109,10 @@ public sealed class DatamoshTestMotion : MonoBehaviour
 
     public void Replay()
     {
+        if (presentation != null) presentation.PrepareForLabMotion();
         if (!CaptureBaseline()) return;
         SuspendManualControls();
+        PrepareRunBaseline(demo != DatamoshDemo.Manual);
         RestoreViewpoint();
         Elapsed = 0f;
         if (movingObject != null)
@@ -119,6 +131,25 @@ public sealed class DatamoshTestMotion : MonoBehaviour
     public void ResetViewpoint()
     {
         SetDemo(DatamoshDemo.Manual);
+    }
+
+    // A tour or manual exploration can take ownership without snapping back to the Lab station.
+    public void StopForExternalControl()
+    {
+        bool wasAutomatic = demo != DatamoshDemo.Manual || ownsManualControls;
+        demo = DatamoshDemo.Manual;
+        Elapsed = 0f;
+        if (!captured) return;
+        if (wasAutomatic && viewCamera != null) viewCamera.fieldOfView = cameraFov;
+        RestoreManualControls();
+        if (manualController != null && viewCamera != null)
+            manualController.ResetMotion(Mathf.DeltaAngle(0f, viewCamera.transform.localEulerAngles.x));
+        if (movingObject != null)
+        {
+            movingObject.SetPositionAndRotation(objectPosition, objectRotation);
+            movingObject.gameObject.SetActive(objectWasActive);
+        }
+        if (wasAutomatic && effect != null) effect.RequestReset();
     }
 
     public void RestoreDefaults()
@@ -140,17 +171,24 @@ public sealed class DatamoshTestMotion : MonoBehaviour
         float progress = Mathf.Clamp01((Elapsed - warmupSeconds) / duration);
         float cycle = progress <= 0f || progress >= 1f ? 0f
             : Mathf.Sin(Mathf.SmoothStep(0f, 1f, progress) * Mathf.PI * 2f);
-        Vector3 translation = playerRotation * Vector3.right * (strafeDistance * cycle);
+        Vector3 translation = runPlayerRotation * Vector3.right * (strafeDistance * cycle);
         bool translateCamera = demo == DatamoshDemo.Strafe || demo == DatamoshDemo.MoveAndRotate || demo == DatamoshDemo.TrackObject;
-        player.position = playerPosition + (translateCamera ? translation : Vector3.zero);
+        Vector3 nextPosition = runPlayerPosition + (translateCamera ? translation : Vector3.zero);
+        if (translateCamera && valley != null && demoViewpoint != null)
+            nextPosition = FitToGround(nextPosition, runGroundClearance);
+        player.position = nextPosition;
         float yaw = demo == DatamoshDemo.Rotate || demo == DatamoshDemo.MoveAndRotate ? turnDegrees * cycle : 0f;
-        player.rotation = playerRotation * Quaternion.Euler(0f, yaw, 0f);
+        player.rotation = runPlayerRotation * Quaternion.Euler(0f, yaw, 0f);
         viewCamera.fieldOfView = demo == DatamoshDemo.Fov ? Mathf.Clamp(cameraFov + fovAmplitude * cycle, 15f, 110f) : cameraFov;
         if (movingObject != null)
         {
             Vector3 offset = demo == DatamoshDemo.MovingObject ? translation * 1.5f
-                : demo == DatamoshDemo.TrackObject ? translation : Vector3.zero;
-            movingObject.SetPositionAndRotation(objectPosition + offset, objectRotation);
+                : demo == DatamoshDemo.TrackObject ? nextPosition - runPlayerPosition : Vector3.zero;
+            Vector3 nextObject = objectPosition + offset;
+            if (demo == DatamoshDemo.MovingObject && valley != null && demoViewpoint != null)
+                nextObject = FitToGround(nextObject, objectGroundClearance);
+            // TrackObject uses the exact camera displacement, including terrain height changes.
+            movingObject.SetPositionAndRotation(nextObject, objectRotation);
         }
     }
 
@@ -174,18 +212,53 @@ public sealed class DatamoshTestMotion : MonoBehaviour
         ownsManualControls = false;
     }
 
+    private void PrepareRunBaseline(bool useDemoViewpoint)
+    {
+        runPlayerPosition = playerPosition;
+        runPlayerRotation = playerRotation;
+        runCameraLocalRotation = cameraLocalRotation;
+        if (useDemoViewpoint && demoViewpoint != null)
+        {
+            if (viewCamera.transform == player)
+            {
+                runPlayerPosition = demoViewpoint.position;
+                runPlayerRotation = demoViewpoint.rotation;
+            }
+            else
+            {
+                runPlayerRotation = Quaternion.Euler(0f, demoViewpoint.eulerAngles.y, 0f);
+                runPlayerPosition = demoViewpoint.position - runPlayerRotation * cameraLocalPosition;
+                runCameraLocalRotation = Quaternion.Inverse(runPlayerRotation) * demoViewpoint.rotation;
+            }
+        }
+        if (valley != null)
+        {
+            Vector3 local = valley.transform.InverseTransformPoint(runPlayerPosition);
+            runGroundClearance = local.y - valley.Height(local.x, local.z);
+            local = valley.transform.InverseTransformPoint(objectPosition);
+            objectGroundClearance = local.y - valley.Height(local.x, local.z);
+        }
+    }
+
+    private Vector3 FitToGround(Vector3 worldPosition, float clearance)
+    {
+        Vector3 local = valley.transform.InverseTransformPoint(worldPosition);
+        local.y = valley.Height(local.x, local.z) + clearance;
+        return valley.transform.TransformPoint(local);
+    }
+
     private void RestoreViewpoint()
     {
-        player.SetPositionAndRotation(playerPosition, playerRotation);
+        player.SetPositionAndRotation(runPlayerPosition, runPlayerRotation);
         if (viewCamera.transform != player)
         {
             viewCamera.transform.localPosition = cameraLocalPosition;
-            viewCamera.transform.localRotation = cameraLocalRotation;
+            viewCamera.transform.localRotation = runCameraLocalRotation;
         }
         viewCamera.fieldOfView = cameraFov;
         if (manualController != null)
         {
-            float pitch = Mathf.DeltaAngle(0f, cameraLocalRotation.eulerAngles.x);
+            float pitch = Mathf.DeltaAngle(0f, runCameraLocalRotation.eulerAngles.x);
             manualController.ResetMotion(pitch);
         }
         if (movingObject != null) movingObject.SetPositionAndRotation(objectPosition, objectRotation);
@@ -195,7 +268,11 @@ public sealed class DatamoshTestMotion : MonoBehaviour
     {
         if (!ownsManualControls) return;
         SuspendManualControls();
-        if (captured && player != null && viewCamera != null) RestoreViewpoint();
+        if (captured && player != null && viewCamera != null)
+        {
+            PrepareRunBaseline(false);
+            RestoreViewpoint();
+        }
         RestoreManualControls();
         if (movingObject != null) movingObject.gameObject.SetActive(objectWasActive);
         if (effect != null) effect.RequestReset();

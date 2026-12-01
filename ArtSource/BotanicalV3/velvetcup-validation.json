@@ -1,0 +1,35 @@
+[
+  {
+    "name": "VelvetCup_Near",
+    "vertices": 5802,
+    "triangles": 7656,
+    "height": 1.1,
+    "root_z": 0.0,
+    "unit_normals": true,
+    "material_slots": 1,
+    "uv_sets": 2,
+    "linear_COLOR": true
+  },
+  {
+    "name": "VelvetCup_Mid",
+    "vertices": 738,
+    "triangles": 858,
+    "height": 1.1,
+    "root_z": 0.0,
+    "unit_normals": true,
+    "material_slots": 1,
+    "uv_sets": 2,
+    "linear_COLOR": true
+  },
+  {
+    "name": "VelvetCup_Far",
+    "vertices": 198,
+    "triangles": 188,
+    "height": 1.1,
+    "root_z": 0.0,
+    "unit_normals": true,
+    "material_slots": 1,
+    "uv_sets": 2,
+    "linear_COLOR": true
+  }
+]

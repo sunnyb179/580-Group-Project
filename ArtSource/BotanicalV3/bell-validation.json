@@ -1,0 +1,32 @@
+[
+  {
+    "name": "BellSpire_Near",
+    "triangles": 18478,
+    "vertices": 12963,
+    "height": 1.8,
+    "unit_normals": true,
+    "linear_colors": true,
+    "uv_sets": 2,
+    "material_slots": 1
+  },
+  {
+    "name": "BellSpire_Mid",
+    "triangles": 1296,
+    "vertices": 938,
+    "height": 1.8,
+    "unit_normals": true,
+    "linear_colors": true,
+    "uv_sets": 2,
+    "material_slots": 1
+  },
+  {
+    "name": "BellSpire_Far",
+    "triangles": 470,
+    "vertices": 387,
+    "height": 1.8,
+    "unit_normals": true,
+    "linear_colors": true,
+    "uv_sets": 2,
+    "material_slots": 1
+  }
+]

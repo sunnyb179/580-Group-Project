@@ -1,0 +1,92 @@
+[
+  {
+    "name": "DoubleDaisy_Near",
+    "lod": 0,
+    "vertices": 6630,
+    "triangles": 10256,
+    "bounds_min": [
+      -0.34914255142211914,
+      -0.2971007227897644,
+      0.0
+    ],
+    "bounds_max": [
+      0.3090328872203827,
+      0.3026788532733917,
+      0.8500000238418579
+    ],
+    "height": 0.8500000238418579,
+    "width": 0.6581754386425018,
+    "depth": 0.5997795760631561,
+    "materials": 1,
+    "normal_count": 30768,
+    "normals_valid": true,
+    "botanical_uv_valid": true,
+    "uv_sets": [
+      "PetalUV",
+      "BotanicalData"
+    ],
+    "color_attributes": [
+      "Color"
+    ]
+  },
+  {
+    "name": "DoubleDaisy_Mid",
+    "lod": 1,
+    "vertices": 702,
+    "triangles": 732,
+    "bounds_min": [
+      -0.34982240200042725,
+      -0.2968209981918335,
+      0.0
+    ],
+    "bounds_max": [
+      0.3090328872203827,
+      0.24065835773944855,
+      0.8500000238418579
+    ],
+    "height": 0.8500000238418579,
+    "width": 0.6588552892208099,
+    "depth": 0.537479355931282,
+    "materials": 1,
+    "normal_count": 2196,
+    "normals_valid": true,
+    "botanical_uv_valid": true,
+    "uv_sets": [
+      "PetalUV",
+      "BotanicalData"
+    ],
+    "color_attributes": [
+      "Color"
+    ]
+  },
+  {
+    "name": "DoubleDaisy_Far",
+    "lod": 2,
+    "vertices": 204,
+    "triangles": 152,
+    "bounds_min": [
+      -0.34593114256858826,
+      -0.15457147359848022,
+      0.0
+    ],
+    "bounds_max": [
+      0.3084224760532379,
+      0.2017180621623993,
+      0.8500000238418579
+    ],
+    "height": 0.8500000238418579,
+    "width": 0.6543536186218262,
+    "depth": 0.3562895357608795,
+    "materials": 1,
+    "normal_count": 456,
+    "normals_valid": true,
+    "botanical_uv_valid": true,
+    "uv_sets": [
+      "PetalUV",
+      "BotanicalData"
+    ],
+    "color_attributes": [
+      "Color"
+    ]
+  }
+]

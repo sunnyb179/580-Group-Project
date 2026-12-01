@@ -1,0 +1,22 @@
+{
+  "engine": "Unity 6000.3.25f1 / URP 17.3",
+  "target": "Windows, 1920x1080, first person, metres",
+  "palette": {"forest":"deep teal","moonlight":"silver blue","petals":["ivory","lavender","periwinkle"],"localWarmth":"campfire amber"},
+  "concepts": ["concepts-v2/01-secret-glade.png","concepts-v2/02-riverside-camp.png","concepts-v2/03-botanical-props.png"],
+  "assets": [
+    {"id":"moon-lily","heightM":1.50,"variants":"three geometry LODs; scale and yaw vary by world position","pivot":"stem root","collision":"none","source":"MoonlitFlowerLibrary, original procedural geometry","material":"Silken Botanical Flowers"},
+    {"id":"velvet-cup","heightM":1.10,"variants":"three geometry LODs","pivot":"stem root","collision":"none","source":"MoonlitFlowerLibrary, original procedural geometry","material":"Silken Botanical Flowers"},
+    {"id":"double-daisy","heightM":0.85,"variants":"three geometry LODs","pivot":"stem root","collision":"none","source":"MoonlitFlowerLibrary, original procedural geometry","material":"Silken Botanical Flowers"},
+    {"id":"bell-spire","heightM":1.80,"variants":"three geometry LODs","pivot":"stem root","collision":"none","source":"MoonlitFlowerLibrary, original procedural geometry","material":"Silken Botanical Flowers"},
+    {"id":"fine-grass","heightM":[0.09,1.16],"variants":"dense short grass, taller grasses and occasional high stems","pivot":"tuft root","collision":"none","source":"MoonlitFineGrass, original procedural geometry","lod":"cell frustum and distance density; fixed visible budget"},
+    {"id":"woodland-ferns","heightM":[0.25,2.5],"variants":"three leaf/frond shapes; clustered placement","collision":"none","source":"MoonlitEcology, original procedural geometry","lod":"spatial material batches"},
+    {"id":"axe-stump","heightM":1.5,"widthM":2.2,"positionXZ":[176,180],"collision":"simple trunk/root proxy","source":"MoonlitLandmarks, original procedural geometry","textures":"existing credited Poly Haven wood/moss"},
+    {"id":"campfire","positionXZ":[97,69],"clearRadiusM":4.5,"parts":["17 irregular river pebbles","charred crossed wood","embers","three roasting sticks","four toasted marshmallows","thin drifting smoke","one warm local light"],"source":"MoonlitCampfire, original procedural geometry","transparency":"bounded local flames, sparks, smoke"},
+    {"id":"wind-handwriting","maximumSimultaneous":2,"source":"MoonlitAirDetails / GPU shader","movement":"staggered upward and downward curved strokes, shared ForestWindField direction"},
+    {"id":"near-wisps","particleCount":12,"source":"MoonlitAirDetails / GPU shader","movement":"slow shared wind, depth-softened and locally bounded"},
+    {"id":"moonshafts","volumeCount":3,"source":"MoonlitAirDetails / three-sample volume shader","lighting":"same moon direction as sky and directional light"},
+    {"id":"frog-call","file":"Assets/MoonlitBloom/Art/Audio/frog-bank.wav","durationSeconds":3,"channels":1,"sampleRate":24000,"license":"CC0","creator":"Sojan / Freesound","source":"https://freesound.org/people/Sojan/sounds/397568/","mix":"quiet intermittent 3D riverbank source; no overlapping calls"}
+  ],
+  "externalTextureProvenance":"Assets/MoonlitBloom/Art/SOURCES.md",
+  "validation":"Final Unity images, controller traversal and streaming frame-time records are stored under output/moonlit-bloom/v2 and streaming-baseline. Concept art is not runtime evidence."
+}

@@ -111,3 +111,10 @@ InitTestScene*.unity*
 
 # Local research and planning notes
 /docs/local/
+
+# Local ForestFinal captures, benchmark output and authoring scratch copies
+/output/forest-final/
+/output/moonlit-bloom/
+/AgentScripts/MoonlitDownloads/
+/AgentScripts/staging/
+/ArtSource/EcologyV4/Staging/

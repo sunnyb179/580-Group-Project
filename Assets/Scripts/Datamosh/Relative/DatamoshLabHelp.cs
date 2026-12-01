@@ -56,7 +56,7 @@ public static class DatamoshLabHelp
         new("tabHelp", "Navigation", "Help",
             "Search this English control reference. Opening Help does not change settings, history or the running demo."),
         new("helpSearch", "Navigation", "Search help",
-            "Filter by a control name, keyword or group; empty text shows all entries. While this field has focus, Manual movement/look and mode shortcuts are blocked. Esc or hiding the panel with F1 releases focus. Searching does not reset history."),
+            "Filter by a control name, keyword or group; empty text shows all entries. While this field has focus, movement, look, mode keys and ForestFinal T/R/F/H/M shortcuts are blocked. Esc clears focus; F1 closes the panel and clears focus. Searching does not reset history."),
         new("modeOff", "Modes", "Off",
             "Bypass datamoshing and show the scene without feedback. Diagnostic controls are unavailable. Switching modes clears history but does not interrupt the current demo. Shortcut: 1."),
         new("modeClassic", "Modes", "Classic Feedback",
@@ -154,13 +154,21 @@ public static class DatamoshLabHelp
         new("keysSprint", "Keyboard and mouse", "Left Shift - sprint",
             "Hold with movement keys in Manual to sprint. Default target speeds are 5 m/s walking and 16 m/s sprinting. It does not change camera FOV. It does not explicitly reset history."),
         new("keysLook", "Keyboard and mouse", "Right click - look",
-            "In Manual, click the Game view with the right mouse button once to lock the cursor; then move the mouse to look. Holding the button is unnecessary. The panel hides while locked. Look is blocked while Help search has focus. This does not explicitly clear history."),
+            "In Manual, right-click the scene once to lock the cursor and look; holding the button is unnecessary. Panels hide while locked. ForestFinal additionally stops a running route or Lab demo at the current viewpoint when right-clicking outside its controls. The original Lab keeps automatic demos running. Look is blocked while typing in Help."),
         new("keysEscape", "Keyboard and mouse", "Esc - release cursor",
-            "Clear Help search focus, or release the locked cursor in Manual so you can use the panel. It does not reset the effect or stop ordinary movement. If F1 hid the panel separately, press F1 to show it."),
+            "Clear Help search focus, or release the cursor in Manual. ForestFinal additionally stops automatic routes and Lab demos at the current position, keeping effect settings and restoring the normal lens after an FOV demo. The original Lab does not stop its selected experiment. If F1 hid the panel separately, press F1 to show it."),
         new("keysPanel", "Keyboard and mouse", "F1 - show/hide panel",
-            "Toggle the panel without changing effect settings, history or demo time. Hiding it also releases Help search focus and its input block. A locked cursor still hides the panel. Useful for screenshots and performance comparisons."),
+            "Toggle the panel without changing effect settings, history or demo time. Hiding clears Help search focus and its input block. In ForestFinal, F1 also releases a locked cursor to open the Lab. In the original Lab it only toggles panel visibility; a locked cursor still hides the panel until Esc releases it."),
         new("keysMode", "Keyboard and mouse", "1 / 2 / 3 - modes",
-            "Use the number-row keys for Off / Classic Feedback / Relative Motion, including while the panel is hidden. These shortcuts are blocked while typing in Help search. A changed mode clears history but does not restart the selected demo.")
+            "Use the number-row keys for Off / Classic Feedback / Relative Motion, including while the panel is hidden. These shortcuts are blocked while typing in Help search. A changed mode clears history but does not restart the selected demo."),
+        new("keysReplay", "Keyboard and mouse", "R - replay while Lab is visible",
+            "ForestFinal only: with the Lab panel visible, replay the selected demo from its saved start and clear history. A route is stopped before the Lab takes the camera. While typing in Help this shortcut is blocked. With Lab closed or the cursor locked, R returns to the forest opening. The original standalone Lab does not consume R."),
+        new("forestRoutes", "ForestFinal scene", "One-click scenic routes",
+            "The ForestFinal control strip has Valley tour (about 95 seconds) and River run (1.28 km outbound and return). Both follow scene paths. They are ordinary guided tours: they do not launch a benchmark, change the frame-rate cap, save a report or quit the application. Stop / explore here returns manual control at the current point."),
+        new("forestTourKey", "ForestFinal scene", "T - valley tour / stop",
+            "In ForestFinal, start the valley tour from the opening; when either scenic route is running, T stops it at the current viewpoint. Starting a route stops any Lab movement first and keeps effect settings. This key is blocked while typing in Help."),
+        new("forestSceneKeys", "ForestFinal scene", "R / F / M / H - scene controls",
+            "With Lab closed, R returns to the forest opening. F toggles Relative Motion trails, M toggles environment sound and H hides or shows the forest control strip. F1 remains available to open the Lab. Scene shortcuts do not fire while typing in Help. These scene controls are absent in the original standalone Datamosh Lab.")
     };
 
     private static readonly Dictionary<string, GUIContent> Cache = CreateCache();
