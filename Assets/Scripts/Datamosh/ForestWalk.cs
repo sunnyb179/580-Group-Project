@@ -16,6 +16,17 @@ public sealed class ForestWalk : MonoBehaviour
     private Vector3 horizontalVelocity;
     private float verticalSpeed;
 
+    private bool uiInputBlocked;
+    public bool UiInputBlocked
+    {
+        get => uiInputBlocked;
+        set
+        {
+            if (value && !uiInputBlocked) horizontalVelocity = Vector3.zero;
+            uiInputBlocked = value;
+        }
+    }
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -27,8 +38,18 @@ public sealed class ForestWalk : MonoBehaviour
         Cursor.visible = true;
     }
 
+    public void ResetMotion(float cameraPitch = 0f)
+    {
+        horizontalVelocity = Vector3.zero;
+        verticalSpeed = 0f;
+        pitch = Mathf.Clamp(cameraPitch, -80f, 80f);
+        if (viewCamera != null)
+            viewCamera.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+    }
+
     private void UpdateLook(Keyboard keyboard)
     {
+        if (UiInputBlocked) return;
         Mouse mouse = Mouse.current;
         if (mouse == null || viewCamera == null) return;
 
@@ -68,7 +89,7 @@ public sealed class ForestWalk : MonoBehaviour
 
         float dt = Time.deltaTime;
 
-        Vector2 input = new Vector2(
+        Vector2 input = UiInputBlocked ? Vector2.zero : new Vector2(
             keyboard.dKey.ReadValue() - keyboard.aKey.ReadValue(),
             keyboard.wKey.ReadValue() - keyboard.sKey.ReadValue()
         );

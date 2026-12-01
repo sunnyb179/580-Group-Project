@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Lily_LOD0",
+    "vertices": 11579,
+    "triangles": 13518,
+    "min_z": 0.0,
+    "max_z": 1.5,
+    "materials": 1,
+    "uv_sets": 2,
+    "unit_normals": true
+  },
+  {
+    "name": "Lily_LOD1",
+    "vertices": 1028,
+    "triangles": 1296,
+    "min_z": 0.0,
+    "max_z": 1.5,
+    "materials": 1,
+    "uv_sets": 2,
+    "unit_normals": true
+  },
+  {
+    "name": "Lily_LOD2",
+    "vertices": 346,
+    "triangles": 348,
+    "min_z": 0.0,
+    "max_z": 1.5,
+    "materials": 1,
+    "uv_sets": 2,
+    "unit_normals": true
+  }
+]

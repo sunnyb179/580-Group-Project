@@ -17,32 +17,45 @@ We plan to show a gust passing through a small forest beside a creek. The viewer
 
 ## Setup and Run
 
-The current demo combines forest exploration, datamoshing and a shared wind field. Install **Unity Editor 6000.3.25f1** through Unity Hub. The project manifest requests **Universal Render Pipeline 17.3.0**, which Unity resolves on first open. [Editor version](ProjectSettings/ProjectVersion.txt) · [Package manifest](Packages/manifest.json)
+The current presentation scene is **ForestFinal**: an explorable moonlit valley with the complete Datamosh Lab, two automatic routes, and independent environment controls. The original proposal and earlier experiment notes on this page are retained below and above this section.
 
-1. Clone the repository if you need a fresh copy.
+1. Install **Unity Editor 6000.3.25f1** through Unity Hub. The project requests **Universal Render Pipeline 17.3.0** and **Input System 1.20.0**. Keep the supplied rendering and input settings. [Editor version](ProjectSettings/ProjectVersion.txt) · [Package manifest](Packages/manifest.json)
+2. Clone the complete repository, then use Unity Hub's **Add project from disk** to select the folder containing `Assets`, `Packages`, and `ProjectSettings`.
 
    ```powershell
-   git clone https://github.com/sunnyb179/580-Group-Project.git
+   git clone --branch codex/moonlit-bloom-valley https://github.com/sunnyb179/580-Group-Project.git
    cd 580-Group-Project
    ```
 
-2. In Unity Hub, choose **Add project from disk** and select the folder containing `Assets`. On Windows with the default Hub install location, you can also launch the editor from that folder in PowerShell.
+   Before this branch is merged, `main` does not include ForestFinal. After the merge, a normal clone without `--branch` is sufficient. For an existing local clone with no local branch of that name, run `git fetch origin`, then `git switch --track origin/codex/moonlit-bloom-valley`. If the local branch already exists, use `git switch codex/moonlit-bloom-valley`.
 
-   ```powershell
-   & "$env:ProgramFiles\Unity\Hub\Editor\6000.3.25f1\Editor\Unity.exe" -projectPath .
-   ```
+3. Open the project with that editor version and let the first import and package resolution finish. Open [ForestFinal.unity](Assets/Scenes/ForestFinal.unity), press **Play**, and use the **Game** view. No prebuilt executable or local capture files are required. [Chinese recipient guide](docs/moonlit-bloom/使用说明.md)
 
-3. In the Project window, open [ForestDemo](Assets/Scenes/ForestDemo.unity) and press **Play**. Right-click the Game view to control the camera. Use **WASD** to move, the **mouse** to look around, and **Left Shift** to sprint. Press **Esc** to release the cursor and show the wind visualization options; these hide while controlling the camera. Movement accelerates and slows down smoothly, with stronger datamoshing trails at higher speeds.
+**Routes and exploration.** Click **Valley tour** for the approximately 95-second bridge and flower-glade route, or **River run** for the 1.28 km outbound/return route (about 80 seconds, with safe waits if streamed ground is not ready). **Stop · explore here**, **Esc**, or a right-click in the scene returns control at the current position. Use **WASD**, **Left Shift**, and mouse look for manual exploration. **T** starts/stops the valley route; **H** toggles the route HUD.
 
-   The earlier [DatamoshForest](Assets/Scenes/Datamosh/DatamoshForest.unity) and eight-second [CameraTest](Assets/Scenes/Datamosh/CameraTest.unity) scenes remain available. [Camera prototype details](Assets/Datamoshing/README.md)
+**Environment.** **Environment +** opens independent near-mist, wind-stroke, firefly, falling-petal, moonshaft, and audio switches. **Restore initial environment** recalls the values captured on scene entry. **M** shares the audio switch's mute state. Wind strokes do not control vegetation motion. Opening this panel hides the Lab panel without stopping its experiment.
 
-## Results
+**Datamosh Lab.** Open with **F1** or the on-screen button. The initial scene has the effect off. **1 / 2 / 3** select Off / Classic Feedback / Relative Motion. The Lab retains its four tabs, six automatic camera/object experiments, four presets, A/B settings, diagnostics, and reset controls. **R** replays the current experiment while the Lab is visible; otherwise it returns to the forest opening. Help text entry blocks scene shortcuts; the first **Esc** clears text focus. [English Lab manual](Assets/Datamoshing/DatamoshLabManual.md) · [Implementation and limitations](Assets/Datamoshing/README.md#comparison-lab)
+
+### Build a Windows player
+
+Use the repository's [ForestFinal Windows Build Profile](Assets/MoonlitBloom/Settings/ForestFinal.asset). The [global scene list](ProjectSettings/EditorBuildSettings.asset) also enables ForestFinal as scene 0 and leaves SampleScene disabled, so the default scene list starts in the same presentation. In **File → Build Profiles**, select this profile, make it active, and confirm **Windows 64-bit** with `Assets/Scenes/ForestFinal.unity` enabled. If Unity reports a missing platform module, install it for the same editor version through Unity Hub. Leave Play Mode, choose **Build** or **Build and Run**, and select your own output folder and `ForestFinal.exe` filename. Distribute the complete output folder, including the data directory and player libraries. **Alt+F4** exits the Windows player.
+
+Build products, local screenshots, videos, and hardware-specific reports are optional delivery artifacts, not prerequisites for a clean clone. The repository includes the runtime assets and verification source: [full scene acceptance](AgentScripts/VerifyForestFinal.cs), [environment acceptance](AgentScripts/VerifyForestEnvironment.cs), and [Editor tests](Assets/Tests/Editor/). The acceptance scripts require an Editor script runner; they do not add menu items automatically.
+
+### Earlier scenes
+
+[ForestDemo](Assets/Scenes/ForestDemo.unity) preserves the original wind visualization controls. The earlier [DatamoshForest](Assets/Scenes/Datamosh/DatamoshForest.unity), eight-second [CameraTest](Assets/Scenes/Datamosh/CameraTest.unity), and standalone [DatamoshLab](Assets/Scenes/Datamosh/DatamoshLab.unity) also remain available. [Camera prototype details](Assets/Datamoshing/README.md)
+
+## Earlier Results and Project Notes
 
 **Forest wind integration.** `ForestDemo` brings the night forest, creek, camera trails and wind together. All 81 trees share one 2D wind field whose origin and size follow the terrain. Particle trails, streamlines, streaklines, arrows and a speed heatmap visualize that same field along the terrain. The current tree animation uses CPU mesh deformation; the HLSL approach above remains planned.
 
 **Performance progress.** Nearby trees receive priority, while other trees take turns updating their geometry. All trees continue simulating wind response, with less leaf flutter at a distance and lighter wind-trail meshes. In the same Editor view with 81 trees, particle trails and wind arrows enabled, average frame time improved from about **107 ms to 33 ms** (roughly **9 to 30 FPS**). The original wind test scene remains compatible.
 
 **Current camera prototype.** The forest scene supports first-person exploration and speed-dependent trails using motion vectors and frame feedback. History resets when the effect starts and automatically matches the Game view resolution. Smooth sprint FOV changes are planned next.
+
+**Relative-motion experiments.** A separate datamoshing lab separates camera rotation/FOV from local screen motion, adds controlled history lag and afterglow, and keeps feedback in camera-owned render buffers. It supports speed or live-slider control, adjustable history weight, circular coverage with an invert option, and feedback updates at a selected FPS or every N rendered frames. The original scenes retain Classic Feedback. Accurate CPU wind-deformation motion vectors remain future work.
 
 **Expected result.** We plan to record one fixed shot and one fly-through. In the fixed shot, the nearer crown should bend first and its shadow should move across the bank. For the replay check, we will pause each run at 2 and 4 seconds and inspect the marked branches and shadows through the same fixed camera. We will add the paired clips and describe what we actually observed once the forest runs.
 
@@ -62,3 +75,12 @@ Our team is Qiuyi Chen, Wenting Zhang, Zhehao Cai and Zhongbo Sun. Professor Car
 - Renaldas Zioma describes how a vertex shader can animate trees using a wind field. [GPU Gems 3, Chapter 6](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-6-gpu-generated-procedural-wind-animations-trees)
 - We are considering these visual references for the tree canopy and creek surface. [StylizedTrees by mozankatip](https://github.com/mozankatip/StylizedTrees) · [Uber Stylized Water by MatrixRex](https://github.com/MatrixRex/Uber-Stylized-Water)
 - Jam2go’s real-time datamoshing demo inspired the camera trails in `CameraTest` and `DatamoshForest`. [Unreal demo](https://www.youtube.com/watch?v=Uapad3pVxBY)
+
+
+### ForestFinal asset provenance
+
+[Asset sources, licenses, and modifications](Assets/MoonlitBloom/Art/SOURCES.md) cover the added textures, ambient audio, botanical models, and generated geometry. StylizedTrees by Mert Ozan Katipoglu retains its [MIT license](Assets/ThirdParty/StylizedTrees/LICENSE.txt). Poly Haven textures, Wolfgang_'s cricket ambience, and Sojan's frog recording are CC0; the creek recording is **CC BY 3.0** and requires the following credit with distributed builds:
+
+> Creek ambience adapted from “Stream Sounds” by kurt, OpenGameArt.org, licensed under CC BY 3.0. Converted to mono, resampled, loop crossfaded and level adjusted.
+
+[Stream recording](https://opengameart.org/content/stream-sounds) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The botanical meshes were authored with Blender 5.2/Python; concepts used the OpenAI image-generation tool as art references. These authoring tools are not required to play or build the supplied Unity scene.
